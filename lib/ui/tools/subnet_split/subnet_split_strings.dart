@@ -1,0 +1,58 @@
+import '../../../l10n/app_language.dart';
+import '../widgets/tool_localization.dart';
+
+/// 「子网划分」页的文案。
+const ToolStrings kSubnetSplitStrings = <AppLanguage, Map<String, String>>{
+  AppLanguage.zhHans: <String, String>{
+    'input': '划分条件',
+    'baseHint': '例如 192.168.0.0/22',
+    'newPrefix': '新前缀长度',
+    'newPrefixHint': '例如 26（比原前缀长）',
+    'result': '子网列表',
+    'summary': '共 {0} 个子网，每个可用 {1} 个主机地址',
+    'prefixError': '新前缀必须比原网段的前缀长（且不超过 32）',
+    'baseError': '网段写法不对，试试 192.168.0.0/22',
+    'tooMany': '子网数量超过 2^20，请缩小范围',
+    'truncated': '只列出前 {0} 个子网，复制可拿到完整结果',
+    'copyAll': '复制全部',
+    'index': '序号',
+    'subnet': '子网',
+    'range': '可用范围',
+    'hosts': '主机数',
+  },
+  AppLanguage.zhHant: <String, String>{
+    'input': '劃分條件',
+    'baseHint': '例如 192.168.0.0/22',
+    'newPrefix': '新前綴長度',
+    'newPrefixHint': '例如 26（比原前綴長）',
+    'result': '子網列表',
+    'summary': '共 {0} 個子網，每個可用 {1} 個主機位址',
+    'prefixError': '新前綴必須比原網段的前綴長（且不超過 32）',
+    'baseError': '網段寫法不對，試試 192.168.0.0/22',
+    'tooMany': '子網數量超過 2^20，請縮小範圍',
+    'truncated': '只列出前 {0} 個子網，複製可拿到完整結果',
+    'copyAll': '複製全部',
+    'index': '序號',
+    'subnet': '子網',
+    'range': '可用範圍',
+    'hosts': '主機數',
+  },
+  AppLanguage.en: <String, String>{
+    'input': 'Split settings',
+    'baseHint': 'e.g. 192.168.0.0/22',
+    'newPrefix': 'New prefix',
+    'newPrefixHint': 'e.g. 26 (longer than the base)',
+    'result': 'Subnets',
+    'summary': '{0} subnets, {1} usable hosts each',
+    'prefixError':
+        'The new prefix must be longer than the base prefix (max 32)',
+    'baseError': 'Invalid network, try 192.168.0.0/22',
+    'tooMany': 'More than 2^20 subnets, please narrow the range',
+    'truncated': 'Showing the first {0} subnets, copy for the full list',
+    'copyAll': 'Copy all',
+    'index': '#',
+    'subnet': 'Subnet',
+    'range': 'Usable range',
+    'hosts': 'Hosts',
+  },
+};

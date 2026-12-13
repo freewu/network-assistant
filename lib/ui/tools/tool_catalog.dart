@@ -1,0 +1,63 @@
+import '../../l10n/app_language.dart';
+import 'bandwidth/defined.dart';
+import 'cidr_overlap/defined.dart';
+import 'dhcp_pool/defined.dart';
+import 'ip_calc/defined.dart';
+import 'ip_check/defined.dart';
+import 'ip_protocol/defined.dart';
+import 'ip_sort/defined.dart';
+import 'ipv6_tool/defined.dart';
+import 'mac_tool/defined.dart';
+import 'mask_tool/defined.dart';
+import 'route_priority/defined.dart';
+import 'route_sum/defined.dart';
+import 'subnet_sheet/defined.dart';
+import 'subnet_split/defined.dart';
+import 'tool_info.dart';
+import 'vlan_check/defined.dart';
+import 'vlan_planner/defined.dart';
+import 'vlsm/defined.dart';
+
+/// 全部工具，顺序即工具页里的展示顺序。
+///
+/// 新增工具：在自己的目录里建 `defined.dart` + `<tool>_lang.dart` + 页面，
+/// 再在这里追加一行（带 tab 的工具还要在 `tool_tabs.dart` 里登记默认 tab）。
+final List<ToolInfo> kTools = <ToolInfo>[
+  ipCalcTool,
+  subnetSplitTool,
+  vlsmTool,
+  subnetSheetTool,
+  maskTool,
+  cidrOverlapTool,
+  dhcpPoolTool,
+  ipv6Tool,
+  ipCheckTool,
+  ipSortTool,
+  ipProtocolTool,
+  routeSumTool,
+  routePriorityTool,
+  vlanPlannerTool,
+  vlanCheckTool,
+  macTool,
+  bandwidthTool,
+];
+
+/// 按 id 找工具，找不到返回 null（深链参数可能已失效）。
+ToolInfo? toolById(String id) {
+  for (final tool in kTools) {
+    if (tool.id == id) return tool;
+  }
+  return null;
+}
+
+/// 当前语言下可展示的工具。
+List<ToolInfo> get visibleTools =>
+    kTools.where((tool) => tool.isAvailable).toList(growable: false);
+
+/// 深链 `?tool=<id>` 是否指向一个当前语言下可用的工具。
+bool isKnownTool(String id) => visibleTools.any((tool) => tool.id == id);
+
+/// 工具里是否只提供一个语言版本（用于测试与文档）。
+Set<AppLanguage> get toolLanguages => {
+  for (final tool in kTools) ...tool.lang.keys,
+};
