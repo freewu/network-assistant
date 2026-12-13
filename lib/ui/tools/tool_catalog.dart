@@ -3,12 +3,16 @@ import 'bandwidth/defined.dart';
 import 'bdp/defined.dart';
 import 'cidr_overlap/defined.dart';
 import 'dhcp_pool/defined.dart';
+import 'dns_lookup/defined.dart';
+import 'dns_servers/defined.dart';
 import 'ip_calc/defined.dart';
+import 'ip_geo/defined.dart';
 import 'ip_check/defined.dart';
 import 'ip_protocol/defined.dart';
 import 'ip_sort/defined.dart';
 import 'ipv6_tool/defined.dart';
 import 'mac_tool/defined.dart';
+import 'net_diag/defined.dart';
 import 'mask_tool/defined.dart';
 import 'route_priority/defined.dart';
 import 'route_sum/defined.dart';
@@ -18,6 +22,7 @@ import 'tool_info.dart';
 import 'vlan_check/defined.dart';
 import 'vlan_planner/defined.dart';
 import 'vlsm/defined.dart';
+import 'whois/defined.dart';
 
 /// 全部工具，顺序即工具页里的展示顺序。
 ///
@@ -42,6 +47,11 @@ final List<ToolInfo> kTools = <ToolInfo>[
   macTool,
   bandwidthTool,
   bdpTool,
+  ipGeoTool,
+  dnsLookupTool,
+  dnsServersTool,
+  whoisTool,
+  netDiagTool,
 ];
 
 /// 按 id 找工具，找不到返回 null（深链参数可能已失效）。

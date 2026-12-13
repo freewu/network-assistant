@@ -1,4 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 联网类工具（归属地、DNS、WHOIS、诊断）需要访问网络；
+         默认不含明文 HTTP，所有接口都走 HTTPS。 -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="网工助手"
         android:name="${applicationName}"

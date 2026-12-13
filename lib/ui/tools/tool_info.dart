@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_i18n.dart';
@@ -29,6 +30,7 @@ class ToolInfo {
     required this.color,
     required this.builder,
     this.availableIn,
+    this.needsNetwork = false,
   });
 
   /// 深链参数（`?tool=distance`），同时是语言包与测试的稳定标识。
@@ -48,8 +50,14 @@ class ToolInfo {
   /// 为空表示所有语言都展示；否则只在这些语言的界面里出现。
   final Set<AppLanguage>? availableIn;
 
+  /// 需要联网的工具：只在能发 TCP / HTTPS 的平台（Windows / Android / iOS）
+  /// 展示，Web 版整类隐藏（浏览器里跨域与裸 TCP 都靠不住）。
+  final bool needsNetwork;
+
   /// 当前语言下是否展示这个工具。
-  bool get isAvailable => availableIn?.contains(appLanguage) ?? true;
+  bool get isAvailable =>
+      (needsNetwork ? !kIsWeb : true) &&
+      (availableIn?.contains(appLanguage) ?? true);
 
   /// 当前语言下的文案。
   ToolText get text => toolText(lang);

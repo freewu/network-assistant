@@ -4,7 +4,9 @@
 
 ## 项目速览
 
-- **network-assistant**（应用名「网工助手」）：面向网络工程师的 Flutter 离线工具集，含 18 个网络工具 + 一台表达式计算器，支持 Web / Windows / Android。
+- **network-assistant**（应用名「网工助手」）：面向网络工程师的 Flutter 工具集，含 23 个网络工具 + 一台表达式计算器，支持 Web / Windows / Android / iOS。
+- **离线优先**：19 个工具纯本地计算；IP 归属地、DNS 查询、WHOIS、网络诊断要联网（`needsNetwork: true`，
+  卡片带 ☁ 标记），且只在非 Web 平台出现。
 - 工具清单（`lib/ui/tools/tool_catalog.dart` 的 `kTools`，顺序即展示顺序）：
   子网计算器、子网划分、VLSM 规划、子网速查表、掩码互转、网段重叠检测、DHCP 地址池、
   IPv6 子网工具、IP 属性判断、IP 排序去重、IP 协议号、路由汇总、路由优先级、
@@ -13,6 +15,9 @@
 - 应用图标来源是根目录的 `logo.jpg`（Web / Windows / Android 共用），由 `just icons` 整张等比缩放生成。
 - 网络计算全部写在 `lib/core/`（纯 Dart，不依赖 Flutter，可单独单测）：`ipv4.dart`、`ipv6.dart`；
   表达式解析与求值在 `lib/core/math_engine.dart`。
+- 联网能力在 `lib/services/`：`net_client*.dart`（HTTP GET，非 Web 用 `dart:io`，Web 抛
+  `unsupported`）、`net_probe*.dart`（TCP 探测，仅非 Web）、`net_types.dart`（`NetReply` / `NetError`）、
+  `json_util.dart`。工具页用 `NetToolStateMixin` + `ToolActionButton` + `NeedNetworkBadge`。
 - 一个工具一个目录 `lib/ui/tools/<tool>/`：`defined.dart`、`<tool>_lang.dart`、`<tool>_strings.dart`、
   `<tool>_page.dart`，计算与数据放在同目录的 `<tool>.dart`。
 - 多语言：`lib/l10n/`（`AppLanguage`、应用级文案 `AppStrings`、全局入口 `t`），工具语言包在

@@ -15,9 +15,11 @@
 
 ## 功能
 
-### 工具（18 个，全部离线）
+### 工具（23 个）
 
-导航栏的「工具」页以应用商店的形式列出全部工具，点开即用：
+导航栏的「工具」页以应用商店的形式列出全部工具，点开即用。其中 19 个纯本地计算 / 内置表，
+离线可用；**IP 归属地、DNS 查询、WHOIS 查询、网络诊断** 四个要联网（卡片上带 ☁ 标记），
+且只在 Windows / Android / iOS 上出现，Web 版不展示。
 
 | 工具 | 做什么 |
 | --- | --- |
@@ -39,9 +41,15 @@
 | MAC 地址转换 | 冒号 / 横线 / 连续 / Cisco 点分写法互转，另给 OUI、EUI-64 与链路本地地址 |
 | 带宽换算 | 换算与传输两个 tab：bps 与 B/s 体系互换、按文件大小与链路速率算传输耗时 |
 | 带宽时延 | 按带宽与 RTT 算 BDP，给出吃满带宽所需的 TCP 窗口、在途报文数与窗口缩放 |
+| IP 归属地 ☁ | 查 IP 的国家、省市、经纬度、运营商与 ASN（ipwho.is），留空则查本机出口 IP |
+| DNS 查询 ☁ | 经 DNS over HTTPS 查 A / AAAA / CNAME / MX / TXT / NS / SOA / SRV / CAA / PTR，可切 Google / Cloudflare |
+| DNS 服务器 | 公共 DNS 与电信 / 联通 / 移动各省 DNS 地址速查（内置表，离线） |
+| WHOIS 查询 ☁ | 经 RDAP 查域名 / IP 段的注册商、状态标记、域名服务器与注册 / 到期时间 |
+| 网络诊断 ☁ | 三个 tab：TCP 探测（近似 ping）、端口扫描、HTTP 下载测速 |
 
 - 每个工具都记得上次填的内容（键 `tool.<工具 id>`，值是一小段 JSON），离开页面时与停止输入 400 ms 后各写一次盘
-- 有 tab 的工具可以在设置页选「默认标签页」（掩码互转、带宽换算、DHCP 地址池）
+- 有 tab 的工具可以在设置页选「默认标签页」（掩码互转、带宽换算、DHCP 地址池、网络诊断）
+- 联网工具只发 HTTPS 请求（`dart:io` 的 `HttpClient`，桌面 / 移动端），Web 版不编译这些工具
 - 结果行右侧自带复制按钮，批量类结果支持一次复制全部 / 复制报告
 - 工具卡片右上角的图钉可以置顶，置顶数量可在设置页调整（2 ~ 5，默认 3）
 - 工具页有搜索框，按名称与卖点过滤；搜不到时给空态提示与「清空搜索」
@@ -78,7 +86,7 @@
 
 工具 id：`ip_calc` `subnet_split` `vlsm` `subnet_sheet` `mask_tool` `cidr_overlap` `dhcp_pool` `ipv6_tool` `ip_check`
 `ip_sort` `ip_protocol` `route_sum` `route_priority` `vlan_planner` `vlan_check` `mac_tool` `bandwidth`
-`bdp`。
+`bdp` `ip_geo` `dns_lookup` `dns_servers` `whois` `net_diag`（后四个联网工具在 Web 上不可用）。
 
 ## 开发
 

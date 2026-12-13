@@ -10,9 +10,15 @@ import 'package:network_assistant/ui/tools/cidr_overlap/cidr_overlap_strings.dar
 import 'package:network_assistant/ui/tools/dhcp_pool/dhcp_config.dart';
 import 'package:network_assistant/ui/tools/dhcp_pool/dhcp_pool.dart';
 import 'package:network_assistant/ui/tools/dhcp_pool/dhcp_pool_strings.dart';
+import 'package:network_assistant/ui/tools/dns_lookup/dns_lookup.dart';
+import 'package:network_assistant/ui/tools/dns_lookup/dns_lookup_strings.dart';
+import 'package:network_assistant/ui/tools/dns_servers/dns_servers.dart';
+import 'package:network_assistant/ui/tools/dns_servers/dns_servers_strings.dart';
 import 'package:network_assistant/ui/tools/ip_calc/ip_calc_strings.dart';
 import 'package:network_assistant/ui/tools/ip_check/ip_check.dart';
 import 'package:network_assistant/ui/tools/ip_check/ip_check_strings.dart';
+import 'package:network_assistant/ui/tools/ip_geo/ip_geo.dart';
+import 'package:network_assistant/ui/tools/ip_geo/ip_geo_strings.dart';
 import 'package:network_assistant/ui/tools/ip_protocol/ip_protocol.dart';
 import 'package:network_assistant/ui/tools/ip_protocol/ip_protocol_strings.dart';
 import 'package:network_assistant/ui/tools/ip_sort/ip_sort.dart';
@@ -23,6 +29,8 @@ import 'package:network_assistant/ui/tools/mac_tool/mac_tool.dart';
 import 'package:network_assistant/ui/tools/mac_tool/mac_tool_strings.dart';
 import 'package:network_assistant/ui/tools/mask_tool/mask_tool.dart';
 import 'package:network_assistant/ui/tools/mask_tool/mask_tool_strings.dart';
+import 'package:network_assistant/ui/tools/net_diag/net_diag.dart';
+import 'package:network_assistant/ui/tools/net_diag/net_diag_strings.dart';
 import 'package:network_assistant/ui/tools/route_priority/route_priority.dart';
 import 'package:network_assistant/ui/tools/route_priority/route_priority_strings.dart';
 import 'package:network_assistant/ui/tools/route_sum/route_sum.dart';
@@ -39,6 +47,8 @@ import 'package:network_assistant/ui/tools/vlan_planner/vlan_planner.dart';
 import 'package:network_assistant/ui/tools/vlan_planner/vlan_planner_strings.dart';
 import 'package:network_assistant/ui/tools/vlsm/vlsm.dart';
 import 'package:network_assistant/ui/tools/vlsm/vlsm_strings.dart';
+import 'package:network_assistant/ui/tools/whois/whois.dart';
+import 'package:network_assistant/ui/tools/whois/whois_strings.dart';
 import 'package:network_assistant/ui/tools/widgets/tool_localization.dart';
 
 /// 所有工具的文案包，供完整性测试遍历。
@@ -47,13 +57,17 @@ final Map<String, ToolStrings> _packs = <String, ToolStrings>{
   'bdp': kBdpStrings,
   'cidr_overlap': kCidrOverlapStrings,
   'dhcp_pool': kDhcpPoolStrings,
+  'dns_lookup': kDnsLookupStrings,
+  'dns_servers': kDnsServersStrings,
   'ip_calc': kIpCalcStrings,
   'ip_check': kIpCheckStrings,
+  'ip_geo': kIpGeoStrings,
   'ip_protocol': kIpProtocolStrings,
   'ip_sort': kIpSortStrings,
   'ipv6_tool': kIpv6ToolStrings,
   'mac_tool': kMacToolStrings,
   'mask_tool': kMaskToolStrings,
+  'net_diag': kNetDiagStrings,
   'route_priority': kRoutePriorityStrings,
   'route_sum': kRouteSumStrings,
   'subnet_sheet': kSubnetSheetStrings,
@@ -61,6 +75,7 @@ final Map<String, ToolStrings> _packs = <String, ToolStrings>{
   'vlan_check': kVlanCheckStrings,
   'vlan_planner': kVlanPlannerStrings,
   'vlsm': kVlsmStrings,
+  'whois': kWhoisStrings,
 };
 
 void main() {
@@ -475,6 +490,214 @@ void main() {
       expect(tcp.nameFor(AppLanguage.en), 'TCP');
       expect(tcp.nameFor(AppLanguage.zhHans), contains('TCP'));
       expect(tcp.nameFor(AppLanguage.zhHant), contains('TCP'));
+    });
+  });
+
+  group('IP 归属地', () {
+    test('解析 ipwho.is 的应答', () {
+      const body = """
+      {"ip":"8.8.8.8","success":true,"type":"IPv4","country":"United States",
+       "country_code":"US","region":"California","city":"Mountain View",
+       "postal":"94043","latitude":37.4,"longitude":-122.1,
+       "flag":{"emoji":"\u{1F1FA}\u{1F1F8}"},
+       "connection":{"asn":15169,"org":"Google LLC","isp":"Google LLC",
+       "domain":"google.com"},
+       "timezone":{"id":"America/Los_Angeles","utc":"-07:00"}}
+      """;
+      final info = IpGeoInfo.parse(body)!;
+      expect(info.ip, '8.8.8.8');
+      expect(info.type, 'IPv4');
+      expect(info.countryLabel, startsWith('United States'));
+      expect(info.regionLabel, 'California · Mountain View');
+      expect(info.asn, '15169');
+      expect(info.isp, 'Google LLC');
+      expect(info.timezone, 'America/Los_Angeles');
+      expect(info.coordinates, '37.4000, -122.1000');
+    });
+
+    test('失败应答返回 null', () {
+      expect(
+        IpGeoInfo.parse('{"success":false,"message":"invalid IP"}'),
+        isNull,
+      );
+      expect(IpGeoInfo.parse('[]'), isNull);
+    });
+
+    test('输入校验与查询地址', () {
+      expect(isLookupAddress(''), isTrue);
+      expect(isLookupAddress('8.8.8.8'), isTrue);
+      expect(isLookupAddress('2001:4860::8888'), isTrue);
+      expect(isLookupAddress('not an ip'), isFalse);
+      expect(ipGeoUri('').toString(), 'https://ipwho.is/');
+      expect(ipGeoUri('1.1.1.1').toString(), 'https://ipwho.is/1.1.1.1');
+    });
+  });
+
+  group('DNS 查询', () {
+    test('解析 DoH 应答', () {
+      const body = """
+      {"Status":0,"Answer":[
+        {"name":"example.com.","type":1,"TTL":3600,"data":"93.184.216.34"},
+        {"name":"example.com.","type":28,"TTL":3600,"data":"2606:2800::1"}
+      ]}
+      """;
+      final result = DnsLookupResult.parse(body)!;
+      expect(result.isNoError, isTrue);
+      expect(result.answers.length, 2);
+      expect(result.answers.first.type, 'A');
+      expect(result.answers.last.type, 'AAAA');
+      expect(result.answers.first.ttl, 3600);
+      expect(result.statusKey, isNull);
+    });
+
+    test('无法解析时返回 null', () {
+      expect(DnsLookupResult.parse('{}'), isNull);
+      expect(DnsLookupResult.parse('null'), isNull);
+    });
+
+    test('状态码映射到文案键', () {
+      const nxdomain = '{"Status":3,"Authority":[]}';
+      final result = DnsLookupResult.parse(nxdomain)!;
+      expect(result.statusKey, 'statusNxDomain');
+      expect(result.answers, isEmpty);
+      expect(
+        DnsLookupResult.parse('{"Status":2}')!.statusKey,
+        'statusServFail',
+      );
+      expect(DnsLookupResult.parse('{"Status":99}')!.statusKey, 'statusOther');
+    });
+
+    test('域名校验与查询地址', () {
+      expect(isLookupName('example.com'), isTrue);
+      expect(isLookupName('_sip._tcp.example.com'), isTrue);
+      expect(isLookupName(''), isFalse);
+      expect(isLookupName('has space.com'), isFalse);
+      final uri = DohServer.aliDns.uri('example.com', DnsRecordType.mx);
+      expect(uri.host, 'dns.alidns.com');
+      expect(uri.queryParameters['name'], 'example.com');
+      expect(uri.queryParameters['type'], 'MX');
+      expect(DohServer.cloudflare.headers['accept'], 'application/dns-json');
+    });
+  });
+
+  group('WHOIS 查询', () {
+    test('域名应答解析注册商与时间', () {
+      const body = """
+      {"objectClassName":"domain","ldhName":"EXAMPLE.COM","handle":"233679",
+       "status":["client transfer prohibited"],
+       "events":[{"eventAction":"registration","eventDate":"1995-08-14T04:00:00Z"},
+                 {"eventAction":"expiration","eventDate":"2025-08-13T04:00:00Z"}],
+       "nameservers":[{"ldhName":"a.iana-servers.net"}],
+       "entities":[{"roles":["registrar"],
+         "vcardArray":["vcard",[["version",{},"text","4.0"],
+                                ["fn",{},"text","RESERVED-Internet Assigned Numbers Authority"]]]}]}
+      """;
+      final info = WhoisInfo.parse(body)!;
+      expect(info.name, 'EXAMPLE.COM');
+      expect(info.handle, '233679');
+      expect(info.registrar, contains('Internet Assigned'));
+      expect(info.status.single, 'client transfer prohibited');
+      expect(info.nameservers.single, 'A.IANA-SERVERS.NET');
+      expect(info.orderedEvents.length, 2);
+      expect(info.orderedEvents.first, ('registration', '1995-08-14'));
+      expect(info.orderedEvents.last, ('expiration', '2025-08-13'));
+    });
+
+    test('IP 段的地址范围', () {
+      const body = """
+      {"objectClassName":"ip network","handle":"NET-8-8-8-0-1",
+       "name":"LVLT-GOGL-8-8-8","startAddress":"8.8.8.0","endAddress":"8.8.8.255",
+       "country":"US","status":["active"]}
+      """;
+      final info = WhoisInfo.parse(body)!;
+      expect(info.ipRange, '8.8.8.0 - 8.8.8.255');
+      expect(info.country, 'US');
+      expect(info.registrar, isEmpty);
+    });
+
+    test('输入判断与 RDAP 地址', () {
+      expect(
+        rdapRequest('example.com')!.uri.toString(),
+        'https://rdap.org/domain/example.com',
+      );
+      expect(rdapRequest('https://example.com/path')!.kind, WhoisTarget.domain);
+      final ip = rdapRequest('8.8.8.8')!;
+      expect(ip.kind, WhoisTarget.ip);
+      expect(ip.uri.toString(), 'https://rdap.org/ip/8.8.8.8');
+      expect(rdapRequest('not a domain'), isNull);
+      expect(rdapRequest(''), isNull);
+    });
+  });
+
+  group('DNS 服务器表', () {
+    test('公共 DNS 都有主用地址', () {
+      expect(kPublicDns, isNotEmpty);
+      for (final server in kPublicDns) {
+        expect(server.primary, isNotEmpty);
+        expect(parseIpv4(server.primary), isNotNull, reason: server.id);
+        if (server.secondary.isNotEmpty) {
+          expect(parseIpv4(server.secondary), isNotNull, reason: server.id);
+        }
+      }
+    });
+
+    test('运营商分组都有地址', () {
+      expect(kCarrierDns.length, 3);
+      for (final group in kCarrierDns) {
+        expect(group.servers, isNotEmpty, reason: group.id);
+        for (final server in group.servers) {
+          expect(parseIpv4(server.primary), isNotNull, reason: server.city);
+        }
+        for (final language in [
+          AppLanguage.zhHans,
+          AppLanguage.zhHant,
+          AppLanguage.en,
+        ]) {
+          expect(kDnsServersStrings[language]!.containsKey(group.id), isTrue);
+        }
+      }
+      expect(dnsPairText('1.1.1.1', ''), '1.1.1.1');
+      expect(dnsPairText('1.1.1.1', '1.0.0.1'), '1.1.1.1  /  1.0.0.1');
+    });
+  });
+
+  group('网络诊断', () {
+    test('丢包与统计', () {
+      final stats = PingStats([1.0, null, 3.0]);
+      expect(stats.sent, 3);
+      expect(stats.received, 2);
+      expect(stats.loss, closeTo(1 / 3, 1e-9));
+      expect(stats.min, 1.0);
+      expect(stats.max, 3.0);
+      expect(stats.avg, 2.0);
+
+      final lost = PingStats([null, null]);
+      expect(lost.loss, 1);
+      expect(lost.avg, isNull);
+      expect(PingStats(const []).loss, 0);
+    });
+
+    test('端口列表解析', () {
+      expect(parsePortList('22,80,443'), [22, 80, 443]);
+      expect(parsePortList('1-4'), [1, 2, 3, 4]);
+      expect(parsePortList('80 443,80'), [80, 443]);
+      expect(parsePortList('0'), isNull);
+      expect(parsePortList('65536'), isNull);
+      expect(parsePortList('5-1'), isNull);
+      expect(parsePortList('1-1024'), isNull);
+      expect(parsePortList('22,a'), isNull);
+      expect(parsePortList(''), isNull);
+    });
+
+    test('测速地址拼接', () {
+      expect(
+        speedTestUri(kDefaultSpeedUrl, 1024).toString(),
+        'https://speed.cloudflare.com/__down?bytes=1024',
+      );
+      expect(
+        speedTestUri('https://example.com/down?x=1', 10).toString(),
+        'https://example.com/down?x=1&bytes=10',
+      );
     });
   });
 }

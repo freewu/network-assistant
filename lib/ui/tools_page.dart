@@ -388,25 +388,48 @@ class _ToolCard extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [
-                              tool.color.withValues(alpha: 0.9),
-                              tool.color.withValues(alpha: 0.55),
-                            ],
+                      Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          Container(
+                            width: 40,
+                            height: 40,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              gradient: LinearGradient(
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                                colors: [
+                                  tool.color.withValues(alpha: 0.9),
+                                  tool.color.withValues(alpha: 0.55),
+                                ],
+                              ),
+                            ),
+                            child: Icon(
+                              tool.icon,
+                              size: 21,
+                              color: AppColors.onPrimary,
+                            ),
                           ),
-                        ),
-                        child: Icon(
-                          tool.icon,
-                          size: 21,
-                          color: AppColors.onPrimary,
-                        ),
+                          // 需要联网的工具在图标右下角标一朵云
+                          if (tool.needsNetwork)
+                            Positioned(
+                              right: -3,
+                              bottom: -3,
+                              child: Container(
+                                padding: const EdgeInsets.all(1.5),
+                                decoration: BoxDecoration(
+                                  color: AppColors.surface,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  Icons.cloud_queue_rounded,
+                                  size: 11,
+                                  color: AppColors.secondary,
+                                ),
+                              ),
+                            ),
+                        ],
                       ),
                       const SizedBox(height: 8),
                       Text(

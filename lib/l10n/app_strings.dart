@@ -106,7 +106,7 @@ class _ZhHansStrings extends AppStrings {
   @override
   String get toolsTitle => '工具';
   @override
-  String get toolsOffline => '全部内置，离线可用';
+  String get toolsOffline => '离线优先，☁ 标记的需要联网';
   @override
   String toolsCount(int count) => '$count 个应用';
   @override
@@ -162,7 +162,7 @@ class _ZhHansStrings extends AppStrings {
   @override
   String get settingsAbout => '关于';
   @override
-  String get aboutDescription => '子网计算、VLAN 规划、路由汇总等网络工程师常用工具，全部离线可用。';
+  String get aboutDescription => '子网计算、VLAN 规划、路由汇总等网络工程师常用工具，绝大多数离线可用。';
   @override
   String get aboutVersion => '版本';
   @override
@@ -189,7 +189,7 @@ class _ZhHantStrings extends AppStrings {
   @override
   String get toolsTitle => '工具';
   @override
-  String get toolsOffline => '全部內建，離線可用';
+  String get toolsOffline => '離線優先，☁ 標記的需要連網';
   @override
   String toolsCount(int count) => '$count 個應用';
   @override
@@ -245,7 +245,7 @@ class _ZhHantStrings extends AppStrings {
   @override
   String get settingsAbout => '關於';
   @override
-  String get aboutDescription => '子網計算、VLAN 規劃、路由彙總等網路工程師常用工具，全部離線可用。';
+  String get aboutDescription => '子網計算、VLAN 規劃、路由彙總等網路工程師常用工具，絕大多數離線可用。';
   @override
   String get aboutVersion => '版本';
   @override
@@ -272,7 +272,7 @@ class _EnStrings extends AppStrings {
   @override
   String get toolsTitle => 'Tools';
   @override
-  String get toolsOffline => 'All built in, works offline';
+  String get toolsOffline => 'Offline first; ☁ needs a network';
   @override
   String toolsCount(int count) => count == 1 ? '1 app' : '$count apps';
   @override
@@ -335,7 +335,7 @@ class _EnStrings extends AppStrings {
   String get settingsAbout => 'About';
   @override
   String get aboutDescription =>
-      'Subnet math, VLAN planning, route summarization and more — all offline.';
+      'Subnet math, VLAN planning, route summarization and more — mostly offline.';
   @override
   String get aboutVersion => 'Version';
   @override
@@ -362,7 +362,7 @@ class _JaStrings extends AppStrings {
   @override
   String get toolsTitle => 'ツール';
   @override
-  String get toolsOffline => 'すべて内蔵、オフラインでも使えます';
+  String get toolsOffline => 'オフライン優先、☁ はネットワーク必須';
   @override
   String toolsCount(int count) => '$count 個のアプリ';
   @override
@@ -420,7 +420,7 @@ class _JaStrings extends AppStrings {
   String get settingsAbout => 'このアプリについて';
   @override
   String get aboutDescription =>
-      'サブネット計算、VLAN 設計、ルート集約など、ネットワークエンジニア向けのツールをオフラインで。';
+      'サブネット計算、VLAN 設計、ルート集約など、ネットワークエンジニア向けのツール集。ほぼオフラインで使えます。';
   @override
   String get aboutVersion => 'バージョン';
   @override
@@ -447,7 +447,7 @@ class _EsStrings extends AppStrings {
   @override
   String get toolsTitle => 'Herramientas';
   @override
-  String get toolsOffline => 'Todo integrado, funciona sin conexión';
+  String get toolsOffline => 'Offline primero; ☁ requiere red';
   @override
   String toolsCount(int count) => count == 1 ? '1 app' : '$count apps';
   @override
@@ -510,7 +510,7 @@ class _EsStrings extends AppStrings {
   String get settingsAbout => 'Acerca de';
   @override
   String get aboutDescription =>
-      'Cálculo de subredes, planificación de VLAN, sumarización de rutas y más, todo sin conexión.';
+      'Cálculo de subredes, planificación de VLAN, sumarización de rutas y más, casi todo sin conexión.';
   @override
   String get aboutVersion => 'Versión';
   @override
