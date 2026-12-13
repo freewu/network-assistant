@@ -6,7 +6,7 @@
     <title>网工助手 · 网络工程师的离线工具箱</title>
     <meta
       name="description"
-      content="网工助手是一款用 Flutter 写的网络工程师离线工具集：子网计算、VLSM 与 VLAN 规划、掩码互转、网段重叠检测、DHCP 地址池、路由汇总与优先级、IPv6、MAC、带宽换算，外加一台表达式计算器。"
+      content="网工助手是一款用 Flutter 写的网络工程师离线工具集：子网计算、VLSM 与 VLAN 规划、掩码互转、网段重叠检测、DHCP 地址池、路由汇总与优先级、IPv6、MAC、带宽换算与带宽时延，外加一台表达式计算器。"
     />
     <link rel="icon" href="assets/logo.jpg" />
     <link rel="stylesheet" href="assets/site.css" />
@@ -32,7 +32,7 @@
         <div class="hero">
           <div>
             <div class="badges">
-              <span class="badge hot">17 个网络工具</span>
+              <span class="badge hot">18 个网络工具</span>
               <span class="badge">完全离线</span>
               <span class="badge">Web / Windows / Android</span>
               <span class="badge">五种语言</span>
@@ -52,7 +52,7 @@
           <figure class="shot">
             <img
               src="shots/tools.png"
-              alt="网工助手的工具页，17 个网络工具以卡片形式排列"
+              alt="网工助手的工具页，18 个网络工具以卡片形式排列"
               width="390"
             />
             <figcaption>工具页：搜索、置顶、按名称过滤，点开即用</figcaption>
@@ -70,7 +70,7 @@
           <div class="highlights">
             <div class="card">
               <div class="ico">∑</div>
-              <h3>17 个工具，一个入口</h3>
+              <h3>18 个工具，一个入口</h3>
               <p>
                 从子网切分到 VLAN 规划、路由汇总，再到 MAC 与带宽换算，日常要算的都在这里，
                 不必在浏览器标签之间来回找在线工具。
@@ -106,7 +106,7 @@
       <!-- ------------------------------------------------------------ 工具 -->
       <section id="tools">
         <div class="wrap">
-          <h2>17 个网络工具</h2>
+          <h2>18 个网络工具</h2>
           <p class="sub">
             每张卡片都是实机截图。工具之间共用一套输入记忆：填过的地址、前缀、VLAN
             号下次打开还在。
@@ -229,6 +229,13 @@
               <div class="body">
                 <h3>带宽换算</h3>
                 <p>bps 与 B/s 互换，按文件大小算清传输耗时</p>
+              </div>
+            </article>
+            <article class="tool">
+              <img src="shots/bdp.png" alt="带宽时延界面" loading="lazy" />
+              <div class="body">
+                <h3>带宽时延</h3>
+                <p>带宽 × RTT 算 BDP，窗口该开多大一目了然</p>
               </div>
             </article>
           </div>

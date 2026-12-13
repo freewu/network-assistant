@@ -43,7 +43,7 @@ URL="http://localhost:$PORT"
 
 TOOL_IDS="ip_calc subnet_split vlsm subnet_sheet mask_tool cidr_overlap dhcp_pool \
 ipv6_tool ip_check ip_sort ip_protocol route_sum route_priority \
-vlan_planner vlan_check mac_tool bandwidth"
+vlan_planner vlan_check mac_tool bandwidth bdp"
 
 # README 截图清单：文件名|窗口尺寸|URL
 plan_readme() {

@@ -1,5 +1,6 @@
 import '../../l10n/app_language.dart';
 import 'bandwidth/defined.dart';
+import 'bdp/defined.dart';
 import 'cidr_overlap/defined.dart';
 import 'dhcp_pool/defined.dart';
 import 'ip_calc/defined.dart';
@@ -40,6 +41,7 @@ final List<ToolInfo> kTools = <ToolInfo>[
   vlanCheckTool,
   macTool,
   bandwidthTool,
+  bdpTool,
 ];
 
 /// 按 id 找工具，找不到返回 null（深链参数可能已失效）。

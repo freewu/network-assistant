@@ -3,6 +3,8 @@ import 'package:network_assistant/core/ipv4.dart';
 import 'package:network_assistant/l10n/app_language.dart';
 import 'package:network_assistant/ui/tools/bandwidth/bandwidth.dart';
 import 'package:network_assistant/ui/tools/bandwidth/bandwidth_strings.dart';
+import 'package:network_assistant/ui/tools/bdp/bdp.dart';
+import 'package:network_assistant/ui/tools/bdp/bdp_strings.dart';
 import 'package:network_assistant/ui/tools/cidr_overlap/cidr_overlap.dart';
 import 'package:network_assistant/ui/tools/cidr_overlap/cidr_overlap_strings.dart';
 import 'package:network_assistant/ui/tools/dhcp_pool/dhcp_config.dart';
@@ -42,6 +44,7 @@ import 'package:network_assistant/ui/tools/widgets/tool_localization.dart';
 /// 所有工具的文案包，供完整性测试遍历。
 final Map<String, ToolStrings> _packs = <String, ToolStrings>{
   'bandwidth': kBandwidthStrings,
+  'bdp': kBdpStrings,
   'cidr_overlap': kCidrOverlapStrings,
   'dhcp_pool': kDhcpPoolStrings,
   'ip_calc': kIpCalcStrings,
@@ -424,6 +427,36 @@ void main() {
       expect(seconds, closeTo(80, 1e-6));
       expect(splitDuration(80).hours, 0);
       expect(splitDuration(0).seconds, 0);
+    });
+  });
+
+  group('带宽时延积', () {
+    test('BDP 与所需窗口', () {
+      final bdp = BdpResult(bitsPerSecond: 100e6, rttMs: 40);
+      expect(bdp.bits, closeTo(4e6, 1));
+      expect(bdp.bytes, closeTo(5e5, 1));
+      expect(bdp.kib, closeTo(488.28, 0.01));
+      expect(bdp.segments, closeTo(342.5, 0.1));
+      // 65535 × 2³ = 524280 ≥ 500000
+      expect(bdp.windowScale, 3);
+    });
+
+    test('窗口缩放位数', () {
+      expect(windowScaleBits(60000), 0);
+      expect(windowScaleBits(65535), 0);
+      expect(windowScaleBits(131070), 1);
+      expect(windowScaleBits(1e12), kMaxWindowScale);
+    });
+
+    test('给定窗口的吞吐与显示单位', () {
+      final bdp = BdpResult(bitsPerSecond: 1e9, rttMs: 50);
+      expect(bdp.throughputWithWindow(65536), closeTo(10485760, 1));
+      expect(
+        BdpResult(bitsPerSecond: 1e9, rttMs: 0).throughputWithWindow(1024),
+        double.infinity,
+      );
+      expect(formatBitRate(94.5e6), '94.5 Mbps');
+      expect(formatBitRate(800), '800 bps');
     });
   });
 

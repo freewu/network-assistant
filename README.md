@@ -15,7 +15,7 @@
 
 ## 功能
 
-### 工具（17 个，全部离线）
+### 工具（18 个，全部离线）
 
 导航栏的「工具」页以应用商店的形式列出全部工具，点开即用：
 
@@ -38,6 +38,7 @@
 | VLAN ID 校验 | 判断 VLAN ID 属于默认 / 普通 / 遗留 / 扩展 / 保留哪一类，能否用于业务 |
 | MAC 地址转换 | 冒号 / 横线 / 连续 / Cisco 点分写法互转，另给 OUI、EUI-64 与链路本地地址 |
 | 带宽换算 | 换算与传输两个 tab：bps 与 B/s 体系互换、按文件大小与链路速率算传输耗时 |
+| 带宽时延 | 按带宽与 RTT 算 BDP，给出吃满带宽所需的 TCP 窗口、在途报文数与窗口缩放 |
 
 - 每个工具都记得上次填的内容（键 `tool.<工具 id>`，值是一小段 JSON），离开页面时与停止输入 400 ms 后各写一次盘
 - 有 tab 的工具可以在设置页选「默认标签页」（掩码互转、带宽换算、DHCP 地址池）
@@ -76,7 +77,8 @@
 另支持 `?theme=light|dark` 与 `?lang=zh-Hans|zh-Hant|en|ja|es`（截图与分享用）。
 
 工具 id：`ip_calc` `subnet_split` `vlsm` `subnet_sheet` `mask_tool` `cidr_overlap` `dhcp_pool` `ipv6_tool` `ip_check`
-`ip_sort` `ip_protocol` `route_sum` `route_priority` `vlan_planner` `vlan_check` `mac_tool` `bandwidth`。
+`ip_sort` `ip_protocol` `route_sum` `route_priority` `vlan_planner` `vlan_check` `mac_tool` `bandwidth`
+`bdp`。
 
 ## 开发
 
