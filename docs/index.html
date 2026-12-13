@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>网工助手 · 网络工程师的离线工具箱</title>
+    <meta
+      name="description"
+      content="网工助手是一款用 Flutter 写的网络工程师离线工具集：子网计算、VLSM 与 VLAN 规划、掩码互转、网段重叠检测、DHCP 地址池、路由汇总与优先级、IPv6、MAC、带宽换算，外加一台表达式计算器。"
+    />
+    <link rel="icon" href="assets/logo.jpg" />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <img src="assets/logo.jpg" alt="网工助手图标" />
+        <strong>网工助手</strong>
+        <nav>
+          <a href="#features">特点</a>
+          <a href="#tools">工具</a>
+          <a href="#calculator">计算</a>
+          <a href="#settings">设置</a>
+          <a href="#dev">开发</a>
+          <a href="https://github.com/freewu/network-assistant">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <div class="hero">
+          <div>
+            <div class="badges">
+              <span class="badge hot">17 个网络工具</span>
+              <span class="badge">完全离线</span>
+              <span class="badge">Web / Windows / Android</span>
+              <span class="badge">五种语言</span>
+            </div>
+            <h1>把子网、VLAN、路由<em>算清楚</em></h1>
+            <p class="lead">
+              网工助手是一款用 Flutter 写的网络工程师工具箱：划分子网、规划 VLAN、检查地址重叠、
+              生成 DHCP 地址池、汇总路由、换算带宽，全部离线可用，打开就算，不必再翻表格。
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="#tools">看看有哪些工具</a>
+              <a class="btn" href="https://github.com/freewu/network-assistant"
+                >GitHub 源码</a
+              >
+            </div>
+          </div>
+          <figure class="shot">
+            <img
+              src="shots/tools.png"
+              alt="网工助手的工具页，17 个网络工具以卡片形式排列"
+              width="390"
+            />
+            <figcaption>工具页：搜索、置顶、按名称过滤，点开即用</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- ------------------------------------------------------------ 特点 -->
+      <section id="features">
+        <div class="wrap">
+          <h2>为什么用它</h2>
+          <p class="sub">
+            网络排障现场往往没有网络。网工助手所有计算都在本地完成，不联网、不上传、不打断思路。
+          </p>
+          <div class="highlights">
+            <div class="card">
+              <div class="ico">∑</div>
+              <h3>17 个工具，一个入口</h3>
+              <p>
+                从子网切分到 VLAN 规划、路由汇总，再到 MAC 与带宽换算，日常要算的都在这里，
+                不必在浏览器标签之间来回找在线工具。
+              </p>
+            </div>
+            <div class="card">
+              <div class="ico">⏻</div>
+              <h3>完全离线</h3>
+              <p>
+                Web 版的 CanvasKit 与字体都打包在本地，断网也能打开；Windows 与 Android
+                版本更是原生可执行文件。
+              </p>
+            </div>
+            <div class="card">
+              <div class="ico">A</div>
+              <h3>五种界面语言</h3>
+              <p>
+                简体中文、繁體中文、English、日本語、Español 一键切换，工具文案随界面一起变。
+              </p>
+            </div>
+            <div class="card">
+              <div class="ico">◐</div>
+              <h3>深色与浅色</h3>
+              <p>
+                默认深色配色适合机房弱光，也能跟随系统或手动切到浅色；每个结果行都能一键复制，
+                粘贴进工单或配置里。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------ 工具 -->
+      <section id="tools">
+        <div class="wrap">
+          <h2>17 个网络工具</h2>
+          <p class="sub">
+            每张卡片都是实机截图。工具之间共用一套输入记忆：填过的地址、前缀、VLAN
+            号下次打开还在。
+          </p>
+          <div class="tools">
+            <article class="tool">
+              <img src="shots/ip_calc.png" alt="子网计算器界面" loading="lazy" />
+              <div class="body">
+                <h3>子网计算器</h3>
+                <p>网络地址、广播与可用主机一次算清</p>
+              </div>
+            </article>
+            <article class="tool">
+              <img src="shots/subnet_split.png" alt="子网划分界面" loading="lazy" />
+              <div class="body">
+                <h3>子网划分</h3>
+                <p>一个大网段拆成等长子网，逐段列出可用范围</p>
+              </div>
+            </article>
+            <article class="tool">
+              <img src="shots/vlsm.png" alt="VLSM 规划界面" loading="lazy" />
+              <div class="body">
+                <h3>VLSM 规划</h3>
+                <p>按需求大小从大到小分地址段，标出装不下的需求</p>
+              </div>
+            </article>
+            <article class="tool">
+              <img src="shots/subnet_sheet.png" alt="子网速查表界面" loading="lazy" />
+              <div class="body">
+                <h3>子网速查表</h3>
+                <p>一个地址，看清 /0 ~ /32 所有前缀的网段与主机数</p>
+              </div>
+            </article>
+            <article class="tool">
+              <img src="shots/mask_tool.png" alt="掩码互转界面" loading="lazy" />
+              <div class="body">
+                <h3>掩码互转</h3>
+                <p>掩码、反掩码、CIDR 三向转换，支持整列批量</p>
+              </div>
+            </article>
+            <article class="tool">
+              <img src="shots/cidr_overlap.png" alt="网段重叠检测界面" loading="lazy" />
+              <div class="body">
+                <h3>网段重叠检测</h3>
+                <p>批量检查地址规划有没有撞车，按冲突分组报告</p>
+              </div>
+            </article>
+            <article class="tool">
+              <img src="shots/dhcp_pool.png" alt="DHCP 地址池界面" loading="lazy" />
+              <div class="body">
+                <h3>DHCP 地址池</h3>
+                <p>扣掉网关与静态占用，顺手生成华为 / 思科配置</p>
+              </div>
+            </article>
+            <article class="tool">
+              <img src="shots/ipv6_tool.png" alt="IPv6 子网工具界面" loading="lazy" />
+              <div class="body">
+                <h3>IPv6 子网工具</h3>
+                <p>压缩、展开、网段与掩码、接口标识与地址类型</p>
+              </div>
+            </article>
+            <article class="tool">
+              <img src="shots/ip_check.png" alt="IP 属性判断界面" loading="lazy" />
+              <div class="body">
+                <h3>IP 属性判断</h3>
+                <p>私网、公网、回环、链路本地、组播一次看清</p>
+              </div>
+            </article>
+            <article class="tool">
+              <img src="shots/ip_sort.png" alt="IP 排序去重界面" loading="lazy" />
+              <div class="body">
+                <h3>IP 排序去重</h3>
+                <p>粘贴一列地址，按数值排好并去掉重复</p>
+              </div>
+            </article>
+            <article class="tool">
+              <img src="shots/ip_protocol.png" alt="IP 协议号界面" loading="lazy" />
+              <div class="body">
+                <h3>IP 协议号</h3>
+                <p>TCP 6、UDP 17、ICMP 1……常用 IANA 协议号速查</p>
+              </div>
+            </article>
+            <article class="tool">
+              <img src="shots/route_sum.png" alt="路由汇总界面" loading="lazy" />
+              <div class="body">
+                <h3>路由汇总</h3>
+                <p>多条明细合成一条汇总路由，标注是否精确覆盖</p>
+              </div>
+            </article>
+            <article class="tool">
+              <img src="shots/route_priority.png" alt="路由优先级界面" loading="lazy" />
+              <div class="body">
+                <h3>路由优先级</h3>
+                <p>华为优先级 / 思科 AD 对照表，按数值排序</p>
+              </div>
+            </article>
+            <article class="tool">
+              <img src="shots/vlan_planner.png" alt="VLAN 地址规划界面" loading="lazy" />
+              <div class="body">
+                <h3>VLAN 地址规划</h3>
+                <p>按主机数切分子网，配好网关并可导出 CSV</p>
+              </div>
+            </article>
+            <article class="tool">
+              <img src="shots/vlan_check.png" alt="VLAN ID 校验界面" loading="lazy" />
+              <div class="body">
+                <h3>VLAN ID 校验</h3>
+                <p>1 ~ 4094 哪些能用、哪些是保留的一查就懂</p>
+              </div>
+            </article>
+            <article class="tool">
+              <img src="shots/mac_tool.png" alt="MAC 地址转换界面" loading="lazy" />
+              <div class="body">
+                <h3>MAC 地址转换</h3>
+                <p>冒号 / 横线 / 连续 / 思科点分写法互换，顺带算 EUI-64</p>
+              </div>
+            </article>
+            <article class="tool">
+              <img src="shots/bandwidth.png" alt="带宽换算界面" loading="lazy" />
+              <div class="body">
+                <h3>带宽换算</h3>
+                <p>bps 与 B/s 互换，按文件大小算清传输耗时</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------------------------------------------------------- 计算器 -->
+      <section id="calculator">
+        <div class="wrap split">
+          <div class="text">
+            <h2>顺手也算得动表达式</h2>
+            <p class="sub">
+              除了网络工具，还带着一台自研解析的计算器：完整运算符优先级、隐式乘法、历史记录、
+              一键复制 LaTeX。
+            </p>
+            <ul class="list">
+              <li><b>三角与反三角</b>：sin cos tan…，DEG / RAD 可切换</li>
+              <li><b>指数与对数</b>：任意幂、exp / ln / log / lg / log2、√、cbrt</li>
+              <li><b>取整与组合</b>：floor ceil round、mod、阶乘、排列组合、gcd / lcm</li>
+              <li><b>高级</b>：求和、连乘、定积分、数值求导，常量 π e τ φ</li>
+              <li><b>工程写法</b>：支持 <code>1M</code>、<code>10u</code> 这类简写与 <code>ans</code> / <code>mem</code></li>
+            </ul>
+          </div>
+          <figure class="shot">
+            <img src="screenshots/calculator.png" alt="表达式计算器界面" loading="lazy" />
+            <figcaption>表达式计算器：实时结果、历史回填、LaTeX 复制</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------ 设置 -->
+      <section id="settings">
+        <div class="wrap">
+          <h2>设置与多语言</h2>
+          <p class="sub">
+            外观、语言、带 tab 工具的默认标签页、置顶数量与关于信息都在设置页；
+            设置只存本机，不上传任何数据。
+          </p>
+          <div class="gallery">
+            <figure>
+              <img src="shots/settings.png" alt="设置页" loading="lazy" />
+              <figcaption>设置：外观、语言、工具默认值</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="screenshots/light.png"
+                alt="浅色主题下的工具页"
+                loading="lazy"
+              />
+              <figcaption>浅色主题</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="screenshots/english.png"
+                alt="English 界面下的网段重叠检测"
+                loading="lazy"
+              />
+              <figcaption>English</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="screenshots/zh-hant.png"
+                alt="繁體中文界面下的 DHCP 地址池"
+                loading="lazy"
+              />
+              <figcaption>繁體中文</figcaption>
+            </figure>
+            <figure>
+              <img src="screenshots/mobile.png" alt="手机布局下的计算器" loading="lazy" />
+              <figcaption>手机布局</figcaption>
+            </figure>
+            <figure>
+              <img src="screenshots/tools.png" alt="桌面布局下的工具页" loading="lazy" />
+              <figcaption>桌面布局</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------ 开发 -->
+      <section id="dev">
+        <div class="wrap">
+          <h2>开发与构建</h2>
+          <p class="sub">
+            纯 Flutter 实现，网络计算放在不依赖 Flutter 的 <code>lib/core/</code> 里，可单独单测；
+            常规操作统一走 justfile。
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>命令</th>
+                  <th>作用</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>just check</code></td>
+                  <td>格式检查 + 静态分析 + 全部测试（提交前必跑）</td>
+                </tr>
+                <tr>
+                  <td><code>just test</code></td>
+                  <td>全部测试；<code>just test-tools</code> 只跑工具算法与文案</td>
+                </tr>
+                <tr>
+                  <td><code>just run</code> / <code>just web</code></td>
+                  <td>本地运行；Web 版用本地 CanvasKit 与字体，断网也能调</td>
+                </tr>
+                <tr>
+                  <td><code>just build-web</code></td>
+                  <td>构建自包含的 Web 产物到 <code>build/web</code></td>
+                </tr>
+                <tr>
+                  <td><code>just build-apk</code> / <code>just build-windows</code></td>
+                  <td>构建 Android APK / Windows 桌面版</td>
+                </tr>
+                <tr>
+                  <td><code>just icons</code></td>
+                  <td>由根目录 <code>logo.jpg</code> 生成全平台应用图标</td>
+                </tr>
+                <tr>
+                  <td><code>just shots</code></td>
+                  <td>重新生成本页与 README 用的截图（无头 Chrome）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <span>网工助手 · Flutter 开发 · MIT 许可</span>
+        <nav>
+          <a href="https://github.com/freewu/network-assistant">源码</a>
+          <a href="https://github.com/freewu/network-assistant/issues">反馈</a>
+          <a href="#tools">工具列表</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
