@@ -83,6 +83,16 @@ abstract class AppStrings {
   /// 设置卡片里「默认标签页」下拉框的标签。
   String get settingsDefaultTab;
 
+  /// 系统托盘设置卡片（只有 Windows 桌面版显示）。
+  String get settingsTray;
+  String get settingsTrayCloseToTray;
+  String get settingsTrayHint;
+
+  /// 托盘右键菜单的四个文案。
+  String get trayShow;
+  String get trayHide;
+  String get trayQuit;
+
   String get settingsAbout;
   String get aboutDescription;
   String get aboutVersion;
@@ -159,6 +169,18 @@ class _ZhHansStrings extends AppStrings {
   String get settingsToolDefaultsHint => '打开工具时默认展示哪个标签页；每个工具各记一套。';
   @override
   String get settingsDefaultTab => '默认标签页';
+  @override
+  String get settingsTray => '系统托盘';
+  @override
+  String get settingsTrayCloseToTray => '关闭窗口时最小化到托盘';
+  @override
+  String get settingsTrayHint => '开着时点窗口的关闭按钮只收进托盘，程序继续在后台；要彻底退出请用托盘右键菜单的「退出」。';
+  @override
+  String get trayShow => '显示主窗口';
+  @override
+  String get trayHide => '隐藏到托盘';
+  @override
+  String get trayQuit => '退出';
   @override
   String get settingsAbout => '关于';
   @override
@@ -242,6 +264,19 @@ class _ZhHantStrings extends AppStrings {
   String get settingsToolDefaultsHint => '開啟工具時預設展示哪個分頁；每個工具各記一套。';
   @override
   String get settingsDefaultTab => '預設分頁';
+  @override
+  String get settingsTray => '系統匣';
+  @override
+  String get settingsTrayCloseToTray => '關閉視窗時最小化到系統匣';
+  @override
+  String get settingsTrayHint =>
+      '開啟時按視窗的關閉鈕只會收進系統匣，程式繼續在背景執行；要完全結束請用系統匣右鍵選單的「結束」。';
+  @override
+  String get trayShow => '顯示主視窗';
+  @override
+  String get trayHide => '收進系統匣';
+  @override
+  String get trayQuit => '結束';
   @override
   String get settingsAbout => '關於';
   @override
@@ -332,6 +367,20 @@ class _EnStrings extends AppStrings {
   @override
   String get settingsDefaultTab => 'Default tab';
   @override
+  String get settingsTray => 'System tray';
+  @override
+  String get settingsTrayCloseToTray => 'Minimize to the tray on close';
+  @override
+  String get settingsTrayHint =>
+      'With this on, the close button only hides the window and the app keeps '
+      'running. Use "Quit" in the tray menu to really exit.';
+  @override
+  String get trayShow => 'Show window';
+  @override
+  String get trayHide => 'Hide to tray';
+  @override
+  String get trayQuit => 'Quit';
+  @override
   String get settingsAbout => 'About';
   @override
   String get aboutDescription =>
@@ -416,6 +465,19 @@ class _JaStrings extends AppStrings {
   String get settingsToolDefaultsHint => 'ツールを開いたときに表示するタブを記憶します（ツールごと）。';
   @override
   String get settingsDefaultTab => '既定のタブ';
+  @override
+  String get settingsTray => 'システムトレイ';
+  @override
+  String get settingsTrayCloseToTray => '閉じるときはトレイに最小化';
+  @override
+  String get settingsTrayHint =>
+      'オンにすると閉じるボタンはウインドウを隠すだけで、アプリはバックグラウンドで動き続けます。完全に終了するにはトレイメニューの「終了」を使ってください。';
+  @override
+  String get trayShow => 'ウインドウを表示';
+  @override
+  String get trayHide => 'トレイに隠す';
+  @override
+  String get trayQuit => '終了';
   @override
   String get settingsAbout => 'このアプリについて';
   @override
@@ -506,6 +568,19 @@ class _EsStrings extends AppStrings {
       'Qué pestaña abre cada herramienta. Cada una guarda su elección.';
   @override
   String get settingsDefaultTab => 'Pestaña por defecto';
+  @override
+  String get settingsTray => 'Bandeja del sistema';
+  @override
+  String get settingsTrayCloseToTray => 'Minimizar a la bandeja al cerrar';
+  @override
+  String get settingsTrayHint =>
+      'Con esto activado, cerrar la ventana solo la oculta y la aplicación sigue en segundo plano. Usa «Salir» en el menú de la bandeja para terminarla.';
+  @override
+  String get trayShow => 'Mostrar ventana';
+  @override
+  String get trayHide => 'Ocultar en la bandeja';
+  @override
+  String get trayQuit => 'Salir';
   @override
   String get settingsAbout => 'Acerca de';
   @override

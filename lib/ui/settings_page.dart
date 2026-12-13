@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../l10n/app_i18n.dart';
 import '../l10n/app_language.dart';
+import '../services/tray_service.dart';
 import '../state/settings_controller.dart';
 import '../theme/app_theme.dart';
 import 'tools/tool_tabs.dart';
@@ -83,6 +84,48 @@ class SettingsPage extends StatelessWidget {
                     ],
                   ),
                 ),
+                if (traySupported) ...[
+                  const SizedBox(height: 12),
+                  SettingsCard(
+                    icon: Icons.notifications_active_outlined,
+                    title: t.settingsTray,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                t.settingsTrayCloseToTray,
+                                style: TextStyle(
+                                  color: AppColors.textPrimary,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ),
+                            Switch(
+                              key: const Key('settings-tray-close-to-tray'),
+                              value: controller.closeToTray,
+                              onChanged: (value) {
+                                controller.setCloseToTray(value);
+                                setTrayCloseToTray(value);
+                              },
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          t.settingsTrayHint,
+                          style: TextStyle(
+                            color: AppColors.textSecondary,
+                            fontSize: 10.5,
+                            height: 1.5,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 12),
                 ToolsSetting(controller: controller),
                 if (kToolTabs.isNotEmpty) ...[

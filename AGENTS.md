@@ -18,6 +18,10 @@
 - 联网能力在 `lib/services/`：`net_client*.dart`（HTTP GET，非 Web 用 `dart:io`，Web 抛
   `unsupported`）、`net_probe*.dart`（TCP 探测，仅非 Web）、`net_types.dart`（`NetReply` / `NetError`）、
   `json_util.dart`。工具页用 `NetToolStateMixin` + `ToolActionButton` + `NeedNetworkBadge`。
+- 系统托盘只在 Windows 桌面版有：原生实现在 `windows/runner/tray_icon.cpp`（托盘图标 + 右键菜单），
+  `flutter_window.cpp` 负责拦 `WM_CLOSE` 收进托盘、并通过 `network_assistant/tray` 通道收发
+  （menu 文案、开关状态、退出）；Dart 侧是 `lib/services/tray_service*.dart`（Web 空实现），
+  设置在 `SettingsController.closeToTray`。改 runner 的 C++ 源码注意 UTF-8 编码（`/utf-8` 编译项已加）。
 - 一个工具一个目录 `lib/ui/tools/<tool>/`：`defined.dart`、`<tool>_lang.dart`、`<tool>_strings.dart`、
   `<tool>_page.dart`，计算与数据放在同目录的 `<tool>.dart`。
 - 多语言：`lib/l10n/`（`AppLanguage`、应用级文案 `AppStrings`、全局入口 `t`），工具语言包在

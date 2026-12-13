@@ -4,6 +4,7 @@ import 'package:network_assistant/l10n/app_i18n.dart';
 import 'package:network_assistant/l10n/app_language.dart';
 import 'package:network_assistant/state/settings_controller.dart';
 import 'package:network_assistant/theme/app_theme.dart';
+import 'package:network_assistant/ui/settings_page.dart';
 import 'package:network_assistant/ui/tools/tool_catalog.dart';
 
 /// 冒烟测试：每个工具页都能在五种语言下渲染出来，不抛异常。
@@ -46,4 +47,30 @@ void main() {
       }
     });
   }
+
+  testWidgets('设置页能渲染出系统托盘开关', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(600, 1200));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    applyAppLanguage(AppLanguage.zhHans);
+    final settings = SettingsController(language: AppLanguage.zhHans);
+    currentSettings = settings;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark(),
+        home: Scaffold(body: SettingsPage(controller: settings)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // 只有 Windows 桌面版有这个开关，测试跑在 Windows 上
+    expect(find.text(t.settingsTray), findsOneWidget);
+    expect(find.text(t.settingsTrayCloseToTray), findsOneWidget);
+    // 默认开着：点关闭按钮只收进托盘
+    expect(settings.closeToTray, isTrue);
+    final toggle = tester.widget<Switch>(
+      find.byKey(const Key('settings-tray-close-to-tray')),
+    );
+    expect(toggle.value, isTrue);
+  });
 }

@@ -50,6 +50,7 @@ class SettingsController extends ChangeNotifier {
   static const String _languageKey = 'language';
   static const String _pinnedToolsKey = 'pinned_tools';
   static const String _pinnedLimitKey = 'pinned_limit';
+  static const String _closeToTrayKey = 'close_to_tray';
 
   /// 工具默认 tab 的键后缀，完整键如 `vlan.tab`。
   static const String _tabSuffix = '.tab';
@@ -85,6 +86,9 @@ class SettingsController extends ChangeNotifier {
 
   /// 最多能置顶几个工具，取值 2 ~ 5，默认 3，可在设置页调整。
   int pinnedLimit = defaultPinnedTools;
+
+  /// 点窗口关闭按钮时是否收进系统托盘（只有 Windows 桌面版用得到），默认开。
+  bool closeToTray = true;
 
   /// 各工具页上次填的输入（工具 id → 字段 → 值），重新进入时填回。
   final Map<String, Map<String, String>> toolDrafts =
@@ -141,6 +145,13 @@ class SettingsController extends ChangeNotifier {
       toolTabs[id] = index;
       changed = true;
     }
+    if (values[_closeToTrayKey] case final String stored) {
+      final value = stored == 'true';
+      if (value != closeToTray) {
+        closeToTray = value;
+        changed = true;
+      }
+    }
     final storedLimit = int.tryParse(values[_pinnedLimitKey] ?? '');
     if (storedLimit != null && storedLimit != pinnedLimit) {
       final limit = storedLimit.clamp(minPinnedTools, maxPinnedTools);
@@ -193,6 +204,14 @@ class SettingsController extends ChangeNotifier {
     language = value;
     notifyListeners();
     await _store.write(_languageKey, value.code);
+  }
+
+  /// 切换「关闭窗口时最小化到托盘」（仅 Windows 桌面版）。
+  Future<void> setCloseToTray(bool value) async {
+    if (value == closeToTray) return;
+    closeToTray = value;
+    notifyListeners();
+    await _store.write(_closeToTrayKey, '$value');
   }
 
   /// 某个工具默认展示的 tab 下标；没存过、或不是带 tab 的工具时为 0。

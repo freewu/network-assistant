@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'l10n/app_i18n.dart';
 import 'l10n/app_language.dart';
+import 'services/tray_service.dart';
 import 'state/app_appearance.dart';
 import 'state/settings_controller.dart';
 import 'theme/app_theme.dart';
@@ -54,6 +55,11 @@ class _NetworkAssistantAppState extends State<NetworkAssistantApp>
     _settings.load().then((_) {
       final deepLink = widget.deepLinkLanguage;
       if (deepLink != null) _settings.overrideLanguage(deepLink);
+      _syncTray();
+    });
+    // 用户可能在托盘菜单里改了「关闭时最小化到托盘」，同步回设置并存盘。
+    setTrayCloseToTrayHandler((value) {
+      _settings.setCloseToTray(value);
     });
     _syncGlobals();
   }
@@ -89,8 +95,19 @@ class _NetworkAssistantAppState extends State<NetworkAssistantApp>
       AppColors.apply(palette);
       applyAppLanguage(_settings.language);
       appAppearanceRevision.value++;
+      // 语言变了，托盘菜单跟着换文案。
+      _syncTray();
     }
     if (mounted) setState(() {});
+  }
+
+  /// 把界面文案与「关闭时最小化到托盘」推给原生托盘（仅 Windows 生效）。
+  void _syncTray() {
+    if (!traySupported) return;
+    initTray(
+      labels: [t.trayShow, t.trayHide, t.settingsTrayCloseToTray, t.trayQuit],
+      closeToTray: _settings.closeToTray,
+    );
   }
 
   /// 首帧（以及未变化时）只切全局入口，不自增版本号。
