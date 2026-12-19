@@ -1,6 +1,6 @@
-# network-assistant —— Flutter 网工助手（子网 / VLAN / 路由 / 带宽工具集）
+# network-assistant —— Flutter 网工助手（命令速查 + 子网 / VLAN / 路由 / 带宽工具集）
 #
-#   常用：just test · just analyze · just run · just build-web
+#   常用：just test · just analyze · just run · just build-windows
 #   列表：直接执行 just（不带参数）
 #   说明：在 WSL 中会自动通过 cmd.exe 调用 Windows 侧的 flutter / dart
 
@@ -9,9 +9,8 @@ set shell := ["bash", "-uc"]
 # 那样会以 Linux 路径执行 flutter 的 shell 脚本而报 $'\r' 错误）
 set windows-shell := ["sh", "-uc"]
 
-# 项目根目录与本地预览端口
+# 项目根目录
 root := justfile_directory()
-port := "8765"
 
 # ---------------------------------------------------------------- 运行环境
 wsl := if os() == "linux" {
@@ -40,13 +39,6 @@ dart := if wsl == "1" {
 python := if os() == "windows" { "python" } else { "python3" }
 # 辅助脚本解释器：Windows 下用 Git Bash 的 sh
 sh := if os() == "windows" { "sh" } else { "bash" }
-chrome := if os() == "windows" {
-  '"C:/Program Files/Google/Chrome/Application/chrome.exe"'
-} else if path_exists("/mnt/c/Program Files/Google/Chrome/Application/chrome.exe") == "true" {
-  '"/mnt/c/Program Files/Google/Chrome/Application/chrome.exe"'
-} else {
-  "google-chrome"
-}
 
 # ---------------------------------------------------------------- 默认
 # 列出全部命令
@@ -64,20 +56,30 @@ deps:
 upgrade:
     @{{flutter}} pub upgrade
 
-# 运行应用，可附加参数：just run -d chrome
+# 运行应用，可附加参数：just run -d windows
 [group('开发')]
 run *args:
     @{{flutter}} run {{args}}
-
-# 在 Chrome 中调试 Web 版（CanvasKit 与字体用本地副本，断网也能调试）
-[group('开发')]
-web: web-fonts
-    @{{flutter}} run -d chrome --no-web-resources-cdn
 
 # 在 Windows 桌面上调试
 [group('开发')]
 windows:
     @{{flutter}} run -d windows
+
+# 在 Linux 桌面上调试
+[group('开发')]
+linux:
+    @{{flutter}} run -d linux
+
+# 在 macOS 桌面上调试
+[group('开发')]
+macos:
+    @{{flutter}} run -d macos
+
+# 在 iOS 设备 / 模拟器上调试
+[group('开发')]
+ios:
+    @{{flutter}} run -d ios
 
 # 在 Android 设备 / 模拟器上调试（自动选中第一个 Android 目标）
 [group('开发')]
@@ -141,6 +143,11 @@ test filter="":
 test-core:
     @{{flutter}} test test/core_test.dart test/ip_test.dart
 
+# 命令速查数据、文案与命令页
+[group('质量')]
+test-commands:
+    @{{flutter}} test test/commands_test.dart
+
 # 工具算法与文案完整性
 [group('质量')]
 test-tools:
@@ -163,25 +170,6 @@ check: fmt-check analyze test tool-check
     @echo "✓ 检查全部通过"
 
 # ---------------------------------------------------------------- 构建
-# 构建 Web 产物到 build/web（完全自包含：CanvasKit 与字体都在本地）
-[group('构建')]
-build-web: web-fonts
-    @{{flutter}} build web --release --no-web-resources-cdn
-    @grep -q '"useLocalCanvasKit":true' build/web/flutter_bootstrap.js \
-      || { echo "✗ CanvasKit 仍在用 CDN，请检查 --no-web-resources-cdn"; exit 1; }
-    @rm -rf build/web/fonts && mkdir -p build/web/fonts && cp -R web/fonts/. build/web/fonts/
-    @echo "✓ Web 产物自包含：CanvasKit 与字体都在本地"
-
-# 构建使用 Google CDN 的 Web 产物（体积小，需要能访问 gstatic）
-[group('构建')]
-build-web-cdn:
-    @{{flutter}} build web --release
-
-# 下载 Web 离线字体到 web/fonts/（Roboto + Noto Sans SC 等，约 3 MB）
-[group('构建')]
-web-fonts:
-    @{{python}} tool/web_fonts.py
-
 # 构建 Android APK（缺少 Android SDK / JDK 时给出提示）
 [group('构建')]
 build-apk:
@@ -201,13 +189,29 @@ build-apk:
 build-windows:
     @{{flutter}} build windows --release
 
-# 构建 Web + APK
+# 构建 Linux 桌面版
 [group('构建')]
-build: build-web build-apk
+build-linux:
+    @{{flutter}} build linux --release
 
-# CI 流水线：依赖 → 检查 → 构建
+# 构建 macOS 桌面版
 [group('构建')]
-ci: deps check build-web
+build-macos:
+    @{{flutter}} build macos --release
+
+# 构建 iOS（未签名）
+[group('构建')]
+build-ios:
+    @{{flutter}} build ios --release --no-codesign
+
+# 提示五个发布平台的构建命令
+[group('构建')]
+build:
+    @echo "按所在平台分别执行：just build-windows / build-linux / build-macos / build-ios / build-apk"
+
+# CI 流水线：依赖 → 检查 → 构建 Android APK
+[group('构建')]
+ci: deps check build-apk
     @echo "✓ CI 完成"
 
 # ---------------------------------------------------------------- 工具
@@ -227,24 +231,6 @@ tool-check:
     @{{sh}} tool/with_pillow.sh --selftest
     @{{sh}} tool/with_pillow.sh tool/generate_icons.py --selftest
     @{{python}} tool/android_target.py --selftest
-    @{{python}} tool/web_fonts.py --selftest
-
-# 本地预览构建产物（默认 http://localhost:8765）
-[group('工具')]
-preview port=port: build-web
-    @test -d build/web || { echo "缺少 build/web，请先执行 just build-web"; exit 1; }
-    @echo "预览：http://localhost:{{port}}"
-    @{{python}} -m http.server {{port}} --directory build/web
-
-# 重新生成 README 截图（docs/screenshots，离线构建以免 CDN 不可达时白屏）
-[group('工具')]
-shots: build-web
-    @{{sh}} tool/screenshot.sh "{{port}}"
-
-# 校验 README 截图是否齐全（CI 可用，不启动浏览器）
-[group('工具')]
-shots-check:
-    @{{sh}} tool/screenshot.sh --check
 
 # 清理构建产物
 [group('工具')]

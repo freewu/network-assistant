@@ -13,7 +13,7 @@ void Function(bool value)? _onCloseToTrayChanged;
 
 /// 初始化托盘：菜单文案跟着界面语言走，同时同步「关闭时最小化到托盘」。
 ///
-/// 通道没准备好（Web / 非 Windows / 测试环境）时静默忽略。
+/// 通道没准备好（非 Windows 或测试环境）时静默忽略。
 Future<void> initTray({
   required List<String> labels,
   required bool closeToTray,

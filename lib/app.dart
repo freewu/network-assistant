@@ -9,24 +9,7 @@ import 'theme/app_theme.dart';
 import 'ui/home_page.dart';
 
 class NetworkAssistantApp extends StatefulWidget {
-  const NetworkAssistantApp({
-    super.key,
-    this.initialTab = 0,
-    this.initialTool,
-    this.settings,
-    this.deepLinkLanguage,
-  });
-
-  /// 启动时展示的页面（Web 端可通过 ?page=tools / ?page=settings 直达）。
-  final int initialTab;
-
-  /// 启动时直接打开的工具 id（Web 端 ?tool=cidr_overlap），由工具页内嵌的
-  /// Navigator 打开，外层导航菜单仍然保留。
-  final String? initialTool;
-
-  /// Web 深链指定的界面语言（`?lang=zh-Hant`），读完本地设置后再覆盖，
-  /// 这样分享出去的链接在任何浏览器里都按链接的语言显示，且不写回本地。
-  final AppLanguage? deepLinkLanguage;
+  const NetworkAssistantApp({super.key, this.settings});
 
   /// 测试可注入自定义设置（内存存储、固定主题）；为空时自建并读本地配置。
   final SettingsController? settings;
@@ -52,11 +35,7 @@ class _NetworkAssistantAppState extends State<NetworkAssistantApp>
     currentSettings = _settings;
     _settings.addListener(_onSettingsChanged);
     // 本地设置是异步读的：读完再重建一次即可，首帧用默认值。
-    _settings.load().then((_) {
-      final deepLink = widget.deepLinkLanguage;
-      if (deepLink != null) _settings.overrideLanguage(deepLink);
-      _syncTray();
-    });
+    _settings.load().then((_) => _syncTray());
     // 用户可能在托盘菜单里改了「关闭时最小化到托盘」，同步回设置并存盘。
     setTrayCloseToTrayHandler((value) {
       _settings.setCloseToTray(value);
@@ -135,11 +114,7 @@ class _NetworkAssistantAppState extends State<NetworkAssistantApp>
       debugShowCheckedModeBanner: false,
       locale: _settings.language.locale,
       theme: AppTheme.of(palette),
-      home: HomePage(
-        settings: _settings,
-        initialTab: widget.initialTab,
-        initialTool: widget.initialTool,
-      ),
+      home: HomePage(settings: _settings),
     );
   }
 }

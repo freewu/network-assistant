@@ -17,7 +17,7 @@ abstract class AppStrings {
   };
 
   String get appTitle;
-  String get navCalculator;
+  String get navCommands;
   String get navTools;
   String get navSettings;
 
@@ -108,7 +108,7 @@ class _ZhHansStrings extends AppStrings {
   @override
   String get appTitle => '网工助手';
   @override
-  String get navCalculator => '计算';
+  String get navCommands => '命令';
   @override
   String get navTools => '工具';
   @override
@@ -184,7 +184,8 @@ class _ZhHansStrings extends AppStrings {
   @override
   String get settingsAbout => '关于';
   @override
-  String get aboutDescription => '子网计算、VLAN 规划、路由汇总等网络工程师常用工具，绝大多数离线可用。';
+  String get aboutDescription =>
+      '子网计算、VLAN 规划、路由汇总等网络工程师常用工具，内置离线命令速查，绝大多数离线可用。';
   @override
   String get aboutVersion => '版本';
   @override
@@ -203,7 +204,7 @@ class _ZhHantStrings extends AppStrings {
   @override
   String get appTitle => '網工助手';
   @override
-  String get navCalculator => '計算';
+  String get navCommands => '命令';
   @override
   String get navTools => '工具';
   @override
@@ -280,7 +281,8 @@ class _ZhHantStrings extends AppStrings {
   @override
   String get settingsAbout => '關於';
   @override
-  String get aboutDescription => '子網計算、VLAN 規劃、路由彙總等網路工程師常用工具，絕大多數離線可用。';
+  String get aboutDescription =>
+      '子網計算、VLAN 規劃、路由彙總等網路工程師常用工具，內建離線命令速查，絕大多數離線可用。';
   @override
   String get aboutVersion => '版本';
   @override
@@ -299,7 +301,7 @@ class _EnStrings extends AppStrings {
   @override
   String get appTitle => 'Network Assistant';
   @override
-  String get navCalculator => 'Calc';
+  String get navCommands => 'Commands';
   @override
   String get navTools => 'Tools';
   @override
@@ -384,7 +386,7 @@ class _EnStrings extends AppStrings {
   String get settingsAbout => 'About';
   @override
   String get aboutDescription =>
-      'Subnet math, VLAN planning, route summarization and more — mostly offline.';
+      'Subnet math, VLAN planning, route summarization and offline network command handbooks.';
   @override
   String get aboutVersion => 'Version';
   @override
@@ -403,7 +405,7 @@ class _JaStrings extends AppStrings {
   @override
   String get appTitle => 'ネットワーク助手';
   @override
-  String get navCalculator => '計算';
+  String get navCommands => 'コマンド';
   @override
   String get navTools => 'ツール';
   @override
@@ -482,7 +484,7 @@ class _JaStrings extends AppStrings {
   String get settingsAbout => 'このアプリについて';
   @override
   String get aboutDescription =>
-      'サブネット計算、VLAN 設計、ルート集約など、ネットワークエンジニア向けのツール集。ほぼオフラインで使えます。';
+      'サブネット計算、VLAN 設計、ルート集約など、ネットワークエンジニア向けのツール集。オフラインのコマンド早見表も内蔵しています。';
   @override
   String get aboutVersion => 'バージョン';
   @override
@@ -501,7 +503,7 @@ class _EsStrings extends AppStrings {
   @override
   String get appTitle => 'Asistente de Red';
   @override
-  String get navCalculator => 'Cálculo';
+  String get navCommands => 'Comandos';
   @override
   String get navTools => 'Herramientas';
   @override
@@ -585,7 +587,7 @@ class _EsStrings extends AppStrings {
   String get settingsAbout => 'Acerca de';
   @override
   String get aboutDescription =>
-      'Cálculo de subredes, planificación de VLAN, sumarización de rutas y más, casi todo sin conexión.';
+      'Cálculo de subredes, planificación de VLAN, sumarización de rutas y guías de comandos de red sin conexión.';
   @override
   String get aboutVersion => 'Versión';
   @override

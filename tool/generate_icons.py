@@ -5,11 +5,13 @@
     python3 tool/generate_icons.py            # 生成（覆盖）全部图标
     python3 tool/generate_icons.py --check    # 只检查是否存在，不写入
 
-源图只有一份：logo.jpg，Web / Windows / Android 共用同一张。
+源图只有一份：logo.jpg，五个发布平台（Windows / Linux / macOS / iOS / Android）共用。
 
 覆盖平台：
-    web/      favicon.png + icons/Icon-*.png（含 maskable）
     windows/  windows/runner/resources/app_icon.ico（多尺寸）
+    linux/    linux/runner/resources/app_icon.png（窗口图标与桌面入口用）
+    macos/    Assets.xcassets/AppIcon.appiconset/app_icon_*.png（16 ~ 1024）
+    ios/      Assets.xcassets/AppIcon.appiconset/Icon-App-*.png（20 ~ 1024）
     android/  mipmap-*/ic_launcher.png（旧版）+ 自适应图标前景 + anydpi-v26 XML
 
 设计约定：
@@ -19,10 +21,10 @@
       - 不透明底（如 logo.jpg 整张图自带深色背景）：原图就是一张完整的方形画面，
         不裁剪、不缩放构图，整张按原比例缩放到各平台尺寸；
     * 会被系统蒙版裁切的图层不能乱铺：
-      - Web maskable：整张缩进 80% 安全区，外圈用源图底色补；
       - Android 自适应前景：不透明底（满幅构图）直接铺满；透明底图形则垫底色
         缩进 72dp 安全区，因为 108dp 画布里只有中间 72dp 一定可见；
-    * 底色（maskable 外圈 / 自适应图标的 background）取源图四周一圈像素的平均色；
+    * 底色（iOS / macOS 图标补底 / 自适应图标 background）取源图四周一圈像素的平均色；
+    * iOS / macOS 图标铺满方形（系统自己裁圆角），并去掉透明通道避免上架被拒；
     * 生成脚本只依赖 Pillow，无需联网、不引入额外依赖。
 """
 
@@ -61,21 +63,43 @@ ANDROID_LEGACY = {
 # 自适应图标前景画布为 108dp，图形放在中心 72dp 安全区内
 ANDROID_FOREGROUND_SCALE = 72 / 108
 
-WEB_ICONS = {
-    "Icon-192.png": (192, False),
-    "Icon-512.png": (512, False),
-    "Icon-maskable-192.png": (192, True),
-    "Icon-maskable-512.png": (512, True),
+WINDOWS_ICO_SIZES = (16, 24, 32, 48, 64, 128, 256)
+
+# iOS AppIcon.appiconset：文件名 → 像素尺寸
+IOS_ICON_SIZES = {
+    "Icon-App-20x20@1x.png": 20,
+    "Icon-App-20x20@2x.png": 40,
+    "Icon-App-20x20@3x.png": 60,
+    "Icon-App-29x29@1x.png": 29,
+    "Icon-App-29x29@2x.png": 58,
+    "Icon-App-29x29@3x.png": 87,
+    "Icon-App-40x40@1x.png": 40,
+    "Icon-App-40x40@2x.png": 80,
+    "Icon-App-40x40@3x.png": 120,
+    "Icon-App-60x60@2x.png": 120,
+    "Icon-App-60x60@3x.png": 180,
+    "Icon-App-76x76@1x.png": 76,
+    "Icon-App-76x76@2x.png": 152,
+    "Icon-App-83.5x83.5@2x.png": 167,
+    "Icon-App-1024x1024@1x.png": 1024,
 }
 
-WINDOWS_ICO_SIZES = (16, 24, 32, 48, 64, 128, 256)
+# macOS AppIcon.appiconset：文件名 → 像素尺寸
+MACOS_ICON_SIZES = {
+    "app_icon_16.png": 16,
+    "app_icon_32.png": 32,
+    "app_icon_64.png": 64,
+    "app_icon_128.png": 128,
+    "app_icon_256.png": 256,
+    "app_icon_512.png": 512,
+    "app_icon_1024.png": 1024,
+}
+
+LINUX_ICON_SIZE = 256
 
 # 自适应图标（Android 8+）：108dp 画布里只有中间 72dp 一定可见，外面会被启动器蒙版裁掉，
 # 所以整张图只铺到 72%，保证任何蒙版下画面都是完整的
 SAFE_ZONE = 0.72
-
-# maskable（Web PWA）：可见区是中间 80%，整张图铺到 80% 即可
-MASKABLE_SAFE_ZONE = 0.80
 
 # 普通图标里图形占画布的比例：logo 自带多少留白都统一成这个值
 LOGO_FILL = 0.92
@@ -187,22 +211,18 @@ def masked(logo: Logo, size: int, fill: float = SAFE_ZONE) -> Image.Image:
     return with_backdrop(logo.image, size, backdrop, fill)
 
 
+def flatten(logo: Logo, size: int) -> Image.Image:
+    """把 logo 铺成不透明方形图标（iOS / macOS 用）：去掉 alpha 通道避免上架被拒。"""
+    backdrop = logo.backdrop if logo.opaque else BACKDROP[:3]
+    canvas = Image.new("RGBA", (size, size), (*backdrop, 255))
+    canvas.alpha_composite(resize(logo.image, size))
+    return canvas.convert("RGB")
+
+
 def save_png(image: Image.Image, path: Path) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     image.save(path, format="PNG", optimize=True)
     return path
-
-
-def build_web(logo: Logo) -> list[Path]:
-    written = [save_png(resize(logo.image, 32), ROOT / "web/favicon.png")]
-    for name, (size, maskable) in WEB_ICONS.items():
-        image = (
-            masked(logo, size, MASKABLE_SAFE_ZONE)
-            if maskable
-            else resize(logo.image, size)
-        )
-        written.append(save_png(image, ROOT / "web/icons" / name))
-    return written
 
 
 def build_windows(logo: Logo) -> list[Path]:
@@ -214,6 +234,27 @@ def build_windows(logo: Logo) -> list[Path]:
     frames[-1].save(path, format="ICO", sizes=[(s, s) for s in WINDOWS_ICO_SIZES])
     assert biggest == WINDOWS_ICO_SIZES[-1]
     return [path]
+
+
+def build_linux(logo: Logo) -> list[Path]:
+    path = ROOT / "linux/runner/resources/app_icon.png"
+    return [save_png(flatten(logo, LINUX_ICON_SIZE), path)]
+
+
+def build_ios(logo: Logo) -> list[Path]:
+    folder = ROOT / "ios/Runner/Assets.xcassets/AppIcon.appiconset"
+    return [
+        save_png(flatten(logo, size), folder / name)
+        for name, size in IOS_ICON_SIZES.items()
+    ]
+
+
+def build_macos(logo: Logo) -> list[Path]:
+    folder = ROOT / "macos/Runner/Assets.xcassets/AppIcon.appiconset"
+    return [
+        save_png(flatten(logo, size), folder / name)
+        for name, size in MACOS_ICON_SIZES.items()
+    ]
 
 
 def adaptive_foreground(logo: Logo, size: int) -> Image.Image:
@@ -314,14 +355,6 @@ def selftest() -> None:
     width = middle[-1] - middle[0] + 1
     assert 0.70 <= width / 108 <= 0.74, width  # 落在安全区内
 
-    assert set(WEB_ICONS) == {
-        "Icon-192.png",
-        "Icon-512.png",
-        "Icon-maskable-192.png",
-        "Icon-maskable-512.png",
-    }
-    assert ANDROID_FOREGROUND_SCALE == 72 / 108
-
     # 透明底 logo：裁边补白，满幅时垫底色
     transparent = normalize(source)
     assert not transparent.opaque
@@ -336,6 +369,15 @@ def selftest() -> None:
     assert opaque.image.size == (80, 80), opaque.image.size
     assert opaque.backdrop == (20, 44, 110), opaque.backdrop
 
+    # iOS 图标：正方形、无透明通道
+    ios = flatten(transparent, 180)
+    assert ios.size == (180, 180)
+    assert "A" not in ios.getbands()
+    opaque_icon = flatten(opaque, 120)
+    assert opaque_icon.mode == "RGB"
+    assert opaque_icon.getpixel((0, 0)) == (20, 44, 110)
+    assert ANDROID_FOREGROUND_SCALE == 72 / 108
+
     # 满幅图标：整张图缩进安全区（72%），外圈用源图底色补，蒙版裁掉外圈也不丢画面
     bleed = masked(opaque, 108)
     assert bleed.size == (108, 108)
@@ -346,11 +388,6 @@ def selftest() -> None:
     run = [x for x in range(108) if bleed.getpixel((x, 54))[0] > 200]
     share = (run[-1] - run[0] + 1) / 108
     assert 0.27 <= share <= 0.30, share
-    # maskable 用 80% 安全区，图形占 32 / 80 * 80% = 32%
-    wide = masked(opaque, 100, MASKABLE_SAFE_ZONE)
-    run = [x for x in range(100) if wide.getpixel((x, 50))[0] > 200]
-    assert 0.30 <= (run[-1] - run[0] + 1) / 100 <= 0.34, run
-
     # 自适应前景：Android 专用源图本来满幅，整张铺满不缩；通用透明底 logo 缩进安全区
     foreground = adaptive_foreground(opaque, 108)
     for corner in ((0, 0), (107, 0), (0, 107), (107, 107)):
@@ -390,9 +427,16 @@ def main() -> None:
 
     if args.check:
         expected = [
-            ROOT / "web/favicon.png",
-            *(ROOT / "web/icons" / name for name in WEB_ICONS),
             ROOT / "windows/runner/resources/app_icon.ico",
+            ROOT / "linux/runner/resources/app_icon.png",
+            *(
+                ROOT / "ios/Runner/Assets.xcassets/AppIcon.appiconset" / name
+                for name in IOS_ICON_SIZES
+            ),
+            *(
+                ROOT / "macos/Runner/Assets.xcassets/AppIcon.appiconset" / name
+                for name in MACOS_ICON_SIZES
+            ),
             *(
                 ROOT / "android/app/src/main/res" / folder / name
                 for folder in ANDROID_LEGACY
@@ -419,7 +463,13 @@ def main() -> None:
         print(f"✓ 图标齐全（{len(expected)} 个文件）")
         return
 
-    written = build_web(logo) + build_windows(logo) + build_android(logo)
+    written = (
+        build_windows(logo)
+        + build_linux(logo)
+        + build_macos(logo)
+        + build_ios(logo)
+        + build_android(logo)
+    )
     print(f"✓ 已根据 {LOGO.name} 生成 {len(written)} 个图标文件")
     for path in written:
         print(f"  · {path.relative_to(ROOT)}")

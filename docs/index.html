@@ -6,7 +6,7 @@
     <title>网工助手 · 网络工程师的离线工具箱</title>
     <meta
       name="description"
-      content="网工助手是一款用 Flutter 写的网络工程师离线工具集：子网计算、VLSM 与 VLAN 规划、掩码互转、网段重叠检测、DHCP 地址池、路由汇总与优先级、IPv6、MAC、带宽换算与带宽时延，外加 IP 归属地、DNS / WHOIS 查询与网络诊断，以及一台表达式计算器。"
+      content="网工助手是一款用 Flutter 写的网络工程师离线工具集：子网计算、VLSM 与 VLAN 规划、掩码互转、网段重叠检测、DHCP 地址池、路由汇总与优先级、IPv6、MAC、带宽换算与带宽时延，外加 IP 归属地、DNS / WHOIS 查询、网络诊断，以及 32 部离线网络命令速查手册（4121 条命令）。"
     />
     <link rel="icon" href="assets/logo.jpg" />
     <link rel="stylesheet" href="assets/site.css" />
@@ -19,7 +19,7 @@
         <nav>
           <a href="#features">特点</a>
           <a href="#tools">工具</a>
-          <a href="#calculator">计算</a>
+          <a href="#commands">命令</a>
           <a href="#settings">设置</a>
           <a href="#dev">开发</a>
           <a href="https://github.com/freewu/network-assistant">GitHub</a>
@@ -34,7 +34,8 @@
             <div class="badges">
               <span class="badge hot">23 个网络工具</span>
               <span class="badge">完全离线</span>
-              <span class="badge">Web / Windows / Android</span>
+              <span class="badge">Windows / Linux / macOS / iOS / Android</span>
+              <span class="badge">32 部命令速查</span>
               <span class="badge">五种语言</span>
             </div>
             <h1>把子网、VLAN、路由<em>算清楚</em></h1>
@@ -80,8 +81,8 @@
               <div class="ico">⏻</div>
               <h3>完全离线</h3>
               <p>
-                Web 版的 CanvasKit 与字体都打包在本地，断网也能打开；Windows 与 Android
-                版本更是原生可执行文件。
+                32 部网络命令速查手册与全部计算工具都内置在应用里，断网也能搜索、复制命令，
+                五平台原生打包（Windows / Linux / macOS / iOS / Android）。
               </p>
             </div>
             <div class="card">
@@ -261,27 +262,38 @@
         </div>
       </section>
 
-      <!-- ---------------------------------------------------------- 计算器 -->
-      <section id="calculator">
-        <div class="wrap split">
-          <div class="text">
-            <h2>顺手也算得动表达式</h2>
-            <p class="sub">
-              除了网络工具，还带着一台自研解析的计算器：完整运算符优先级、隐式乘法、历史记录、
-              一键复制 LaTeX。
-            </p>
-            <ul class="list">
-              <li><b>三角与反三角</b>：sin cos tan…，DEG / RAD 可切换</li>
-              <li><b>指数与对数</b>：任意幂、exp / ln / log / lg / log2、√、cbrt</li>
-              <li><b>取整与组合</b>：floor ceil round、mod、阶乘、排列组合、gcd / lcm</li>
-              <li><b>高级</b>：求和、连乘、定积分、数值求导，常量 π e τ φ</li>
-              <li><b>工程写法</b>：支持 <code>1M</code>、<code>10u</code> 这类简写与 <code>ans</code> / <code>mem</code></li>
-            </ul>
+      <!-- ------------------------------------------------------------ 命令 -->
+      <section id="commands">
+        <div class="wrap">
+          <h2>命令速查：32 部手册，4121 条命令</h2>
+          <p class="sub">
+            「命令」页按 7 个网络领域列出离线速查手册，支持全局搜索与手册内搜索，点命令即可复制。
+            数据随应用离线内置，无需联网。
+          </p>
+          <div class="highlights">
+            <div class="card">
+              <div class="ico">⌘</div>
+              <h3>网络相关，全部收齐</h3>
+              <p>
+                系统与 Shell、网络诊断与抓包、压测与性能、容器与 Kubernetes、Web 服务与负载均衡、
+                安全与证书、虚拟化与带外管理。
+              </p>
+            </div>
+            <div class="card">
+              <div class="ico">⌕</div>
+              <h3>搜索与复制</h3>
+              <p>
+                搜索框检索全部手册的命令与说明；详情页按分组折叠浏览，命中的命令一键复制到剪贴板。
+              </p>
+            </div>
+            <div class="card">
+              <div class="ico">⊕</div>
+              <h3>实战组合与常见问题</h3>
+              <p>
+                curl / nmap / tcpdump / Nginx / Docker / OpenSSL 等整部手册附「常用组合」与「常见问题」。
+              </p>
+            </div>
           </div>
-          <figure class="shot">
-            <img src="screenshots/calculator.png" alt="表达式计算器界面" loading="lazy" />
-            <figcaption>表达式计算器：实时结果、历史回填、LaTeX 复制</figcaption>
-          </figure>
         </div>
       </section>
 
@@ -323,7 +335,7 @@
               <figcaption>繁體中文</figcaption>
             </figure>
             <figure>
-              <img src="screenshots/mobile.png" alt="手机布局下的计算器" loading="lazy" />
+              <img src="screenshots/mobile.png" alt="手机布局" loading="lazy" />
               <figcaption>手机布局</figcaption>
             </figure>
             <figure>
@@ -339,8 +351,8 @@
         <div class="wrap">
           <h2>开发与构建</h2>
           <p class="sub">
-            纯 Flutter 实现，网络计算放在不依赖 Flutter 的 <code>lib/core/</code> 里，可单独单测；
-            常规操作统一走 justfile。
+            纯 Flutter 实现，网络计算放在不依赖 Flutter 的 <code>lib/core/</code> 里，命令数据在
+            <code>assets/db/commands.json</code>（<code>tool/export_commands.py</code> 导出），常规操作统一走 justfile。
           </p>
           <div class="table-wrap">
             <table>
@@ -360,24 +372,16 @@
                   <td>全部测试；<code>just test-tools</code> 只跑工具算法与文案</td>
                 </tr>
                 <tr>
-                  <td><code>just run</code> / <code>just web</code></td>
-                  <td>本地运行；Web 版用本地 CanvasKit 与字体，断网也能调</td>
+                  <td><code>just run</code></td>
+                  <td>本地运行；<code>windows</code> / <code>linux</code> / <code>macos</code> / <code>ios</code> / <code>android</code> 指定平台</td>
                 </tr>
                 <tr>
-                  <td><code>just build-web</code></td>
-                  <td>构建自包含的 Web 产物到 <code>build/web</code></td>
-                </tr>
-                <tr>
-                  <td><code>just build-apk</code> / <code>just build-windows</code></td>
-                  <td>构建 Android APK / Windows 桌面版</td>
+                  <td><code>just build-windows</code> / <code>build-linux</code> / <code>build-macos</code> / <code>build-ios</code> / <code>build-apk</code></td>
+                  <td>构建五个发布平台的产物</td>
                 </tr>
                 <tr>
                   <td><code>just icons</code></td>
-                  <td>由根目录 <code>logo.jpg</code> 生成全平台应用图标</td>
-                </tr>
-                <tr>
-                  <td><code>just shots</code></td>
-                  <td>重新生成本页与 README 用的截图（无头 Chrome）</td>
+                  <td>由根目录 <code>logo.jpg</code> 生成五平台应用图标</td>
                 </tr>
               </tbody>
             </table>

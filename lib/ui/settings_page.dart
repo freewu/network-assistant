@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../l10n/app_i18n.dart';
 import '../l10n/app_language.dart';
+import '../services/command_store.dart';
 import '../services/tray_service.dart';
 import '../state/settings_controller.dart';
 import '../theme/app_theme.dart';
@@ -128,6 +129,8 @@ class SettingsPage extends StatelessWidget {
                 ],
                 const SizedBox(height: 12),
                 ToolsSetting(controller: controller),
+                const SizedBox(height: 12),
+                const _CommandDataCard(),
                 if (kToolTabs.isNotEmpty) ...[
                   const SizedBox(height: 18),
                   SettingsSectionHeader(
@@ -318,6 +321,68 @@ class _InfoRow extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// 命令速查数据源卡片：展示内置速查库的规模与生成信息，不做任何修改。
+class _CommandDataCard extends StatefulWidget {
+  const _CommandDataCard();
+
+  @override
+  State<_CommandDataCard> createState() => _CommandDataCardState();
+}
+
+class _CommandDataCardState extends State<_CommandDataCard> {
+  late Future<CommandStore> _store = CommandStore.instance();
+
+  @override
+  Widget build(BuildContext context) {
+    return SettingsCard(
+      icon: Icons.storage_rounded,
+      title: ct.settingsCard,
+      child: FutureBuilder<CommandStore>(
+        future: _store,
+        builder: (context, snapshot) {
+          final meta = snapshot.data?.meta;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                ct.settingsCardHint,
+                style: TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: 11.5,
+                  height: 1.5,
+                ),
+              ),
+              const SizedBox(height: 10),
+              _InfoRow(
+                label: ct.title,
+                value: snapshot.hasError
+                    ? ct.loadFailed
+                    : meta == null
+                    ? '-'
+                    : ct.overview(meta.totalSheets, meta.totalCommands),
+              ),
+              const SizedBox(height: 6),
+              _InfoRow(label: ct.updated, value: meta?.generatedAt ?? '-'),
+              if (snapshot.hasError) ...[
+                const SizedBox(height: 8),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    onPressed: () => setState(() {
+                      _store = CommandStore.instance();
+                    }),
+                    child: Text(ct.retry),
+                  ),
+                ),
+              ],
+            ],
+          );
+        },
+      ),
     );
   }
 }

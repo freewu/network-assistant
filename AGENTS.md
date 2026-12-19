@@ -4,23 +4,26 @@
 
 ## 项目速览
 
-- **network-assistant**（应用名「网工助手」）：面向网络工程师的 Flutter 工具集，含 23 个网络工具 + 一台表达式计算器，支持 Web / Windows / Android / iOS。
+- **network-assistant**（应用名「网工助手」）：面向网络工程师的 Flutter 工具集，含 32 部网络命令速查手册（4121 条命令）+ 23 个网络工具，发布 Windows / Linux / macOS / iOS / Android 五平台。
 - **离线优先**：19 个工具纯本地计算；IP 归属地、DNS 查询、WHOIS、网络诊断要联网（`needsNetwork: true`，
-  卡片带 ☁ 标记），且只在非 Web 平台出现。
+  卡片带 ☁ 标记）。
 - 工具清单（`lib/ui/tools/tool_catalog.dart` 的 `kTools`，顺序即展示顺序）：
   子网计算器、子网划分、VLSM 规划、子网速查表、掩码互转、网段重叠检测、DHCP 地址池、
   IPv6 子网工具、IP 属性判断、IP 排序去重、IP 协议号、路由汇总、路由优先级、
   VLAN 地址规划、VLAN ID 校验、MAC 地址转换、带宽换算、带宽时延。
 - **工具范围**：只做网络工程相关的计算；健康、理财、社保等无关工具不要加进来。
-- 应用图标来源是根目录的 `logo.jpg`（Web / Windows / Android 共用），由 `just icons` 整张等比缩放生成。
-- 网络计算全部写在 `lib/core/`（纯 Dart，不依赖 Flutter，可单独单测）：`ipv4.dart`、`ipv6.dart`；
-  表达式解析与求值在 `lib/core/math_engine.dart`。
-- 联网能力在 `lib/services/`：`net_client*.dart`（HTTP GET，非 Web 用 `dart:io`，Web 抛
-  `unsupported`）、`net_probe*.dart`（TCP 探测，仅非 Web）、`net_types.dart`（`NetReply` / `NetError`）、
-  `json_util.dart`。工具页用 `NetToolStateMixin` + `ToolActionButton` + `NeedNetworkBadge`。
+- 应用图标来源是根目录的 `logo.jpg`（五平台共用），由 `just icons` 整张等比缩放生成；iOS / macOS 用不透明 RGB 方形满幅图，Windows / Linux / Android / iOS / macOS 均由脚本一并写出。
+- 网络计算全部写在 `lib/core/`（纯 Dart，不依赖 Flutter，可单独单测）：`ipv4.dart`、`ipv6.dart`、
+  `number_format.dart`、`template.dart`（`fill` 占位符）。
+- **命令速查**：数据源是 `assets/db/commands.json`（`tool/export_commands.py` 从速查库筛选导出，32 部 / 7 分类 / 4121 条），
+  模型在 `lib/models/command_models.dart`，加载与检索在 `lib/services/command_store.dart`，页面在 `lib/ui/commands/`
+  （`commands_tab` / `commands_page` / `cheatsheet_page` / `command_actions` / `command_icon`），文案在
+  `lib/l10n/command_strings.dart`。导航栏第一个 tab 即「命令」，内嵌 `Navigator` 打开详情页。
+- 联网能力在 `lib/services/`：`net_client.dart` / `net_probe.dart`（纯 `dart:io`）、`net_types.dart`
+  （`NetReply` / `NetError`）、`json_util.dart`。工具页用 `NetToolStateMixin` + `ToolActionButton` + `NeedNetworkBadge`。
 - 系统托盘只在 Windows 桌面版有：原生实现在 `windows/runner/tray_icon.cpp`（托盘图标 + 右键菜单），
   `flutter_window.cpp` 负责拦 `WM_CLOSE` 收进托盘、并通过 `network_assistant/tray` 通道收发
-  （menu 文案、开关状态、退出）；Dart 侧是 `lib/services/tray_service*.dart`（Web 空实现），
+  （menu 文案、开关状态、退出）；Dart 侧是 `lib/services/tray_service_io.dart`（非 Windows 为无操作实现），
   设置在 `SettingsController.closeToTray`。改 runner 的 C++ 源码注意 UTF-8 编码（`/utf-8` 编译项已加）。
 - 一个工具一个目录 `lib/ui/tools/<tool>/`：`defined.dart`、`<tool>_lang.dart`、`<tool>_strings.dart`、
   `<tool>_page.dart`，计算与数据放在同目录的 `<tool>.dart`。
@@ -28,7 +31,7 @@
   `lib/ui/tools/<tool>/<tool>_lang.dart`，工具页内文案在 `<tool>_strings.dart`。
 - 配色：`lib/theme/app_theme.dart` 的 `AppPalette`（深色 / 浅色），全局取色入口 `AppColors`；
   设置页 `lib/ui/settings_page.dart`，状态 `lib/state/settings_controller.dart`，
-  本地存储 `lib/services/settings_store*.dart`。
+  本地存储 `lib/services/settings_store_io.dart`。
 - 已知环境：Windows + Git Bash，`flutter` / `dart` 在 `D:\flutter\bin`；`just` 在
   `/d/env/bin/just-1.58.0-x86_64-pc-windows-msvc/just`。Windows 原生 shell 里 justfile 经
   `cmd.exe` 调用 `flutter.bat` / `dart.bat`。
@@ -43,12 +46,11 @@
 | `just` | 列出全部命令 |
 | `just check` | 格式检查 + `flutter analyze` + 全部测试 + 辅助脚本自检（**提交前必跑**） |
 | `just test` / `just analyze` / `just fmt` | 单项 |
-| `just test-tools` / `just test-core` / `just test-widget` | 分组的测试 |
-| `just run` / `just web` / `just windows` / `just android` | 本地调试 |
-| `just build-web` / `just build-apk` / `just build-windows` | 构建（Web 默认自包含字体与 CanvasKit） |
-| `just icons` / `just icons-check` | 由 `logo.jpg` 重新生成 / 校验各平台图标 |
-| `just shots` / `just shots-check` | 重新生成 / 校验 `docs/screenshots/*.png`（需 Chrome） |
-| `just preview` / `just site` | 本地预览构建产物 / 官网 |
+| `just test-commands` / `just test-tools` / `just test-core` / `just test-widget` | 分组的测试 |
+| `just run` / `just windows` / `just linux` / `just macos` / `just ios` / `just android` | 本地调试 |
+| `just build-windows` / `just build-linux` / `just build-macos` / `just build-ios` / `just build-apk` | 五平台构建 |
+| `just icons` / `just icons-check` | 由 `logo.jpg` 重新生成 / 校验五平台图标 |
+| `just site` | 本地预览官网（docs/index.html） |
 
 ## 提交与推送（硬性要求）
 
@@ -56,8 +58,8 @@
 
 流程：
 
-1. 跑 `just check`，确保格式化、静态分析、测试全部通过；改过图标 / 截图时再跑 `just icons-check` / `just shots-check`。
-2. `git add -A`。`build/`、`.dart_tool/`、`web/fonts/` 等产物已被 `.gitignore` 排除，不要提交。
+1. 跑 `just check`，确保格式化、静态分析、测试全部通过；改过图标时再跑 `just icons-check`。
+2. `git add -A`。`build/`、`.dart_tool/` 等产物已被 `.gitignore` 排除，不要提交。
 3. 写提交信息（中文，一行摘要 + 可选正文，说明动机与影响），例如：
 
    ```text
@@ -75,7 +77,7 @@
 - 界面文案、注释、提交信息一律用中文；变量与 API 用英文。
 - 严格通过 `dart format`（80 列）与 `analysis_options.yaml` 的 lint，不要用 `// ignore:` 绕过。
 - 地址用无符号 32 位 `int` 表示，前缀 0 ~ 32（IPv4）/ 0 ~ 128（IPv6）；不要引入新依赖。
-- 改计算逻辑就在 `test/ip_test.dart` / `test/tools_test.dart` 补单测；改交互就在 `test/smoke_test.dart` 兜住。
+- 改计算逻辑就在 `test/ip_test.dart` / `test/tools_test.dart` 补单测；改命令数据 / 命令页就在 `test/commands_test.dart` 补测；改交互就在 `test/smoke_test.dart` 兜住。
 - 新增工具步骤：
   1. 建目录 `lib/ui/tools/<tool>/`，先写计算与数据文件（纯 Dart，可单测）；
   2. 写 `<tool>_lang.dart`（五种语言的名称 + 卖点）与 `<tool>_strings.dart`（简中 / 繁中 / 英文三份，键必须一致，`test/tools_test.dart` 会校验）；
@@ -99,5 +101,7 @@
 - **平台命名**：`network_assistant` / `Network Assistant` / `网工助手`；Android 包名
   `com.freewu.network_assistant`，Windows `BINARY_NAME network_assistant`，仓库地址
   `https://github.com/freewu/network-assistant`（设置页 `kRepositoryUrl`）。
-- **官网**：`docs/index.html` 是纯静态页，截图在 `docs/screenshots/`，由 `just shots` 从
-  `build/web` 用无头 Chrome 生成；改了工具卡片或界面文案后一并更新。
+- **命令数据更新**：`python tool/export_commands.py [源 commands.db] [输出路径]`（源默认参考项目
+  `../develop-assistant/assets/db/commands.db`），只筛选网络相关手册与分组；脚本不参与 `just check`。
+- **官网**：`docs/index.html` 是纯静态页（旧版截图在 `docs/screenshots/` 与 `docs/shots/`），Web 平台已移除，
+  截图脚本不再生成；改了工具卡片或界面文案后一并更新文案。

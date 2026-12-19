@@ -152,6 +152,12 @@ abstract final class AppColors {
   static Color get textPrimary => _active.textPrimary;
   static Color get textSecondary => _active.textSecondary;
 
+  /// 强调色块上的浅色文字 / 图标（命令分类图标等共用）。
+  static const Color onSwatchLight = Color(0xFFFFFFFF);
+
+  /// 任意色块上的文字色：亮色块配深色字，暗色块配浅色字（时间 / 配色类预览共用）。
+  static const Color onSwatchDark = Color(0xFF111111);
+
   /// 强调色轮换表：给「常见参照物」这类并列的小标签上色，按下标循环取用。
   ///
   /// 全部取自当前配色的强调色，深浅两套主题都保证可读，不要在这里写死色值。
@@ -282,3 +288,10 @@ abstract final class AppTheme {
   /// 浅色主题。
   static ThemeData light() => of(kLightPalette);
 }
+
+/// 当前主题的界面字体族（真实运行时通常是 null，即交给平台默认字体）。
+///
+/// 按钮、下拉框等组件直接接收 `TextStyle` 时会整体替换主题文字样式，
+/// 显式补上这个字体族，避免在测试 / 截图环境里退回测试字体（方框）。
+String? appTextFontFamily(BuildContext context) =>
+    Theme.of(context).textTheme.bodyMedium?.fontFamily;

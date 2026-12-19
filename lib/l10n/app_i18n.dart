@@ -1,5 +1,6 @@
 import 'app_language.dart';
 import 'app_strings.dart';
+import 'command_strings.dart';
 
 export '../core/template.dart';
 
@@ -18,6 +19,9 @@ void applyAppLanguage(AppLanguage language) => _language = language;
 
 /// 当前语言的界面文案。
 AppStrings get t => AppStrings.of(_language);
+
+/// 当前语言的命令速查界面文案。
+CommandStrings get ct => CommandStrings.of(_language);
 
 /// 取某个工具语言包里指定语言的文案；缺翻译时回落简体中文。
 V toolTextFor<V>(Map<AppLanguage, V> pack, AppLanguage language) =>

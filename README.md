@@ -2,8 +2,9 @@
 
 <img src="logo.jpg" alt="应用图标" width="96" align="right" />
 
-应用名「网工助手」，使用 Flutter 开发的一款面向网络工程师的离线工具集：子网 / 掩码 / VLAN / 路由这几块日常最常算的东西，都做成了点开就能用的小工具，
-另外还保留了一台表达式计算器。支持深色 / 浅色主题与五种界面语言（简体中文、繁體中文、English、日本語、Español）。
+应用名「网工助手」，使用 Flutter 开发的一款面向网络工程师的离线工具集：内置 32 部网络命令速查手册（4121 条命令），
+以及子网 / 掩码 / VLAN / 路由这些日常最常算的工具，点开就能用。只发布 Windows / Linux / macOS / iOS / Android 五个平台，
+支持深色 / 浅色主题与五种界面语言（简体中文、繁體中文、English、日本語、Español）。
 
 <img src="docs/screenshots/tools.png" alt="工具页" width="880" />
 
@@ -15,11 +16,29 @@
 
 ## 功能
 
+### 命令（离线速查）
+
+导航栏第一个「命令」页以应用商店的形式列出全部内置速查手册：顶部分类下拉按 7 个网络领域筛选，
+搜索框在全部手册的命令与说明里检索，点卡片进入详情页可按分组浏览、页内搜索并一键复制命令。
+
+| 领域 | 内置手册 |
+| --- | --- |
+| 系统与 Shell | Linux 常用命令（系统 / 网络排查 / 防火墙）、Windows CMD（网络诊断）、`tc` 流量控制 |
+| 网络诊断与抓包 | `curl`、`nmap`、`tcpdump`、Wireshark 显示过滤器 |
+| 压测与性能 | `ab`、`wrk`、`wrk2`、`k6`、`vegeta`、`hey` |
+| 容器与 Kubernetes | Docker、`K8S`（Service / Ingress 与排障）、`nerdctl`、`istioctl`、`cilium` |
+| Web 服务与负载均衡 | Nginx、OpenResty、APISIX、Traefik、HAProxy、Keepalived |
+| 安全与证书 | `openssl`、`certbot`、`ssh-keygen` |
+| 虚拟化与带外管理 | `virsh`（KVM）、ESXi `esxcli`、XenServer `xe`、`ipmitool`、`racadm` |
+
+- 数据在构建期导出为 `assets/db/commands.json`（`tool/export_commands.py`），运行时纯离线加载，无数据库依赖
+- 共 32 部手册 / 7 个领域 / 4121 条命令；整部保留的网络手册带「常用组合」与「常见问题」
+- 命令行点击或点右侧复制按钮都会复制并提示；分类下拉与搜索可叠加使用
+
 ### 工具（23 个）
 
 导航栏的「工具」页以应用商店的形式列出全部工具，点开即用。其中 19 个纯本地计算 / 内置表，
-离线可用；**IP 归属地、DNS 查询、WHOIS 查询、网络诊断** 四个要联网（卡片上带 ☁ 标记），
-且只在 Windows / Android / iOS 上出现，Web 版不展示。
+**IP 归属地、DNS 查询、WHOIS 查询、网络诊断** 四个要联网（卡片上带 ☁ 标记）。
 
 | 工具 | 做什么 |
 | --- | --- |
@@ -49,46 +68,22 @@
 
 - 每个工具都记得上次填的内容（键 `tool.<工具 id>`，值是一小段 JSON），离开页面时与停止输入 400 ms 后各写一次盘
 - 有 tab 的工具可以在设置页选「默认标签页」（掩码互转、带宽换算、DHCP 地址池、网络诊断）
-- 联网工具只发 HTTPS 请求（`dart:io` 的 `HttpClient`，桌面 / 移动端），Web 版不编译这些工具
+- 联网工具只发 HTTPS 请求（`dart:io` 的 `HttpClient`）与 TCP Socket 探测
 - 结果行右侧自带复制按钮，批量类结果支持一次复制全部 / 复制报告
 - 工具卡片右上角的图钉可以置顶，置顶数量可在设置页调整（2 ~ 5，默认 3）
 - 工具页有搜索框，按名称与卖点过滤；搜不到时给空态提示与「清空搜索」
 - 工具在「工具」tab 内部打开（内嵌 `Navigator`），底部导航始终保留，返回键回到应用列表
 
-### 计算
-
-自研词法 / 语法分析器 + 递归下降解析，支持完整运算符优先级、右结合幂运算与隐式乘法（`2π`、`3sin(x)`），
-实时显示结果、历史记录可回填、支持 `ans` / `mem`，一键复制为 LaTeX，三角函数可在 DEG / RAD 之间切换。
-
-| 类别 | 支持内容 |
-| --- | --- |
-| 三角 | `sin cos tan sec csc cot` 及反函数 `asin acos atan atan2` |
-| 双曲 | `sinh cosh tanh asinh acosh atanh` |
-| 指数对数 | `exp ln log lg log2`、任意幂 `x^y`、`√`、`cbrt`、`root(n,x)` |
-| 取整 | `abs sign floor ceil round trunc frac`、`mod(a,b)` / `a % b` |
-| 组合统计 | `fact`、`gamma`、`ncr`、`npr`、`gcd`、`lcm`、`min`、`max`、`avg`、`hypot` |
-| 随机 | `rand()`、`randint(a,b)` |
-| 高级 | 求和 `sum(expr, i, a, b)`、连乘 `prod(...)`、定积分 `integrate(f, x, a, b)`、数值求导 `diff(f, x, a)` |
-| 常量 | `π e τ φ ∞` |
-
 ### 设置
 
 - 外观：跟随系统 / 浅色 / 深色
-- 语言：简体中文、繁體中文、English、日本語、Español（界面文案立即切换；各工具文案目前提供简体、繁体、英文三份，日文 / 西班牙文回落简体）
+- 语言：简体中文、繁體中文、English、日本語、Español（界面与工具、命令页文案立即切换）
 - 工具默认值：逐条设置带 tab 工具的默认标签页
 - 系统托盘（仅 Windows 桌面版）：开「关闭窗口时最小化到托盘」后，点关闭按钮只是收进托盘，
   程序继续在后台跑；托盘图标单击恢复窗口、右键菜单可显示 / 隐藏、切换这个开关或退出
+- 命令数据：展示内置速查库的手册 / 命令数量、生成日期与数据来源
 - 关于：版本、开源地址（一键复制）
 - 设置只存在本机：Windows 在 `%APPDATA%\network-assistant\settings.json`，其他平台在 `~/.config/network-assistant/settings.json`
-
-### Web 深链
-
-`?page=tools` 打开工具页、`?page=settings` 打开设置页、`?page=tools&tool=cidr_overlap` 直接打开某个工具；
-另支持 `?theme=light|dark` 与 `?lang=zh-Hans|zh-Hant|en|ja|es`（截图与分享用）。
-
-工具 id：`ip_calc` `subnet_split` `vlsm` `subnet_sheet` `mask_tool` `cidr_overlap` `dhcp_pool` `ipv6_tool` `ip_check`
-`ip_sort` `ip_protocol` `route_sum` `route_priority` `vlan_planner` `vlan_check` `mac_tool` `bandwidth`
-`bdp` `ip_geo` `dns_lookup` `dns_servers` `whois` `net_diag`（后四个联网工具在 Web 上不可用）。
 
 ## 开发
 
@@ -97,15 +92,15 @@
 ```bash
 just            # 列出全部命令
 just check      # 格式检查 + 静态分析 + 全部测试（提交前必跑）
-just run        # 本地运行；just web / just windows / just android 指定平台
-just build-web  # 构建自包含的 Web 产物（本地 CanvasKit 与字体）
-just icons      # 由 logo.jpg 重新生成 Web / Windows / Android 图标
-just shots      # 重新生成 docs/ 下的截图（需 Chrome）
+just run        # 本地运行；just windows / linux / macos / ios / android 指定平台
+just icons      # 由 logo.jpg 重新生成五平台图标（Windows / Linux / macOS / iOS / Android）
+just build-windows / build-linux / build-macos / build-ios / build-apk
 just site       # 本地预览官网（docs/index.html，默认 8766 端口）
 ```
 
 - Flutter 3.47 / Dart 3.13
-- 计算全部写在 `lib/core/`（纯 Dart，不依赖 Flutter，可单独单测）：`ipv4.dart`、`ipv6.dart`、表达式解析器等
+- 网络计算全部写在 `lib/core/`（纯 Dart，不依赖 Flutter，可单独单测）：`ipv4.dart`、`ipv6.dart`、`number_format.dart`、`template.dart`
+- 命令速查：模型 `lib/models/command_models.dart`，数据源 `lib/services/command_store.dart`（读取 `assets/db/commands.json`），页面在 `lib/ui/commands/`
 - 每个工具一个目录，固定四件套：
   - `defined.dart`：`ToolInfo`（id、图标、颜色、页面构建器）
   - `<tool>_lang.dart`：五种语言的名称与卖点
@@ -116,24 +111,26 @@ just site       # 本地预览官网（docs/index.html，默认 8766 端口）
 
 ```
 lib/
-  core/        ipv4、ipv6、表达式解析、数字格式化
-  l10n/        应用级文案（AppStrings）与语言包
-  models/      置顶工具等数据模型
-  services/    设置存储（io / web 两套实现）
+  core/        ipv4、ipv6、数字格式化、模板占位符
+  l10n/        AppStrings、CommandStrings 与语言切换入口
+  models/      命令速查数据模型
+  services/    命令数据源、设置存储、联网客户端 / TCP 探测、托盘
   state/       SettingsController、外观通知
   theme/       AppColors 与主题
   ui/
-    widgets/   计算器与通用组件
-    tools/     工具页外壳（tool_page / tool_result_list / tool_field …）与各工具目录
+    commands/  命令页、速查手册详情页与复制动作
+    widgets/   搜索筛选栏、设置卡片等通用组件
+    tools/     工具页外壳与各工具目录
+assets/db/
+  commands.json       网络命令速查数据（导出后离线内置）
 docs/
   index.html          静态官网（截图在 docs/screenshots 与 docs/shots）
-tool/                 图标生成、Web 字体、截图、Android 环境辅助脚本
+tool/                 图标生成、命令数据导出、Android 环境辅助脚本
 test/
-  core_test.dart     数字格式化与计算引擎
+  commands_test.dart 命令数据、文案与页面
+  core_test.dart     数字格式化与模板占位符
   ip_test.dart       IPv4 / IPv6 纯计算
   tools_test.dart    工具目录、文案完整性与各工具计算
-  l10n_test.dart     应用级文案完整性
-  latex_test.dart    表达式转 LaTeX
   smoke_test.dart    每个工具页在五种语言下都能渲染
 ```
 

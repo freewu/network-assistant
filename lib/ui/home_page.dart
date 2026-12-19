@@ -1,49 +1,25 @@
 import 'package:flutter/material.dart';
 
-import '../core/math_engine.dart';
 import '../l10n/app_i18n.dart';
-import '../state/calculator_controller.dart';
 import '../state/settings_controller.dart';
 import '../theme/app_theme.dart';
-import 'calculator_page.dart';
+import 'commands/commands_tab.dart';
 import 'settings_page.dart';
 import 'tools/tools_tab.dart';
 
-/// 应用主框架：计算器 / 工具 / 设置三个页面，共享同一个计算引擎。
+/// 应用主框架：命令 / 工具 / 设置三个页面。
 class HomePage extends StatefulWidget {
-  const HomePage({
-    super.key,
-    required this.settings,
-    this.initialTab = 0,
-    this.initialTool,
-  });
+  const HomePage({super.key, required this.settings});
 
   /// 设置控制器，设置页直接读写它。
   final SettingsController settings;
-
-  /// 初始页面：0 计算器，1 工具，2 设置。
-  final int initialTab;
-
-  /// 启动时直接打开的工具 id（Web 端 `?tool=cidr_overlap`）。
-  final String? initialTool;
 
   @override
   State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
-  final MathEngine _engine = MathEngine();
-  late final CalculatorController _calculator = CalculatorController(
-    engine: _engine,
-  );
-  late int _index = widget.initialTab.clamp(0, 2);
-
-  @override
-  void dispose() {
-    _calculator.dispose();
-    _engine.dispose();
-    super.dispose();
-  }
+  int _index = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -53,8 +29,8 @@ class _HomePageState extends State<HomePage> {
         final body = IndexedStack(
           index: _index,
           children: [
-            CalculatorPage(controller: _calculator),
-            ToolsTab(initialTool: widget.initialTool, active: _index == 1),
+            CommandsTab(active: _index == 0),
+            ToolsTab(active: _index == 1),
             SettingsPage(controller: widget.settings),
           ],
         );
@@ -90,9 +66,9 @@ class _HomePageState extends State<HomePage> {
                     ),
                     destinations: [
                       NavigationRailDestination(
-                        icon: const Icon(Icons.calculate_outlined),
-                        selectedIcon: const Icon(Icons.calculate),
-                        label: Text(t.navCalculator),
+                        icon: const Icon(Icons.terminal_outlined),
+                        selectedIcon: const Icon(Icons.terminal),
+                        label: Text(t.navCommands),
                       ),
                       NavigationRailDestination(
                         icon: const Icon(Icons.apps_outlined),
@@ -122,9 +98,9 @@ class _HomePageState extends State<HomePage> {
             height: 62,
             destinations: [
               NavigationDestination(
-                icon: const Icon(Icons.calculate_outlined),
-                selectedIcon: const Icon(Icons.calculate),
-                label: t.navCalculator,
+                icon: const Icon(Icons.terminal_outlined),
+                selectedIcon: const Icon(Icons.terminal),
+                label: t.navCommands,
               ),
               NavigationDestination(
                 icon: const Icon(Icons.apps_outlined),
@@ -160,7 +136,11 @@ class _Logo extends StatelessWidget {
           colors: [AppColors.primary, AppColors.secondary],
         ),
       ),
-      child: Icon(Icons.functions, size: 20, color: AppColors.onPrimary),
+      child: Icon(
+        Icons.network_check_rounded,
+        size: 20,
+        color: AppColors.onPrimary,
+      ),
     );
   }
 }
