@@ -10,7 +10,8 @@
 - 工具清单（`lib/ui/tools/tool_catalog.dart` 的 `kTools`，顺序即展示顺序）：
   子网计算器、子网划分、VLSM 规划、子网速查表、掩码互转、网段重叠检测、DHCP 地址池、
   IPv6 子网工具、IP 属性判断、IP 排序去重、IP 协议号、路由汇总、路由优先级、
-  VLAN 地址规划、VLAN ID 校验、MAC 地址转换、带宽换算、带宽时延。
+  VLAN 地址规划、VLAN ID 校验、MAC 地址转换、带宽换算、带宽时延、DNS 服务器速查、
+  IP 归属地、DNS 查询、WHOIS 查询、网络诊断。
 - **工具范围**：只做网络工程相关的计算；健康、理财、社保等无关工具不要加进来。
 - 应用图标来源是根目录的 `logo.jpg`（五平台共用），由 `just icons` 整张等比缩放生成；iOS / macOS 用不透明 RGB 方形满幅图，Windows / Linux / Android / iOS / macOS 均由脚本一并写出。
 - 网络计算全部写在 `lib/core/`（纯 Dart，不依赖 Flutter，可单独单测）：`ipv4.dart`、`ipv6.dart`、
