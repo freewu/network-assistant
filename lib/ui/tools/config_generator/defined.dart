@@ -7,7 +7,7 @@ import 'config_generator_page.dart';
 
 Widget _builder(BuildContext context) => const ConfigGeneratorPage();
 
-/// 「配置生成器」的工具卡片元数据。
+/// 「路由配置生成」的工具卡片元数据。
 ToolInfo get configGeneratorTool => ToolInfo(
   id: 'config_generator',
   lang: kConfigGeneratorLang,

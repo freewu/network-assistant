@@ -16,7 +16,7 @@
   CIDR 地址空间可视化、路由路径绘图器、VLAN 隔离可视化、端口速率双工看板、
   AS 号校验、ACL 规则助手、DNS 记录校验器、IPAM 地址规划器、MTU 分片可视化、报文头部可视化、
   Chmod 权限、Umask 与文件权限计算器、磁盘水位预估、Fstab 生成与校验、Sysctl 参数生成器、
-  Systemd Unit 生成器、配置生成器、dmesg 关键字过滤、LVM 规划计算器、NVR 存储计算器、
+  Systemd Unit 生成器、路由配置生成、dmesg 关键字过滤、LVM 规划计算器、NVR 存储计算器、
   文件系统配额估算、RAID 容量计算器、lsblk 解析器、sshd_config 生成器、nginx 配置生成器、
   htpasswd 生成、tc 流量控制规则、iptables 规则、SSH 密钥生成器。
 - **工具范围**：只做网络工程相关的计算；健康、理财、社保等无关工具不要加进来。

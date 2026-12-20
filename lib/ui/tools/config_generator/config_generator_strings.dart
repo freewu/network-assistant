@@ -1,7 +1,7 @@
 import '../../../l10n/app_language.dart';
 import '../widgets/tool_localization.dart';
 
-/// 「配置生成器」页的文案。
+/// 「路由配置生成」页的文案。
 const ToolStrings kConfigGeneratorStrings = <AppLanguage, Map<String, String>>{
   AppLanguage.zhHans: <String, String>{
     'deviceType': '设备类型',

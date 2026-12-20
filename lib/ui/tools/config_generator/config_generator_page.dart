@@ -12,7 +12,7 @@ import 'config_generator.dart';
 import 'config_generator_lang.dart';
 import 'config_generator_strings.dart';
 
-/// 「配置生成器」：按厂商与类型生成设备配置模板。
+/// 「路由配置生成」：按厂商与类型生成设备配置模板。
 class ConfigGeneratorPage extends StatefulWidget {
   const ConfigGeneratorPage({super.key});
 
