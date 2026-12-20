@@ -5,6 +5,27 @@
 /// 合并成一份按前缀排序的 TSV，由 `tool/export_oui.py` 生成并内置。
 library;
 
+/// 工具页的快速示例：点一下把 [mac] 填进输入框并立即查询厂商。
+class MacVendorSample {
+  const MacVendorSample({required this.labelKey, required this.mac});
+
+  /// 对应 `kMacVendorStrings` 里的示例标签文案键。
+  final String labelKey;
+
+  /// 点击后填入输入框的 MAC 地址。
+  final String mac;
+}
+
+/// 快速示例列表：覆盖 MA-L / MA-M / MA-S 与本地管理地址提示。
+const List<MacVendorSample> kMacVendorSamples = <MacVendorSample>[
+  MacVendorSample(labelKey: 'sampleApple', mac: '00:1B:63:84:45:E6'),
+  MacVendorSample(labelKey: 'sampleHuawei', mac: '00:E0:FC:12:34:56'),
+  MacVendorSample(labelKey: 'sampleCisco', mac: '00:1A:2F:3C:4D:5E'),
+  MacVendorSample(labelKey: 'sampleNokia', mac: '0C:45:C6:40:00:01'),
+  MacVendorSample(labelKey: 'sampleSiemens', mac: '00:1B:C5:07:00:01'),
+  MacVendorSample(labelKey: 'sampleLocal', mac: '02:00:00:00:00:01'),
+];
+
 /// 一条 IEEE 注册记录。
 class MacVendorEntry {
   const MacVendorEntry({

@@ -102,12 +102,32 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // 打开时资产懒加载完成，输入完整 MAC 即返回厂商名、前缀与地址。
+    // 点快速示例直接填入并查询 Apple 的 MA-L 记录。
+    await tester.tap(find.byKey(const Key('mac-vendor-sample-sampleApple')));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller!.text,
+      '00:1B:63:84:45:E6',
+    );
+    expect(find.text('MA-L（24 位 OUI）'), findsOneWidget);
+    expect(find.textContaining('Apple, Inc.'), findsOneWidget);
+
+    // 完整输入其他 MAC 即返回厂商名、前缀与地址。
     await tester.enterText(find.byType(TextField), '28-6F-B9-00-00-01');
     await tester.pumpAndSettle();
     expect(find.text('MA-L（24 位 OUI）'), findsOneWidget);
     expect(find.text('286FB9'), findsOneWidget);
     expect(find.textContaining('Nokia Shanghai Bell'), findsOneWidget);
+
+    // 点击 MA-M 示例会走最长 28 位前缀匹配。
+    await tester.ensureVisible(
+      find.byKey(const Key('mac-vendor-sample-sampleNokia')),
+    );
+    await tester.tap(find.byKey(const Key('mac-vendor-sample-sampleNokia')));
+    await tester.pumpAndSettle();
+    expect(find.text('MA-M（28 位）'), findsOneWidget);
+    expect(find.text('0C45C64'), findsOneWidget);
+    expect(find.text('Nokia'), findsOneWidget);
 
     // 组播 / 本地管理位置位时给出提示，查不到也不报错。
     await tester.enterText(find.byType(TextField), '02:00:00:00:00:01');

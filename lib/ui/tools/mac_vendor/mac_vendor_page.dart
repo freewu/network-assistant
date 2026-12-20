@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../l10n/app_i18n.dart';
 import '../../../state/app_appearance.dart';
+import '../../../theme/app_theme.dart';
 import '../tool_draft.dart';
 import '../widgets/tool_field.dart';
 import '../widgets/tool_localization.dart';
@@ -48,6 +49,14 @@ class _MacVendorPageState extends State<MacVendorPage> with AppAppearanceAware {
   void dispose() {
     _input.dispose();
     super.dispose();
+  }
+
+  void _setInput(String value) {
+    _input.value = TextEditingValue(
+      text: value,
+      selection: TextSelection.collapsed(offset: value.length),
+    );
+    setState(() {});
   }
 
   String _registryLabel(String registry) => switch (registry) {
@@ -123,10 +132,42 @@ class _MacVendorPageState extends State<MacVendorPage> with AppAppearanceAware {
         ToolSection(
           title: _t('input'),
           icon: Icons.edit_outlined,
-          child: ToolTextField(
-            controller: _input,
-            hint: _t('hint'),
-            onChanged: (_) => setState(() {}),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ToolTextField(
+                controller: _input,
+                hint: _t('hint'),
+                onChanged: (_) => setState(() {}),
+              ),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    _t('samples'),
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                  for (final sample in kMacVendorSamples)
+                    Tooltip(
+                      message: sample.mac,
+                      child: ActionChip(
+                        key: Key('mac-vendor-sample-${sample.labelKey}'),
+                        label: Text(
+                          _t(sample.labelKey),
+                          style: const TextStyle(fontSize: 11),
+                        ),
+                        onPressed: () => _setInput(sample.mac),
+                      ),
+                    ),
+                ],
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 10),
