@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:network_assistant/core/ipv4.dart';
@@ -29,6 +30,8 @@ import 'package:network_assistant/ui/tools/ipv6_tool/ipv6_tool.dart';
 import 'package:network_assistant/ui/tools/ipv6_tool/ipv6_tool_strings.dart';
 import 'package:network_assistant/ui/tools/mac_tool/mac_tool.dart';
 import 'package:network_assistant/ui/tools/mac_tool/mac_tool_strings.dart';
+import 'package:network_assistant/ui/tools/mac_vendor/mac_vendor.dart';
+import 'package:network_assistant/ui/tools/mac_vendor/mac_vendor_strings.dart';
 import 'package:network_assistant/ui/tools/mask_tool/mask_tool.dart';
 import 'package:network_assistant/ui/tools/mask_tool/mask_tool_strings.dart';
 import 'package:network_assistant/ui/tools/net_diag/net_diag.dart';
@@ -105,6 +108,7 @@ final Map<String, ToolStrings> _packs = <String, ToolStrings>{
   'ip_sort': kIpSortStrings,
   'ipv6_tool': kIpv6ToolStrings,
   'mac_tool': kMacToolStrings,
+  'mac_vendor': kMacVendorStrings,
   'mask_tool': kMaskToolStrings,
   'net_diag': kNetDiagStrings,
   'route_priority': kRoutePriorityStrings,
@@ -860,6 +864,83 @@ bad line here
       expect(result.rules[1].source, '10.0.0.0/8');
       expect(result.rules[1].states, contains('ESTABLISHED'));
       expect(result.rules[2].target, 'DROP');
+    });
+  });
+
+  group('MAC 地址厂商', () {
+    test('解析各种 MAC 写法并标注管理方式', () {
+      for (final raw in [
+        '00:1a:2b:3c:4d:5e',
+        '00-1A-2B-3C-4D-5E',
+        '001a.2b3c.4d5e',
+        '001A2B3C4D5E',
+      ]) {
+        final input = parseMacVendorInput(raw);
+        expect(input.status, MacVendorInputStatus.valid, reason: raw);
+        expect(input.hex, '001A2B3C4D5E');
+        expect(input.normalized, '00:1a:2b:3c:4d:5e');
+        expect(input.ouiDisplay, '00:1A:2B');
+        expect(input.isLocallyAdministered, isFalse);
+        expect(input.isMulticast, isFalse);
+      }
+      expect(parseMacVendorInput('').status, MacVendorInputStatus.empty);
+      expect(
+        parseMacVendorInput('00:1a:2b').status,
+        MacVendorInputStatus.incomplete,
+      );
+      expect(
+        parseMacVendorInput('00:1a:2b:3c:4d:5e:6f').status,
+        MacVendorInputStatus.invalid,
+      );
+      expect(
+        parseMacVendorInput('00:1a:2b:3c:4d:zz').status,
+        MacVendorInputStatus.invalid,
+      );
+      final local = parseMacVendorInput('02:1a:2b:3c:4d:5e');
+      expect(local.isLocallyAdministered, isTrue);
+      expect(local.isMulticast, isFalse);
+      final multicast = parseMacVendorInput('01:1a:2b:3c:4d:5e');
+      expect(multicast.isMulticast, isTrue);
+    });
+
+    test('最长前缀优先并保留同前缀多条记录', () {
+      final db = MacVendorDatabase.fromTsv('''
+001A2B\tMA-L\tVendor L\tAddr L
+001A2BC\tMA-M\tVendor M\tAddr M
+001A2BCDE\tMA-S\tVendor S\tAddr S
+080030\tMA-L\tVendor A\tAddr A
+080030\tMA-L\tVendor B\t
+''');
+      expect(db.entryCount, 5);
+      final longest = db.lookup('001A2BCDE012');
+      expect(longest.single.organization, 'Vendor S');
+      expect(longest.single.assignmentBits, 36);
+      final medium = db.lookup('001A2BC00012');
+      expect(medium.single.organization, 'Vendor M');
+      expect(medium.single.assignmentBits, 28);
+      final base = db.lookup('001A2B000012');
+      expect(base.single.organization, 'Vendor L');
+      expect(base.single.assignmentBits, 24);
+      final duplicate = db.lookup('080030000001');
+      expect(duplicate.length, 2);
+      expect(duplicate.map((entry) => entry.organization), [
+        'Vendor A',
+        'Vendor B',
+      ]);
+      expect(db.lookup('FFFFFF000001'), isEmpty);
+    });
+
+    test('内置 IEEE OUI 数据可用且包含常见厂商', () {
+      final bytes = File('assets/db/ieee_oui.tsv.gz').readAsBytesSync();
+      final db = MacVendorDatabase.fromTsv(utf8.decode(gzip.decode(bytes)));
+      expect(db.entryCount, greaterThan(59000));
+      final apple = db.lookup('001B63FFFFFF');
+      expect(apple.single.organization, 'Apple, Inc.');
+      expect(apple.single.registry, 'MA-L');
+      final nokia = db.lookup('286FB9000001');
+      expect(nokia.single.organization, contains('Nokia Shanghai Bell'));
+      expect(nokia.single.address, isNotEmpty);
+      expect(db.lookup('080030000001').length, 3);
     });
   });
 

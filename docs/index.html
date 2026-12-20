@@ -6,7 +6,7 @@
     <title>网工助手 · 网络工程师的离线工具箱</title>
     <meta
       name="description"
-      content="网工助手是一款用 Flutter 写的网络工程师离线工具集：56 个网络与运维工具，覆盖子网、VLSM、VLAN、掩码、路由、IPv6、MAC、带宽、ACL、IPAM、MTU、报文头，以及 chmod、fstab、sysctl、systemd、Nginx、iptables、SSH 密钥等日常运维场景，外加 32 部离线网络命令速查手册（4121 条命令）。"
+      content="网工助手是一款用 Flutter 写的网络工程师离线工具集：57 个网络与运维工具，覆盖子网、VLSM、VLAN、掩码、路由、IPv6、MAC、带宽、ACL、IPAM、MTU、报文头，以及 chmod、fstab、sysctl、systemd、Nginx、iptables、SSH 密钥等日常运维场景，外加 32 部离线网络命令速查手册（4121 条命令）。"
     />
     <link rel="icon" href="assets/logo.jpg" />
     <link rel="stylesheet" href="assets/site.css" />
@@ -32,7 +32,7 @@
         <div class="hero">
           <div>
             <div class="badges">
-              <span class="badge hot">56 个网络工具</span>
+              <span class="badge hot">57 个网络工具</span>
               <span class="badge">完全离线</span>
               <span class="badge">Windows / Linux / macOS / iOS / Android</span>
               <span class="badge">32 部命令速查</span>
@@ -53,7 +53,7 @@
           <figure class="shot">
             <img
               src="shots/tools.png"
-              alt="网工助手的工具页，56 个网络工具以卡片形式排列"
+              alt="网工助手的工具页，57 个网络工具以卡片形式排列"
               width="390"
             />
             <figcaption>工具页：按分类展示，支持分类筛选与搜索、置顶，点开即用</figcaption>
@@ -71,7 +71,7 @@
           <div class="highlights">
             <div class="card">
               <div class="ico">∑</div>
-              <h3>56 个工具，一个入口</h3>
+              <h3>57 个工具，一个入口</h3>
               <p>
                 从子网切分到 VLAN 规划、路由汇总，再到网络可视化与 Linux 运维配置，日常要算要写的都在这里，
                 不必在浏览器标签之间来回找在线工具。
@@ -107,10 +107,10 @@
       <!-- ------------------------------------------------------------ 工具 -->
       <section id="tools">
         <div class="wrap">
-          <h2>56 个网络工具</h2>
+          <h2>57 个网络工具</h2>
           <p class="sub">
-            前 23 个核心工具带实机截图，新增的 33 个进阶 / 运维工具以文字卡片列出。工具之间共用一套输入记忆：填过的地址、前缀、VLAN
-            号下次打开还在。52 个工具纯本地计算、离线可用；标 ☁ 的四个（IP 归属地、
+            前 23 个核心工具带实机截图，其余 34 个进阶 / 运维工具以文字卡片列出。工具之间共用一套输入记忆：填过的地址、前缀、VLAN
+            号下次打开还在。53 个工具纯本地计算、离线可用；标 ☁ 的四个（IP 归属地、
             DNS 查询、WHOIS 查询、网络诊断）需要联网，只在 Windows / Android / iOS
             版本里出现。
           </p>
@@ -225,6 +225,12 @@
               <div class="body">
                 <h3>MAC 地址转换</h3>
                 <p>冒号 / 横线 / 连续 / 思科点分写法互换，顺带算 EUI-64</p>
+              </div>
+            </article>
+            <article class="tool">
+              <div class="body">
+                <h3>MAC 地址厂商</h3>
+                <p>输入 MAC 查 IEEE OUI 注册厂商、分配前缀与厂商地址（内置离线数据）</p>
               </div>
             </article>
             <article class="tool">

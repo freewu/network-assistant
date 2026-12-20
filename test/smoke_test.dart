@@ -6,6 +6,7 @@ import 'package:network_assistant/state/settings_controller.dart';
 import 'package:network_assistant/theme/app_theme.dart';
 import 'package:network_assistant/ui/settings_page.dart';
 import 'package:network_assistant/ui/tools/tool_catalog.dart';
+import 'package:network_assistant/ui/tools/mac_vendor/mac_vendor_page.dart';
 import 'package:network_assistant/ui/tools_page.dart';
 
 /// 冒烟测试：每个工具页都能在五种语言下渲染出来，不抛异常。
@@ -87,6 +88,39 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Chmod 权限'), findsOneWidget);
     expect(find.text('子网计算器'), findsNothing);
+  });
+
+  testWidgets('MAC 地址厂商可查内置 IEEE 厂商并提示本地管理地址', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(420, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    applyAppLanguage(AppLanguage.zhHans);
+    final settings = SettingsController(language: AppLanguage.zhHans);
+    currentSettings = settings;
+
+    await tester.pumpWidget(
+      MaterialApp(theme: AppTheme.dark(), home: const MacVendorPage()),
+    );
+    await tester.pumpAndSettle();
+
+    // 打开时资产懒加载完成，输入完整 MAC 即返回厂商名、前缀与地址。
+    await tester.enterText(find.byType(TextField), '28-6F-B9-00-00-01');
+    await tester.pumpAndSettle();
+    expect(find.text('MA-L（24 位 OUI）'), findsOneWidget);
+    expect(find.text('286FB9'), findsOneWidget);
+    expect(find.textContaining('Nokia Shanghai Bell'), findsOneWidget);
+
+    // 组播 / 本地管理位置位时给出提示，查不到也不报错。
+    await tester.enterText(find.byType(TextField), '02:00:00:00:00:01');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('本地管理地址'), findsOneWidget);
+    expect(find.textContaining('没有以 02:00:00 开头'), findsOneWidget);
+
+    // 输入不完整时提示补全。
+    await tester.enterText(find.byType(TextField), '00:1a');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('请输入完整的 MAC 地址'), findsOneWidget);
+    // 等草稿防抖定时器落盘，避免测试结束时有挂起的 Timer。
+    await tester.pump(const Duration(milliseconds: 500));
   });
 
   testWidgets('设置页能渲染出系统托盘开关', (tester) async {

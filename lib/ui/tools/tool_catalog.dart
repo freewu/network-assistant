@@ -12,6 +12,7 @@ import 'ip_protocol/defined.dart';
 import 'ip_sort/defined.dart';
 import 'ipv6_tool/defined.dart';
 import 'mac_tool/defined.dart';
+import 'mac_vendor/defined.dart';
 import 'net_diag/defined.dart';
 import 'mask_tool/defined.dart';
 import 'route_priority/defined.dart';
@@ -78,6 +79,7 @@ final List<ToolInfo> kTools = <ToolInfo>[
   vlanPlannerTool,
   vlanCheckTool,
   macTool,
+  macVendorTool,
   bandwidthTool,
   bdpTool,
   ipGeoTool,

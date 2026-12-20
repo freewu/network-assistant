@@ -4,13 +4,13 @@
 
 ## 项目速览
 
-- **network-assistant**（应用名「网工助手」）：面向网络工程师的 Flutter 工具集，含 32 部网络命令速查手册（4121 条命令）+ 56 个网络与运维工具，发布 Windows / Linux / macOS / iOS / Android 五平台。
-- **离线优先**：52 个工具纯本地计算；IP 归属地、DNS 查询、WHOIS、网络诊断要联网（`needsNetwork: true`，
+- **network-assistant**（应用名「网工助手」）：面向网络工程师的 Flutter 工具集，含 32 部网络命令速查手册（4121 条命令）+ 57 个网络与运维工具，发布 Windows / Linux / macOS / iOS / Android 五平台。
+- **离线优先**：53 个工具纯本地计算；IP 归属地、DNS 查询、WHOIS、网络诊断要联网（`needsNetwork: true`，
   卡片带 ☁ 标记）。
 - 工具清单（`lib/ui/tools/tool_catalog.dart` 的 `kTools`，顺序即展示顺序）：
   子网计算器、子网划分、VLSM 规划、子网速查表、掩码互转、网段重叠检测、DHCP 地址池、
   IPv6 子网工具、IP 属性判断、IP 排序去重、IP 协议号、路由汇总、路由优先级、
-  VLAN 地址规划、VLAN ID 校验、MAC 地址转换、带宽换算、带宽时延、DNS 服务器速查、
+  VLAN 地址规划、VLAN ID 校验、MAC 地址转换、MAC 地址厂商、带宽换算、带宽时延、DNS 服务器速查、
   IP 归属地、DNS 查询、WHOIS 查询、网络诊断、
   掩码二进制可视化、掩码数轴可视化、子网比特可视化、通配符掩码计算器、
   CIDR 地址空间可视化、路由路径绘图器、VLAN 隔离可视化、端口速率双工看板、
@@ -111,5 +111,8 @@
   `https://github.com/freewu/network-assistant`（设置页 `kRepositoryUrl`）。
 - **命令数据更新**：`python tool/export_commands.py [源 commands.db] [输出路径]`（源默认参考项目
   `../develop-assistant/assets/db/commands.db`），只筛选网络相关手册与分组；脚本不参与 `just check`。
+- **MAC 厂商数据更新**：`python tool/export_oui.py` 从 `https://standards-oui.ieee.org/` 下载
+  MA-L / MA-M / MA-S / IAB 四份 CSV，合并压缩写入 `assets/db/ieee_oui.tsv.gz`（工具页打开时懒加载）；
+  脚本不参与 `just check`。
 - **官网**：`docs/index.html` 是纯静态页（旧版截图在 `docs/screenshots/` 与 `docs/shots/`），Web 平台已移除，
   截图脚本不再生成；改了工具卡片或界面文案后一并更新文案。
