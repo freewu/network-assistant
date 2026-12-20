@@ -24,11 +24,13 @@ DEFAULT_OUT = ROOT / "assets" / "db" / "commands.json"
 FULL_SHEETS = {
     # 系统与 Shell
     "tc-commands",
+    "linux-perf-commands",
     # 网络诊断与抓包
     "curl-commands",
     "nmap-commands",
     "tcpdump-commands",
     "wireshark-filters",
+    "nc-commands",
     # 压测与性能
     "ab-commands",
     "wrk-commands",

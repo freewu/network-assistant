@@ -4,7 +4,7 @@
 
 ## 项目速览
 
-- **network-assistant**（应用名「网工助手」）：面向网络工程师的 Flutter 工具集，含 32 部网络命令速查手册（4121 条命令）+ 57 个网络与运维工具，发布 Windows / Linux / macOS / iOS / Android 五平台。
+- **network-assistant**（应用名「网工助手」）：面向网络工程师的 Flutter 工具集，含 34 部网络命令速查手册（4589 条命令）+ 57 个网络与运维工具，发布 Windows / Linux / macOS / iOS / Android 五平台。
 - **离线优先**：53 个工具纯本地计算；IP 归属地、DNS 查询、WHOIS、网络诊断要联网（`needsNetwork: true`，
   卡片带 ☁ 标记）。
 - 工具清单（`lib/ui/tools/tool_catalog.dart` 的 `kTools`，顺序即展示顺序）：
@@ -23,7 +23,7 @@
 - 应用图标来源是根目录的 `logo.jpg`（五平台共用），由 `just icons` 整张等比缩放生成；iOS / macOS 用不透明 RGB 方形满幅图，Windows / Linux / Android / iOS / macOS 均由脚本一并写出。
 - 网络计算全部写在 `lib/core/`（纯 Dart，不依赖 Flutter，可单独单测）：`ipv4.dart`、`ipv6.dart`、
   `number_format.dart`、`template.dart`（`fill` 占位符）。
-- **命令速查**：数据源是 `assets/db/commands.json`（`tool/export_commands.py` 从速查库筛选导出，32 部 / 7 分类 / 4121 条），
+- **命令速查**：数据源是 `assets/db/commands.json`（`tool/export_commands.py` 从速查库筛选导出，34 部 / 7 分类 / 4589 条），
   模型在 `lib/models/command_models.dart`，加载与检索在 `lib/services/command_store.dart`，页面在 `lib/ui/commands/`
   （`commands_tab` / `commands_page` / `cheatsheet_page` / `command_actions` / `command_icon`），文案在
   `lib/l10n/command_strings.dart`。导航栏第一个 tab 即「命令」，内嵌 `Navigator` 打开详情页。

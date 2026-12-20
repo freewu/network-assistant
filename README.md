@@ -2,7 +2,7 @@
 
 <img src="logo.jpg" alt="应用图标" width="96" align="right" />
 
-应用名「网工助手」，使用 Flutter 开发的一款面向网络工程师的离线工具集：内置 32 部网络命令速查手册（4121 条命令），
+应用名「网工助手」，使用 Flutter 开发的一款面向网络工程师的离线工具集：内置 34 部网络命令速查手册（4589 条命令），
 以及子网 / 掩码 / VLAN / 路由这些日常最常算的工具，点开就能用。只发布 Windows / Linux / macOS / iOS / Android 五个平台，
 支持深色 / 浅色主题与五种界面语言（简体中文、繁體中文、English、日本語、Español）。
 
@@ -23,8 +23,8 @@
 
 | 领域 | 内置手册 |
 | --- | --- |
-| 系统与 Shell | Linux 常用命令（系统 / 网络排查 / 防火墙）、Windows CMD（网络诊断）、`tc` 流量控制 |
-| 网络诊断与抓包 | `curl`、`nmap`、`tcpdump`、Wireshark 显示过滤器 |
+| 系统与 Shell | Linux 常用命令（系统 / 网络排查 / 防火墙）、Windows CMD（网络诊断）、`tc` 流量控制、Linux 性能（CPU / 内存 / 磁盘 IO / 网络排查与 perf 剖析） |
+| 网络诊断与抓包 | `curl`、`nmap`、`tcpdump`、Wireshark 显示过滤器、`nc` 端口监听与转发 |
 | 压测与性能 | `ab`、`wrk`、`wrk2`、`k6`、`vegeta`、`hey` |
 | 容器与 Kubernetes | Docker、`K8S`（Service / Ingress 与排障）、`nerdctl`、`istioctl`、`cilium` |
 | Web 服务与负载均衡 | Nginx、OpenResty、APISIX、Traefik、HAProxy、Keepalived |
@@ -32,7 +32,7 @@
 | 虚拟化与带外管理 | `virsh`（KVM）、ESXi `esxcli`、XenServer `xe`、`ipmitool`、`racadm` |
 
 - 数据在构建期导出为 `assets/db/commands.json`（`tool/export_commands.py`），运行时纯离线加载，无数据库依赖
-- 共 32 部手册 / 7 个领域 / 4121 条命令；整部保留的网络手册带「常用组合」与「常见问题」
+- 共 34 部手册 / 7 个领域 / 4589 条命令；整部保留的网络手册带「常用组合」与「常见问题」
 - 命令行点击或点右侧复制按钮都会复制并提示；分类下拉与搜索可叠加使用
 
 ### 工具（57 个）
