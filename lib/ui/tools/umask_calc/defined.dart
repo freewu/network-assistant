@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'umask_calc_lang.dart';
 import 'umask_calc_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get umaskCalcTool => ToolInfo(
   lang: kUmaskCalcLang,
   icon: Icons.calculate_outlined,
   color: AppColors.primary,
+  category: ToolCategory.ops,
   builder: _builder,
 );

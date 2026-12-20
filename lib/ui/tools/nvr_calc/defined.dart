@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'nvr_calc_lang.dart';
 import 'nvr_calc_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get nvrCalcTool => ToolInfo(
   lang: kNvrCalcLang,
   icon: Icons.videocam_outlined,
   color: AppColors.violet,
+  category: ToolCategory.ops,
   builder: _builder,
 );

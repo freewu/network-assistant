@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'ip_geo_lang.dart';
 import 'ip_geo_page.dart';
@@ -13,6 +14,7 @@ ToolInfo get ipGeoTool => ToolInfo(
   lang: kIpGeoLang,
   icon: Icons.public_rounded,
   color: AppColors.primary,
+  category: ToolCategory.diagnostics,
   builder: _builder,
   needsNetwork: true,
 );

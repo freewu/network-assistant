@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'subnet_split_lang.dart';
 import 'subnet_split_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get subnetSplitTool => ToolInfo(
   lang: kSubnetSplitLang,
   icon: Icons.call_split_rounded,
   color: AppColors.violet,
+  category: ToolCategory.addressing,
   builder: _builder,
 );

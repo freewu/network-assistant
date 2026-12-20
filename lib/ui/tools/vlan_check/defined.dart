@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'vlan_check_lang.dart';
 import 'vlan_check_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get vlanCheckTool => ToolInfo(
   lang: kVlanCheckLang,
   icon: Icons.check_circle_outline_rounded,
   color: AppColors.warning,
+  category: ToolCategory.routing,
   builder: _builder,
 );

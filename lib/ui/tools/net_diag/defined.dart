@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'net_diag_lang.dart';
 import 'net_diag_page.dart';
@@ -13,6 +14,7 @@ ToolInfo get netDiagTool => ToolInfo(
   lang: kNetDiagLang,
   icon: Icons.monitor_heart_outlined,
   color: AppColors.error,
+  category: ToolCategory.diagnostics,
   builder: _builder,
   needsNetwork: true,
 );

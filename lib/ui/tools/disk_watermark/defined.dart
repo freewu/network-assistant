@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'disk_watermark_lang.dart';
 import 'disk_watermark_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get diskWatermarkTool => ToolInfo(
   lang: kDiskWatermarkLang,
   icon: Icons.storage_outlined,
   color: AppColors.orange,
+  category: ToolCategory.ops,
   builder: _builder,
 );

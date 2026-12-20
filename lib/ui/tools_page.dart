@@ -5,13 +5,15 @@ import '../state/app_appearance.dart';
 import '../state/settings_controller.dart';
 import '../theme/app_theme.dart';
 import 'tools/tool_catalog.dart';
+import 'tools/tool_category.dart';
 import 'tools/tool_info.dart';
 
 /// 「工具」页：以应用商店的风格列出内置小工具，点开即可使用。
 ///
 /// 卡片右上角的图钉可以把工具置顶，置顶的工具排在页面上方；
 /// 最多能置顶几个由设置页的「置顶数量」决定（2 ~ 5，默认 3）。
-/// 标题下方的搜索框按名称与卖点过滤（大小写不敏感），搜索时不再分置顶 / 其他。
+/// 工具按 [ToolCategory] 分区展示，搜索框按名称、卖点与分类名过滤
+/// （大小写不敏感），分类筛选条可以只看某一类工具。
 class ToolsPage extends StatelessWidget {
   const ToolsPage({super.key});
 
@@ -40,16 +42,25 @@ class _ToolsBodyState extends State<_ToolsBody> {
   /// 当前的搜索关键词（原样保存，比较时再转小写）。
   String _query = '';
 
+  /// 当前选中的分类；null 表示「全部」。
+  ToolCategory? _category;
+
   bool get _searching => _query.trim().isNotEmpty;
 
-  /// 按名称与卖点过滤，关键词前后空格忽略、大小写不敏感。
+  bool get _filtering => _searching || _category != null;
+
+  /// 按分类筛选，再按名称、卖点与分类名过滤。
+  ///
+  /// 关键词前后空格忽略、大小写不敏感；输入分类名也能搜出该类下的工具。
   List<ToolInfo> get _matched {
     final query = _query.trim().toLowerCase();
-    if (query.isEmpty) return visibleTools;
     return <ToolInfo>[
       for (final tool in visibleTools)
-        if (tool.name.toLowerCase().contains(query) ||
-            tool.tagline.toLowerCase().contains(query))
+        if ((_category == null || tool.category == _category) &&
+            (query.isEmpty ||
+                tool.name.toLowerCase().contains(query) ||
+                tool.tagline.toLowerCase().contains(query) ||
+                toolCategoryName(tool.category).toLowerCase().contains(query)))
           tool,
     ];
   }
@@ -63,6 +74,11 @@ class _ToolsBodyState extends State<_ToolsBody> {
   void _clearSearch() {
     _search.clear();
     setState(() => _query = '');
+  }
+
+  void _selectCategory(ToolCategory? category) {
+    if (_category == category) return;
+    setState(() => _category = category);
   }
 
   Future<void> _togglePin(BuildContext context, ToolInfo tool) async {
@@ -96,39 +112,62 @@ class _ToolsBodyState extends State<_ToolsBody> {
     }
 
     final matched = _matched;
+    // 未搜索 / 未筛选时按分类分区：置顶区单列，其余工具各归各类。
+    final showPinned = !_filtering && pinned.isNotEmpty;
+    final grouped = showPinned ? others : visibleTools;
     return Column(
       children: [
         _buildHeader(),
         _buildSearchBar(),
+        _buildCategoryBar(),
         Expanded(
           child: CustomScrollView(
             slivers: [
-              if (_searching) ...[
+              if (_filtering) ...[
                 if (matched.isEmpty)
                   _emptyResults()
                 else ...[
                   _sectionHeader(
-                    icon: Icons.search_rounded,
-                    title: t.toolsSearchResults,
+                    icon: _searching
+                        ? Icons.search_rounded
+                        : toolCategoryIcon(_category!),
+                    title: _searching
+                        ? t.toolsSearchResults
+                        : toolCategoryName(_category!),
                     trailing: t.toolsCount(matched.length),
                   ),
                   _grid(matched, pinned: false, onTogglePin: _togglePin),
                 ],
-              ] else if (pinned.isNotEmpty) ...[
-                _sectionHeader(
-                  icon: Icons.push_pin_rounded,
-                  title: t.toolsPinned,
-                  trailing: t.pinnedCount(pinned.length, limit),
-                ),
-                _grid(pinned, pinned: true, onTogglePin: _togglePin),
-                _sectionHeader(
-                  icon: Icons.widgets_outlined,
-                  title: t.toolsOthers,
-                  trailing: t.toolsCount(others.length),
-                ),
-                _grid(others, pinned: false, onTogglePin: _togglePin),
-              ] else
-                _grid(others, pinned: false, onTogglePin: _togglePin),
+              ] else ...[
+                if (showPinned) ...[
+                  _sectionHeader(
+                    icon: Icons.push_pin_rounded,
+                    title: t.toolsPinned,
+                    trailing: t.pinnedCount(pinned.length, limit),
+                  ),
+                  _grid(pinned, pinned: true, onTogglePin: _togglePin),
+                ],
+                for (final category in ToolCategory.values)
+                  if (grouped.any((tool) => tool.category == category)) ...[
+                    _sectionHeader(
+                      icon: toolCategoryIcon(category),
+                      title: toolCategoryName(category),
+                      trailing: t.toolsCount(
+                        grouped
+                            .where((tool) => tool.category == category)
+                            .length,
+                      ),
+                    ),
+                    _grid(
+                      <ToolInfo>[
+                        for (final tool in grouped)
+                          if (tool.category == category) tool,
+                      ],
+                      pinned: false,
+                      onTogglePin: _togglePin,
+                    ),
+                  ],
+              ],
               const SliverToBoxAdapter(child: SizedBox(height: 20)),
             ],
           ),
@@ -189,6 +228,35 @@ class _ToolsBodyState extends State<_ToolsBody> {
             borderSide: BorderSide(color: AppColors.primary),
           ),
         ),
+      ),
+    );
+  }
+
+  /// 分类筛选条：全部 + 各分类，可横向滚动。
+  Widget _buildCategoryBar() {
+    return SizedBox(
+      height: 38,
+      child: ListView(
+        key: const Key('tools-categories'),
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+        children: [
+          _CategoryChip(
+            key: const Key('tools-category-all'),
+            label: t.toolsCategoryAll,
+            selected: _category == null,
+            onTap: () => _selectCategory(null),
+          ),
+          for (final category in ToolCategory.values) ...[
+            const SizedBox(width: 8),
+            _CategoryChip(
+              key: Key('tools-category-${category.name}'),
+              label: toolCategoryName(category),
+              selected: _category == category,
+              onTap: () => _selectCategory(category),
+            ),
+          ],
+        ],
       ),
     );
   }
@@ -324,15 +392,68 @@ class _ToolsBodyState extends State<_ToolsBody> {
               ),
             ),
           ),
-          const Spacer(),
-          Flexible(
-            child: Text(
-              t.toolsOffline,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 11.5),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: Text(
+                t.toolsOffline,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.right,
+                style: TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: 11.5,
+                ),
+              ),
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// 分类筛选条里的一个小胶囊按钮。
+class _CategoryChip extends StatelessWidget {
+  const _CategoryChip({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected
+          ? AppColors.primary.withValues(alpha: 0.16)
+          : AppColors.surface,
+      shape: StadiumBorder(
+        side: BorderSide(
+          color: selected
+              ? AppColors.primary.withValues(alpha: 0.65)
+              : AppColors.textSecondary.withValues(alpha: 0.22),
+        ),
+      ),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+              color: selected ? AppColors.primary : AppColors.textSecondary,
+            ),
+          ),
+        ),
       ),
     );
   }

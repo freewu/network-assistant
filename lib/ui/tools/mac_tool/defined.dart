@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'mac_tool_lang.dart';
 import 'mac_tool_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get macTool => ToolInfo(
   lang: kMacToolLang,
   icon: Icons.tag_rounded,
   color: AppColors.secondary,
+  category: ToolCategory.addressing,
   builder: _builder,
 );

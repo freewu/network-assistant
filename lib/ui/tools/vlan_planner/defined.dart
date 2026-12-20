@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'vlan_planner_lang.dart';
 import 'vlan_planner_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get vlanPlannerTool => ToolInfo(
   lang: kVlanPlannerLang,
   icon: Icons.view_week_rounded,
   color: AppColors.tertiary,
+  category: ToolCategory.routing,
   builder: _builder,
 );

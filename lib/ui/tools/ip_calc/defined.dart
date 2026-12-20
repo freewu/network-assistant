@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'ip_calc_lang.dart';
 import 'ip_calc_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get ipCalcTool => ToolInfo(
   lang: kIpCalcLang,
   icon: Icons.calculate_rounded,
   color: AppColors.primary,
+  category: ToolCategory.addressing,
   builder: _builder,
 );

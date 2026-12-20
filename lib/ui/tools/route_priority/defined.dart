@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'route_priority_lang.dart';
 import 'route_priority_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get routePriorityTool => ToolInfo(
   lang: kRoutePriorityLang,
   icon: Icons.sort_rounded,
   color: AppColors.orange,
+  category: ToolCategory.routing,
   builder: _builder,
 );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'dhcp_pool_lang.dart';
 import 'dhcp_pool_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get dhcpPoolTool => ToolInfo(
   lang: kDhcpPoolLang,
   icon: Icons.router_outlined,
   color: AppColors.tertiary,
+  category: ToolCategory.addressing,
   builder: _builder,
 );

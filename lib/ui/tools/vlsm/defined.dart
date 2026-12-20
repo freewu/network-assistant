@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'vlsm_lang.dart';
 import 'vlsm_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get vlsmTool => ToolInfo(
   lang: kVlsmLang,
   icon: Icons.splitscreen_rounded,
   color: AppColors.orange,
+  category: ToolCategory.addressing,
   builder: _builder,
 );

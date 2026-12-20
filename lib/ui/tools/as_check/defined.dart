@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'as_check_lang.dart';
 import 'as_check_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get asCheckTool => ToolInfo(
   lang: kAsCheckLang,
   icon: Icons.tag_rounded,
   color: AppColors.tertiary,
+  category: ToolCategory.routing,
   builder: _builder,
 );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'vlan_visualizer_lang.dart';
 import 'vlan_visualizer_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get vlanVisualizerTool => ToolInfo(
   lang: kVlanVisualizerLang,
   icon: Icons.hub_outlined,
   color: AppColors.violet,
+  category: ToolCategory.visualization,
   builder: _builder,
 );

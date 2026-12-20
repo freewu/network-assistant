@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'dns_servers_lang.dart';
 import 'dns_servers_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get dnsServersTool => ToolInfo(
   lang: kDnsServersLang,
   icon: Icons.dns_outlined,
   color: AppColors.tertiary,
+  category: ToolCategory.diagnostics,
   builder: _builder,
 );

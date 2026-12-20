@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'sysctl_gen_lang.dart';
 import 'sysctl_gen_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get sysctlGenTool => ToolInfo(
   lang: kSysctlGenLang,
   icon: Icons.tune_rounded,
   color: AppColors.secondary,
+  category: ToolCategory.ops,
   builder: _builder,
 );

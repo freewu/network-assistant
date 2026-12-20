@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'tc_rules_lang.dart';
 import 'tc_rules_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get tcRulesTool => ToolInfo(
   lang: kTcRulesLang,
   icon: Icons.tune_rounded,
   color: AppColors.orange,
+  category: ToolCategory.ops,
   builder: _builder,
 );

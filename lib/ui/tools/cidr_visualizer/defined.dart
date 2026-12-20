@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'cidr_visualizer_lang.dart';
 import 'cidr_visualizer_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get cidrVisualizerTool => ToolInfo(
   lang: kCidrVisualizerLang,
   icon: Icons.view_week_rounded,
   color: AppColors.secondary,
+  category: ToolCategory.visualization,
   builder: _builder,
 );

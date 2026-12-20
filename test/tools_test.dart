@@ -78,6 +78,7 @@ import 'package:network_assistant/ui/tools/iptables_rules/iptables_rules_strings
 import 'package:network_assistant/ui/tools/ssh_key_gen/ssh_key_gen.dart';
 import 'package:network_assistant/ui/tools/ssh_key_gen/ssh_key_gen_strings.dart';
 import 'package:network_assistant/ui/tools/tool_catalog.dart';
+import 'package:network_assistant/ui/tools/tool_category.dart';
 import 'package:network_assistant/ui/tools/tool_tabs.dart';
 import 'package:network_assistant/ui/tools/vlan_check/vlan_check.dart';
 import 'package:network_assistant/ui/tools/vlan_check/vlan_check_strings.dart';
@@ -165,6 +166,31 @@ void main() {
           expect(text.tagline, isNotEmpty);
         }
       }
+    });
+
+    test('每个分类都有五种语言名称且至少有一个工具', () {
+      for (final category in ToolCategory.values) {
+        for (final language in AppLanguage.values) {
+          final name = kToolCategoryNames[language]?[category];
+          expect(
+            name,
+            isNotNull,
+            reason: '${category.name} 缺 ${language.code}',
+          );
+          expect(name, isNotEmpty);
+        }
+      }
+      for (final tool in kTools) {
+        expect(
+          ToolCategory.values,
+          contains(tool.category),
+          reason: '${tool.id} 分类不合法',
+        );
+      }
+      expect(
+        kTools.map((tool) => tool.category).toSet(),
+        ToolCategory.values.toSet(),
+      );
     });
 
     test('带 tab 的工具数量与登记表一致', () {

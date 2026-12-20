@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'config_generator_lang.dart';
 import 'config_generator_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get configGeneratorTool => ToolInfo(
   lang: kConfigGeneratorLang,
   icon: Icons.settings_applications_outlined,
   color: AppColors.primary,
+  category: ToolCategory.routing,
   builder: _builder,
 );

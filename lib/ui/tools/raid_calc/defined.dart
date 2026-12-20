@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'raid_calc_lang.dart';
 import 'raid_calc_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get raidCalcTool => ToolInfo(
   lang: kRaidCalcLang,
   icon: Icons.dns_outlined,
   color: AppColors.orange,
+  category: ToolCategory.ops,
   builder: _builder,
 );

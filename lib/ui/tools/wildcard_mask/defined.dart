@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'wildcard_mask_lang.dart';
 import 'wildcard_mask_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get wildcardMaskTool => ToolInfo(
   lang: kWildcardMaskLang,
   icon: Icons.masks_outlined,
   color: AppColors.secondary,
+  category: ToolCategory.addressing,
   builder: _builder,
 );

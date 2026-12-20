@@ -6,6 +6,7 @@ import 'package:network_assistant/state/settings_controller.dart';
 import 'package:network_assistant/theme/app_theme.dart';
 import 'package:network_assistant/ui/settings_page.dart';
 import 'package:network_assistant/ui/tools/tool_catalog.dart';
+import 'package:network_assistant/ui/tools_page.dart';
 
 /// 冒烟测试：每个工具页都能在五种语言下渲染出来，不抛异常。
 void main() {
@@ -47,6 +48,46 @@ void main() {
       }
     });
   }
+
+  testWidgets('工具页按分类展示并支持按分类搜索与筛选', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(1000, 1000));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    applyAppLanguage(AppLanguage.zhHans);
+    final settings = SettingsController(language: AppLanguage.zhHans);
+    currentSettings = settings;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark(),
+        home: const Scaffold(body: ToolsPage()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // 页首标题右侧的文案靠右对齐。
+    final offline = tester.widget<Text>(find.text(t.toolsOffline));
+    expect(offline.textAlign, TextAlign.right);
+
+    // 分类分区标题与分类筛选条都在。
+    expect(find.text(t.toolsCategoryAll), findsOneWidget);
+    expect(find.byKey(const Key('tools-category-ops')), findsOneWidget);
+    expect(find.text('地址与子网'), findsWidgets);
+    expect(find.text('系统运维'), findsWidgets);
+
+    // 输入分类名也能搜出该类下的工具。
+    await tester.enterText(find.byKey(const Key('tools-search')), '诊断与查询');
+    await tester.pumpAndSettle();
+    expect(find.text('DNS 服务器'), findsOneWidget);
+    expect(find.text('子网计算器'), findsNothing);
+
+    // 清空搜索后点分类胶囊，只剩该分类的工具。
+    await tester.tap(find.byKey(const Key('tools-search-clear')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('tools-category-ops')));
+    await tester.pumpAndSettle();
+    expect(find.text('Chmod 权限'), findsOneWidget);
+    expect(find.text('子网计算器'), findsNothing);
+  });
 
   testWidgets('设置页能渲染出系统托盘开关', (tester) async {
     await tester.binding.setSurfaceSize(const Size(600, 1200));

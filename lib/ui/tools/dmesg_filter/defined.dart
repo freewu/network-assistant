@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'dmesg_filter_lang.dart';
 import 'dmesg_filter_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get dmesgFilterTool => ToolInfo(
   lang: kDmesgFilterLang,
   icon: Icons.filter_alt_outlined,
   color: AppColors.orange,
+  category: ToolCategory.ops,
   builder: _builder,
 );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'quota_planner_lang.dart';
 import 'quota_planner_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get quotaPlannerTool => ToolInfo(
   lang: kQuotaPlannerLang,
   icon: Icons.data_usage_rounded,
   color: AppColors.secondary,
+  category: ToolCategory.ops,
   builder: _builder,
 );

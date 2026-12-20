@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'ip_sort_lang.dart';
 import 'ip_sort_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get ipSortTool => ToolInfo(
   lang: kIpSortLang,
   icon: Icons.sort_by_alpha_rounded,
   color: AppColors.violet,
+  category: ToolCategory.addressing,
   builder: _builder,
 );

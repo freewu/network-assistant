@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'htpasswd_generator_lang.dart';
 import 'htpasswd_generator_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get htpasswdGeneratorTool => ToolInfo(
   lang: kHtpasswdGeneratorLang,
   icon: Icons.password_rounded,
   color: AppColors.violet,
+  category: ToolCategory.security,
   builder: _builder,
 );

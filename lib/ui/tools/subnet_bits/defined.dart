@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'subnet_bits_lang.dart';
 import 'subnet_bits_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get subnetBitsTool => ToolInfo(
   lang: kSubnetBitsLang,
   icon: Icons.grid_view_rounded,
   color: AppColors.primary,
+  category: ToolCategory.visualization,
   builder: _builder,
 );

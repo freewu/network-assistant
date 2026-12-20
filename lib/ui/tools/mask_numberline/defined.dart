@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'mask_numberline_lang.dart';
 import 'mask_numberline_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get maskNumberlineTool => ToolInfo(
   lang: kMaskNumberlineLang,
   icon: Icons.timeline_rounded,
   color: AppColors.violet,
+  category: ToolCategory.visualization,
   builder: _builder,
 );

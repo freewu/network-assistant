@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'bandwidth_lang.dart';
 import 'bandwidth_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get bandwidthTool => ToolInfo(
   lang: kBandwidthLang,
   icon: Icons.speed_rounded,
   color: AppColors.tertiary,
+  category: ToolCategory.diagnostics,
   builder: _builder,
 );

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/app_i18n.dart';
 import '../../l10n/app_language.dart';
 import '../../state/app_appearance.dart';
+import 'tool_category.dart';
 
 /// 一张工具卡片的文案：名称与卖点。
 @immutable
@@ -27,6 +28,7 @@ class ToolInfo {
     required this.lang,
     required this.icon,
     required this.color,
+    required this.category,
     required this.builder,
     this.availableIn,
     this.needsNetwork = false,
@@ -40,6 +42,9 @@ class ToolInfo {
 
   final IconData icon;
   final Color color;
+
+  /// 工具分类：决定在工具页哪个分区展示，也能按分类搜索 / 筛选。
+  final ToolCategory category;
 
   /// 打开工具页面的构造器。
   final WidgetBuilder builder;

@@ -91,7 +91,7 @@
   2. 写 `<tool>_lang.dart`（五种语言的名称 + 卖点）与 `<tool>_strings.dart`（简中 / 繁中 / 英文三份，键必须一致，`test/tools_test.dart` 会校验）；
   3. 写 `<tool>_page.dart`，只拼装共享组件：`ToolPage` / `ToolTabbedPage`、`ToolSection`、
      `ToolResultList` + `ToolValue`、`ToolTextField` / `ToolTextArea`、`ToolHint`、`ToolSelect`；
-  4. 写 `defined.dart` 暴露 `ToolInfo`，在 `tool_catalog.dart` 的 `kTools` 追加一行；
+  4. 写 `defined.dart` 暴露 `ToolInfo`（含 `category: ToolCategory.<分类>`），在 `tool_catalog.dart` 的 `kTools` 追加一行；
   5. 带 tab 的工具在 `tool_tabs.dart` 的 `kToolTabCounts` / `kToolTabs` 各加一行，tab 数用页面里的常量；
   6. 更新 README 的工具表与 `docs/index.html` 的卡片；
   7. `just check` → 提交 → 推送。

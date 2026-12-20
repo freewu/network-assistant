@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'nginx_config_lang.dart';
 import 'nginx_config_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get nginxConfigTool => ToolInfo(
   lang: kNginxConfigLang,
   icon: Icons.http_rounded,
   color: AppColors.tertiary,
+  category: ToolCategory.security,
   builder: _builder,
 );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'cidr_overlap_lang.dart';
 import 'cidr_overlap_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get cidrOverlapTool => ToolInfo(
   lang: kCidrOverlapLang,
   icon: Icons.compare_arrows_rounded,
   color: AppColors.error,
+  category: ToolCategory.addressing,
   builder: _builder,
 );

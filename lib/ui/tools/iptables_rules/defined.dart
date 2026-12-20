@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'iptables_rules_lang.dart';
 import 'iptables_rules_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get iptablesRulesTool => ToolInfo(
   lang: kIptablesRulesLang,
   icon: Icons.shield_outlined,
   color: AppColors.orange,
+  category: ToolCategory.security,
   builder: _builder,
 );

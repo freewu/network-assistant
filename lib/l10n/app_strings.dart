@@ -30,6 +30,9 @@ abstract class AppStrings {
   /// 工具页搜索框的提示语。
   String get toolsSearchHint;
 
+  /// 工具页分类筛选条里「全部」的文案。
+  String get toolsCategoryAll;
+
   /// 工具页搜索时的分区标题。
   String get toolsSearchResults;
 
@@ -123,7 +126,9 @@ class _ZhHansStrings extends AppStrings {
   @override
   String toolsCount(int count) => '$count 个应用';
   @override
-  String get toolsSearchHint => '搜索工具名称';
+  String get toolsSearchHint => '搜索工具名称或分类';
+  @override
+  String get toolsCategoryAll => '全部';
   @override
   String get toolsSearchResults => '搜索结果';
   @override
@@ -221,7 +226,9 @@ class _ZhHantStrings extends AppStrings {
   @override
   String toolsCount(int count) => '$count 個應用';
   @override
-  String get toolsSearchHint => '搜尋工具名稱';
+  String get toolsSearchHint => '搜尋工具名稱或分類';
+  @override
+  String get toolsCategoryAll => '全部';
   @override
   String get toolsSearchResults => '搜尋結果';
   @override
@@ -320,7 +327,9 @@ class _EnStrings extends AppStrings {
   @override
   String toolsCount(int count) => count == 1 ? '1 app' : '$count apps';
   @override
-  String get toolsSearchHint => 'Search tools';
+  String get toolsSearchHint => 'Search tools or categories';
+  @override
+  String get toolsCategoryAll => 'All';
   @override
   String get toolsSearchResults => 'Results';
   @override
@@ -426,7 +435,9 @@ class _JaStrings extends AppStrings {
   @override
   String toolsCount(int count) => '$count 個のアプリ';
   @override
-  String get toolsSearchHint => 'ツール名を検索';
+  String get toolsSearchHint => 'ツール名やカテゴリを検索';
+  @override
+  String get toolsCategoryAll => 'すべて';
   @override
   String get toolsSearchResults => '検索結果';
   @override
@@ -526,7 +537,9 @@ class _EsStrings extends AppStrings {
   @override
   String toolsCount(int count) => count == 1 ? '1 app' : '$count apps';
   @override
-  String get toolsSearchHint => 'Buscar herramientas';
+  String get toolsSearchHint => 'Buscar herramientas o categorías';
+  @override
+  String get toolsCategoryAll => 'Todo';
   @override
   String get toolsSearchResults => 'Resultados';
   @override

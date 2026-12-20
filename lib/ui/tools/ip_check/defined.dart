@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'ip_check_lang.dart';
 import 'ip_check_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get ipCheckTool => ToolInfo(
   lang: kIpCheckLang,
   icon: Icons.shield_outlined,
   color: AppColors.primary,
+  category: ToolCategory.addressing,
   builder: _builder,
 );

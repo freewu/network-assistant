@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'dns_lookup_lang.dart';
 import 'dns_lookup_page.dart';
@@ -13,6 +14,7 @@ ToolInfo get dnsLookupTool => ToolInfo(
   lang: kDnsLookupLang,
   icon: Icons.dns_rounded,
   color: AppColors.secondary,
+  category: ToolCategory.diagnostics,
   builder: _builder,
   needsNetwork: true,
 );

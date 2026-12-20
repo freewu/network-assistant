@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'route_draw_lang.dart';
 import 'route_draw_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get routeDrawTool => ToolInfo(
   lang: kRouteDrawLang,
   icon: Icons.alt_route_rounded,
   color: AppColors.primary,
+  category: ToolCategory.visualization,
   builder: _builder,
 );

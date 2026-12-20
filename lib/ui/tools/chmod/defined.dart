@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'chmod_lang.dart';
 import 'chmod_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get chmodTool => ToolInfo(
   lang: kChmodLang,
   icon: Icons.lock_outline_rounded,
   color: AppColors.tertiary,
+  category: ToolCategory.ops,
   builder: _builder,
 );

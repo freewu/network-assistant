@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'lsblk_parser_lang.dart';
 import 'lsblk_parser_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get lsblkParserTool => ToolInfo(
   lang: kLsblkParserLang,
   icon: Icons.account_tree_outlined,
   color: AppColors.secondary,
+  category: ToolCategory.ops,
   builder: _builder,
 );

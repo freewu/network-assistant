@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'fstab_gen_lang.dart';
 import 'fstab_gen_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get fstabGenTool => ToolInfo(
   lang: kFstabGenLang,
   icon: Icons.storage_rounded,
   color: AppColors.secondary,
+  category: ToolCategory.ops,
   builder: _builder,
 );

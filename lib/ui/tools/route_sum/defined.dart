@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../tool_category.dart';
 import '../tool_info.dart';
 import 'route_sum_lang.dart';
 import 'route_sum_page.dart';
@@ -13,5 +14,6 @@ ToolInfo get routeSumTool => ToolInfo(
   lang: kRouteSumLang,
   icon: Icons.merge_rounded,
   color: AppColors.violet,
+  category: ToolCategory.routing,
   builder: _builder,
 );
