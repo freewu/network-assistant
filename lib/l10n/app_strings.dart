@@ -30,7 +30,7 @@ abstract class AppStrings {
   /// 工具页搜索框的提示语。
   String get toolsSearchHint;
 
-  /// 工具页分类筛选条里「全部」的文案。
+  /// 工具页分类下拉里「全部」的文案。
   String get toolsCategoryAll;
 
   /// 工具页搜索时的分区标题。

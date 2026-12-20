@@ -7,13 +7,14 @@ import '../theme/app_theme.dart';
 import 'tools/tool_catalog.dart';
 import 'tools/tool_category.dart';
 import 'tools/tool_info.dart';
+import 'widgets/filter_bar.dart';
 
 /// 「工具」页：以应用商店的风格列出内置小工具，点开即可使用。
 ///
 /// 卡片右上角的图钉可以把工具置顶，置顶的工具排在页面上方；
 /// 最多能置顶几个由设置页的「置顶数量」决定（2 ~ 5，默认 3）。
 /// 工具按 [ToolCategory] 分区展示，搜索框按名称、卖点与分类名过滤
-/// （大小写不敏感），分类筛选条可以只看某一类工具。
+/// （大小写不敏感），分类下拉可以只看某一类工具。
 class ToolsPage extends StatelessWidget {
   const ToolsPage({super.key});
 
@@ -51,12 +52,13 @@ class _ToolsBodyState extends State<_ToolsBody> {
 
   /// 按分类筛选，再按名称、卖点与分类名过滤。
   ///
-  /// 关键词前后空格忽略、大小写不敏感；输入分类名也能搜出该类下的工具。
+  /// 搜索时与命令页一样做全局检索，不受分类下拉影响；关键词前后空格忽略、
+  /// 大小写不敏感，输入分类名也能搜出该类下的工具。
   List<ToolInfo> get _matched {
     final query = _query.trim().toLowerCase();
     return <ToolInfo>[
       for (final tool in visibleTools)
-        if ((_category == null || tool.category == _category) &&
+        if ((_searching || _category == null || tool.category == _category) &&
             (query.isEmpty ||
                 tool.name.toLowerCase().contains(query) ||
                 tool.tagline.toLowerCase().contains(query) ||
@@ -118,8 +120,7 @@ class _ToolsBodyState extends State<_ToolsBody> {
     return Column(
       children: [
         _buildHeader(),
-        _buildSearchBar(),
-        _buildCategoryBar(),
+        _buildFilterRow(),
         Expanded(
           child: CustomScrollView(
             slivers: [
@@ -176,88 +177,47 @@ class _ToolsBodyState extends State<_ToolsBody> {
     );
   }
 
-  Widget _buildSearchBar() {
+  /// 搜索框 + 分类下拉同一行（搜索时下拉让位，搜索框铺满），与命令页一致。
+  Widget _buildFilterRow() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
-      child: TextField(
-        key: const Key('tools-search'),
-        controller: _search,
-        textInputAction: TextInputAction.search,
-        style: const TextStyle(fontSize: 13),
-        onChanged: (value) => setState(() => _query = value),
-        decoration: InputDecoration(
-          isDense: true,
-          filled: true,
-          fillColor: AppColors.surface,
-          hintText: t.toolsSearchHint,
-          hintStyle: TextStyle(color: AppColors.textSecondary, fontSize: 12.5),
-          prefixIcon: Icon(
-            Icons.search_rounded,
-            size: 17,
-            color: AppColors.textSecondary,
-          ),
-          prefixIconConstraints: const BoxConstraints(minWidth: 38),
-          suffixIcon: _searching
-              ? IconButton(
-                  key: const Key('tools-search-clear'),
-                  tooltip: t.toolsSearchClear,
-                  icon: Icon(
-                    Icons.close_rounded,
-                    size: 16,
-                    color: AppColors.textSecondary,
+      padding: kFilterBarPadding,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final field = _searchField();
+          if (_searching) return field;
+          final selectWidth = categorySelectWidth(constraints.maxWidth);
+          return SizedBox(
+            height: kFilterBarHeight,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: field),
+                const SizedBox(width: 8),
+                SizedBox(
+                  width: selectWidth,
+                  child: _CategorySelect(
+                    value: _category,
+                    onChanged: _selectCategory,
                   ),
-                  onPressed: _clearSearch,
-                )
-              : null,
-          suffixIconConstraints: const BoxConstraints(minWidth: 38),
-          contentPadding: const EdgeInsets.symmetric(vertical: 11),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(
-              color: AppColors.textSecondary.withValues(alpha: 0.22),
+                ),
+              ],
             ),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(
-              color: AppColors.textSecondary.withValues(alpha: 0.22),
-            ),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: AppColors.primary),
-          ),
-        ),
+          );
+        },
       ),
     );
   }
 
-  /// 分类筛选条：全部 + 各分类，可横向滚动。
-  Widget _buildCategoryBar() {
-    return SizedBox(
-      height: 38,
-      child: ListView(
-        key: const Key('tools-categories'),
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-        children: [
-          _CategoryChip(
-            key: const Key('tools-category-all'),
-            label: t.toolsCategoryAll,
-            selected: _category == null,
-            onTap: () => _selectCategory(null),
-          ),
-          for (final category in ToolCategory.values) ...[
-            const SizedBox(width: 8),
-            _CategoryChip(
-              key: Key('tools-category-${category.name}'),
-              label: toolCategoryName(category),
-              selected: _category == category,
-              onTap: () => _selectCategory(category),
-            ),
-          ],
-        ],
-      ),
+  Widget _searchField() {
+    return FilterSearchField(
+      fieldKey: const Key('tools-search'),
+      controller: _search,
+      hintText: t.toolsSearchHint,
+      clearTooltip: t.toolsSearchClear,
+      clearKey: const Key('tools-search-clear'),
+      searching: _searching,
+      onChanged: (value) => setState(() => _query = value),
+      onClear: _clearSearch,
     );
   }
 
@@ -414,47 +374,142 @@ class _ToolsBodyState extends State<_ToolsBody> {
   }
 }
 
-/// 分类筛选条里的一个小胶囊按钮。
-class _CategoryChip extends StatelessWidget {
-  const _CategoryChip({
-    super.key,
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
+/// 工具分类下拉：选项为「全部」+ 各分类，菜单项里戴上该分类的工具数。
+///
+/// 外观与命令页的分类下拉保持一致（圆角填充框 + 右侧展开图标）。
+class _CategorySelect extends StatelessWidget {
+  const _CategorySelect({required this.value, required this.onChanged});
 
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
+  /// 当前选中的分类，null 表示全部。
+  final ToolCategory? value;
+
+  final ValueChanged<ToolCategory?> onChanged;
+
+  int _countOf(ToolCategory category) =>
+      visibleTools.where((tool) => tool.category == category).length;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: selected
-          ? AppColors.primary.withValues(alpha: 0.16)
-          : AppColors.surface,
-      shape: StadiumBorder(
-        side: BorderSide(
-          color: selected
-              ? AppColors.primary.withValues(alpha: 0.65)
-              : AppColors.textSecondary.withValues(alpha: 0.22),
+    return FilterSelectBox(
+      boxKey: const Key('tools-category-box'),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<ToolCategory?>(
+          key: const Key('tools-category'),
+          value: value,
+          isDense: true,
+          isExpanded: true,
+          menuMaxHeight: 380,
+          borderRadius: BorderRadius.circular(12),
+          dropdownColor: AppColors.surface,
+          icon: Icon(
+            Icons.expand_more_rounded,
+            size: 17,
+            color: AppColors.textSecondary,
+          ),
+          style: TextStyle(
+            fontSize: 12.5,
+            color: AppColors.textPrimary,
+            fontFamily: appTextFontFamily(context),
+          ),
+          selectedItemBuilder: (context) => [
+            _categoryLabel(
+              null,
+              t.toolsCategoryAll,
+              Icons.apps_rounded,
+              AppColors.textSecondary,
+            ),
+            for (final category in ToolCategory.values)
+              _categoryLabel(
+                category,
+                toolCategoryName(category),
+                toolCategoryIcon(category),
+                toolCategoryColor(category),
+              ),
+          ],
+          items: <DropdownMenuItem<ToolCategory?>>[
+            DropdownMenuItem<ToolCategory?>(
+              value: null,
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.apps_rounded,
+                    size: 14,
+                    color: AppColors.textSecondary,
+                  ),
+                  const SizedBox(width: 7),
+                  Expanded(
+                    child: Text(
+                      t.toolsCategoryAll,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 12.5),
+                    ),
+                  ),
+                  const SizedBox(width: 7),
+                  Text(
+                    '${visibleTools.length}',
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            for (final category in ToolCategory.values)
+              DropdownMenuItem<ToolCategory?>(
+                value: category,
+                child: Row(
+                  children: [
+                    Icon(
+                      toolCategoryIcon(category),
+                      size: 14,
+                      color: toolCategoryColor(category),
+                    ),
+                    const SizedBox(width: 7),
+                    Expanded(
+                      child: Text(
+                        toolCategoryName(category),
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 12.5),
+                      ),
+                    ),
+                    const SizedBox(width: 7),
+                    Text(
+                      '${_countOf(category)}',
+                      style: TextStyle(
+                        fontSize: 10.5,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+          onChanged: onChanged,
         ),
       ),
-      child: InkWell(
-        customBorder: const StadiumBorder(),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+    );
+  }
+
+  /// 收起状态下的文案：图标 + 分类名（数量只在菜单里展示）。
+  Widget _categoryLabel(
+    ToolCategory? category,
+    String label,
+    IconData icon,
+    Color color,
+  ) {
+    return Row(
+      children: [
+        Icon(icon, size: 14, color: color),
+        const SizedBox(width: 7),
+        Flexible(
           child: Text(
             label,
-            style: TextStyle(
-              fontSize: 11.5,
-              fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-              color: selected ? AppColors.primary : AppColors.textSecondary,
-            ),
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
           ),
         ),
-      ),
+      ],
     );
   }
 }

@@ -5,6 +5,7 @@ import '../l10n/app_i18n.dart';
 import '../l10n/app_language.dart';
 import '../services/command_store.dart';
 import '../services/tray_service.dart';
+import '../state/app_appearance.dart';
 import '../state/settings_controller.dart';
 import '../theme/app_theme.dart';
 import 'tools/tool_tabs.dart';
@@ -333,12 +334,14 @@ class _CommandDataCard extends StatefulWidget {
   State<_CommandDataCard> createState() => _CommandDataCardState();
 }
 
-class _CommandDataCardState extends State<_CommandDataCard> {
+class _CommandDataCardState extends State<_CommandDataCard>
+    with AppAppearanceAware {
   late Future<CommandStore> _store = CommandStore.instance();
 
   @override
   Widget build(BuildContext context) {
     return SettingsCard(
+      key: const Key('settings-command-card'),
       icon: Icons.storage_rounded,
       title: ct.settingsCard,
       child: FutureBuilder<CommandStore>(

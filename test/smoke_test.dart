@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:network_assistant/l10n/app_i18n.dart';
 import 'package:network_assistant/l10n/app_language.dart';
+import 'package:network_assistant/state/app_appearance.dart';
 import 'package:network_assistant/state/settings_controller.dart';
 import 'package:network_assistant/theme/app_theme.dart';
 import 'package:network_assistant/ui/settings_page.dart';
 import 'package:network_assistant/ui/tools/tool_catalog.dart';
 import 'package:network_assistant/ui/tools/mac_vendor/mac_vendor_page.dart';
+import 'package:network_assistant/ui/tools/tool_category.dart';
 import 'package:network_assistant/ui/tools_page.dart';
 
 /// 冒烟测试：每个工具页都能在五种语言下渲染出来，不抛异常。
@@ -69,23 +71,31 @@ void main() {
     final offline = tester.widget<Text>(find.text(t.toolsOffline));
     expect(offline.textAlign, TextAlign.right);
 
-    // 分类分区标题与分类筛选条都在。
+    // 分类分区标题与分类下拉都在，交互与命令页一致。
+    expect(find.byKey(const Key('tools-category-box')), findsOneWidget);
+    expect(find.byKey(const Key('tools-category')), findsOneWidget);
     expect(find.text(t.toolsCategoryAll), findsOneWidget);
-    expect(find.byKey(const Key('tools-category-ops')), findsOneWidget);
     expect(find.text('地址与子网'), findsWidgets);
-    expect(find.text('系统运维'), findsWidgets);
 
-    // 输入分类名也能搜出该类下的工具。
+    // 输入分类名也能搜出该类下的工具；搜索时分类下拉隐藏。
     await tester.enterText(find.byKey(const Key('tools-search')), '诊断与查询');
     await tester.pumpAndSettle();
     expect(find.text('DNS 服务器'), findsOneWidget);
     expect(find.text('子网计算器'), findsNothing);
+    expect(find.byKey(const Key('tools-category')), findsNothing);
 
-    // 清空搜索后点分类胶囊，只剩该分类的工具。
+    // 清空搜索后通过分类下拉筛选，只剩该分类的工具。
     await tester.tap(find.byKey(const Key('tools-search-clear')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('tools-category-ops')));
+    await tester.tap(find.byKey(const Key('tools-category')));
     await tester.pumpAndSettle();
+    expect(find.text('系统运维'), findsOneWidget);
+    await tester.tap(find.text('系统运维'));
+    await tester.pumpAndSettle();
+    final dropdown = tester.widget<DropdownButton<ToolCategory?>>(
+      find.byKey(const Key('tools-category')),
+    );
+    expect(dropdown.value, ToolCategory.ops);
     expect(find.text('Chmod 权限'), findsOneWidget);
     expect(find.text('子网计算器'), findsNothing);
   });
@@ -167,5 +177,42 @@ void main() {
       find.byKey(const Key('settings-tray-close-to-tray')),
     );
     expect(toggle.value, isTrue);
+  });
+
+  testWidgets('设置页命令数据卡片背景跟随主题切换', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(600, 1200));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    applyAppLanguage(AppLanguage.zhHans);
+    AppColors.apply(kDarkPalette);
+    final settings = SettingsController(language: AppLanguage.zhHans);
+    currentSettings = settings;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark(),
+        home: Scaffold(body: SettingsPage(controller: settings)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    Color? cardColor() {
+      final box = tester.widget<DecoratedBox>(
+        find
+            .descendant(
+              of: find.byKey(const Key('settings-command-card')),
+              matching: find.byType(DecoratedBox),
+            )
+            .first,
+      );
+      return (box.decoration as BoxDecoration).color;
+    }
+
+    expect(cardColor(), kDarkPalette.surface);
+
+    // 模拟切到浅色：全局配色更新并推进外观版本号，卡片必须跟着重建。
+    AppColors.apply(kLightPalette);
+    appAppearanceRevision.value++;
+    await tester.pumpAndSettle();
+    expect(cardColor(), kLightPalette.surface);
   });
 }

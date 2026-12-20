@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/app_i18n.dart';
 import '../../l10n/app_language.dart';
+import '../../theme/app_theme.dart';
 
 /// 工具页的分类。
 ///
-/// 枚举顺序即工具页分类分区与筛选条的展示顺序。
+/// 枚举顺序即工具页分类分区与分类下拉的展示顺序。
 enum ToolCategory {
   addressing,
   routing,
@@ -75,3 +76,9 @@ IconData toolCategoryIcon(ToolCategory category) => switch (category) {
   ToolCategory.ops => Icons.dns_outlined,
   ToolCategory.security => Icons.shield_outlined,
 };
+
+/// 分类配色：按分类顺序循环取用当前主题的强调色，与命令页一致。
+Color toolCategoryColor(ToolCategory category) {
+  final accents = AppColors.accents;
+  return accents[category.index % accents.length];
+}
