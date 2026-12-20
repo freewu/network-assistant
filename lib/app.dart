@@ -27,6 +27,7 @@ class _NetworkAssistantAppState extends State<NetworkAssistantApp>
   /// 上次真正应用到全局入口的配色与语言，用来判断是否需要通知其他页面。
   Brightness? _appliedBrightness;
   AppLanguage? _appliedLanguage;
+  AppThemeMode? _appliedThemeMode;
 
   @override
   void initState() {
@@ -36,9 +37,17 @@ class _NetworkAssistantAppState extends State<NetworkAssistantApp>
     _settings.addListener(_onSettingsChanged);
     // 本地设置是异步读的：读完再重建一次即可，首帧用默认值。
     _settings.load().then((_) => _syncTray());
-    // 用户可能在托盘菜单里改了「关闭时最小化到托盘」，同步回设置并存盘。
+    // 用户可能在托盘菜单里改了设置，同步回设置并存盘。
     setTrayCloseToTrayHandler((value) {
       _settings.setCloseToTray(value);
+    });
+    setTrayLanguageHandler((code) {
+      final language = AppLanguage.fromCode(code);
+      if (language != null) _settings.setLanguage(language);
+    });
+    setTrayThemeModeHandler((code) {
+      final mode = AppThemeMode.fromCode(code);
+      if (mode != null) _settings.setThemeMode(mode);
     });
     _syncGlobals();
   }
@@ -68,24 +77,42 @@ class _NetworkAssistantAppState extends State<NetworkAssistantApp>
       WidgetsBinding.instance.platformDispatcher.platformBrightness,
     );
     if (palette.brightness != _appliedBrightness ||
-        _settings.language != _appliedLanguage) {
+        _settings.language != _appliedLanguage ||
+        _settings.themeMode != _appliedThemeMode) {
       _appliedBrightness = palette.brightness;
       _appliedLanguage = _settings.language;
+      _appliedThemeMode = _settings.themeMode;
       AppColors.apply(palette);
       applyAppLanguage(_settings.language);
       appAppearanceRevision.value++;
-      // 语言变了，托盘菜单跟着换文案。
+      // 语言或展示模式变了，托盘菜单跟着换文案与选中状态。
       _syncTray();
     }
     if (mounted) setState(() {});
   }
 
-  /// 把界面文案与「关闭时最小化到托盘」推给原生托盘（仅 Windows 生效）。
+  /// 把界面文案、语言 / 展示模式与「关闭时最小化到托盘」推给原生托盘
+  /// （仅 Windows 生效）。
   void _syncTray() {
     if (!traySupported) return;
     initTray(
-      labels: [t.trayShow, t.trayHide, t.settingsTrayCloseToTray, t.trayQuit],
+      labels: [
+        t.trayShow,
+        t.trayHide,
+        t.settingsTrayCloseToTray,
+        t.trayQuit,
+        t.settingsLanguage,
+        t.trayDisplayMode,
+      ],
       closeToTray: _settings.closeToTray,
+      language: _settings.language.code,
+      languages: [
+        for (final language in AppLanguage.values) language.nativeLabel,
+      ],
+      languageCodes: [for (final language in AppLanguage.values) language.code],
+      themeMode: _settings.themeMode.code,
+      themeModes: [t.themeSystem, t.themeLight, t.themeDark],
+      themeModeCodes: [for (final mode in AppThemeMode.values) mode.code],
     );
   }
 
@@ -96,6 +123,7 @@ class _NetworkAssistantAppState extends State<NetworkAssistantApp>
     );
     _appliedBrightness = palette.brightness;
     _appliedLanguage = _settings.language;
+    _appliedThemeMode = _settings.themeMode;
     AppColors.apply(palette);
     applyAppLanguage(_settings.language);
   }

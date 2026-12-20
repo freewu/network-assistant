@@ -11,22 +11,49 @@ bool get traySupported => Platform.isWindows;
 /// 托盘菜单里切换「关闭时最小化到托盘」时的回调。
 void Function(bool value)? _onCloseToTrayChanged;
 
-/// 初始化托盘：菜单文案跟着界面语言走，同时同步「关闭时最小化到托盘」。
+/// 托盘菜单里切换界面语言时的回调（参数是语言代码）。
+void Function(String code)? _onLanguageChanged;
+
+/// 托盘菜单里切换展示模式时的回调（参数是模式代码）。
+void Function(String code)? _onThemeModeChanged;
+
+/// 初始化托盘：菜单文案跟着界面语言走，同时同步当前语言、展示模式与
+/// 「关闭时最小化到托盘」。
+///
+/// [languages] / [languageCodes] 与 [themeModes] / [themeModeCodes] 是托盘
+/// 子菜单的显示文案与对应代码，顺序一一对应。
 ///
 /// 通道没准备好（非 Windows 或测试环境）时静默忽略。
 Future<void> initTray({
   required List<String> labels,
   required bool closeToTray,
+  required String language,
+  required List<String> languages,
+  required List<String> languageCodes,
+  required String themeMode,
+  required List<String> themeModes,
+  required List<String> themeModeCodes,
 }) async {
   if (!traySupported) return;
   try {
     await _channel.invokeMethod<void>('init', <String, Object>{
       'labels': labels,
       'closeToTray': closeToTray,
+      'language': language,
+      'languages': languages,
+      'languageCodes': languageCodes,
+      'themeMode': themeMode,
+      'themeModes': themeModes,
+      'themeModeCodes': themeModeCodes,
     });
     _channel.setMethodCallHandler((call) async {
-      if (call.method == 'closeToTrayChanged' && call.arguments is bool) {
-        _onCloseToTrayChanged?.call(call.arguments as bool);
+      final arguments = call.arguments;
+      if (call.method == 'closeToTrayChanged' && arguments is bool) {
+        _onCloseToTrayChanged?.call(arguments);
+      } else if (call.method == 'languageChanged' && arguments is String) {
+        _onLanguageChanged?.call(arguments);
+      } else if (call.method == 'themeModeChanged' && arguments is String) {
+        _onThemeModeChanged?.call(arguments);
       }
     });
   } on MissingPluginException {
@@ -39,6 +66,16 @@ Future<void> initTray({
 /// 注册「用户从托盘菜单切换了开关」的回调。
 void setTrayCloseToTrayHandler(void Function(bool value)? handler) {
   _onCloseToTrayChanged = handler;
+}
+
+/// 注册「用户从托盘菜单切换了语言」的回调。
+void setTrayLanguageHandler(void Function(String code)? handler) {
+  _onLanguageChanged = handler;
+}
+
+/// 注册「用户从托盘菜单切换了展示模式」的回调。
+void setTrayThemeModeHandler(void Function(String code)? handler) {
+  _onThemeModeChanged = handler;
 }
 
 /// 同步设置页里的「关闭时最小化到托盘」。

@@ -88,10 +88,13 @@ abstract class AppStrings {
   String get settingsTrayCloseToTray;
   String get settingsTrayHint;
 
-  /// 托盘右键菜单的四个文案。
+  /// 托盘右键菜单的文案。
   String get trayShow;
   String get trayHide;
   String get trayQuit;
+
+  /// 托盘右键菜单里「展示模式」子菜单的标题。
+  String get trayDisplayMode;
 
   String get settingsAbout;
   String get aboutDescription;
@@ -181,6 +184,8 @@ class _ZhHansStrings extends AppStrings {
   String get trayHide => '隐藏到托盘';
   @override
   String get trayQuit => '退出';
+  @override
+  String get trayDisplayMode => '展示模式';
   @override
   String get settingsAbout => '关于';
   @override
@@ -278,6 +283,8 @@ class _ZhHantStrings extends AppStrings {
   String get trayHide => '收進系統匣';
   @override
   String get trayQuit => '結束';
+  @override
+  String get trayDisplayMode => '顯示模式';
   @override
   String get settingsAbout => '關於';
   @override
@@ -383,6 +390,8 @@ class _EnStrings extends AppStrings {
   @override
   String get trayQuit => 'Quit';
   @override
+  String get trayDisplayMode => 'Display mode';
+  @override
   String get settingsAbout => 'About';
   @override
   String get aboutDescription =>
@@ -480,6 +489,8 @@ class _JaStrings extends AppStrings {
   String get trayHide => 'トレイに隠す';
   @override
   String get trayQuit => '終了';
+  @override
+  String get trayDisplayMode => '表示モード';
   @override
   String get settingsAbout => 'このアプリについて';
   @override
@@ -583,6 +594,8 @@ class _EsStrings extends AppStrings {
   String get trayHide => 'Ocultar en la bandeja';
   @override
   String get trayQuit => 'Salir';
+  @override
+  String get trayDisplayMode => 'Modo de visualización';
   @override
   String get settingsAbout => 'Acerca de';
   @override

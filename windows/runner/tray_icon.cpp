@@ -8,6 +8,8 @@ namespace {
 constexpr UINT kMenuToggleWindow = 1;
 constexpr UINT kMenuToggleCloseToTray = 2;
 constexpr UINT kMenuQuit = 3;
+constexpr UINT kMenuLanguageBase = 100;
+constexpr UINT kMenuThemeBase = 200;
 
 constexpr UINT kTrayIconId = 1;
 
@@ -45,11 +47,31 @@ void TrayIcon::Remove() {
 
 void TrayIcon::SetLabels(const std::wstring& show, const std::wstring& hide,
                          const std::wstring& close_to_tray,
-                         const std::wstring& quit) {
+                         const std::wstring& quit,
+                         const std::wstring& language,
+                         const std::wstring& display_mode) {
   show_label_ = show;
   hide_label_ = hide;
   close_to_tray_label_ = close_to_tray;
   quit_label_ = quit;
+  language_label_ = language;
+  display_mode_label_ = display_mode;
+}
+
+void TrayIcon::SetLanguageMenu(const std::vector<std::wstring>& labels,
+                               const std::vector<std::string>& codes,
+                               const std::string& current) {
+  language_labels_ = labels;
+  language_codes_ = codes;
+  language_ = current;
+}
+
+void TrayIcon::SetThemeMenu(const std::vector<std::wstring>& labels,
+                            const std::vector<std::string>& codes,
+                            const std::string& current) {
+  theme_labels_ = labels;
+  theme_codes_ = codes;
+  theme_mode_ = current;
 }
 
 void TrayIcon::HandleCallback(LPARAM lparam) {
@@ -119,6 +141,42 @@ void TrayIcon::ShowMenu() {
   ::AppendMenuW(menu, MF_STRING, kMenuToggleWindow,
                 visible ? hide_label_.c_str() : show_label_.c_str());
   ::AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
+  if (!language_labels_.empty()) {
+    HMENU language_menu = ::CreatePopupMenu();
+    if (language_menu != nullptr) {
+      for (size_t i = 0; i < language_labels_.size(); ++i) {
+        const UINT flags =
+            MF_STRING | ((i < language_codes_.size() &&
+                          language_codes_[i] == language_)
+                             ? MF_CHECKED
+                             : MF_UNCHECKED);
+        ::AppendMenuW(language_menu, flags,
+                      kMenuLanguageBase + static_cast<UINT>(i),
+                      language_labels_[i].c_str());
+      }
+      ::AppendMenuW(menu, MF_POPUP,
+                    reinterpret_cast<UINT_PTR>(language_menu),
+                    language_label_.c_str());
+    }
+  }
+  if (!theme_labels_.empty()) {
+    HMENU theme_menu = ::CreatePopupMenu();
+    if (theme_menu != nullptr) {
+      for (size_t i = 0; i < theme_labels_.size(); ++i) {
+        const UINT flags =
+            MF_STRING |
+            ((i < theme_codes_.size() && theme_codes_[i] == theme_mode_)
+                 ? MF_CHECKED
+                 : MF_UNCHECKED);
+        ::AppendMenuW(theme_menu, flags,
+                      kMenuThemeBase + static_cast<UINT>(i),
+                      theme_labels_[i].c_str());
+      }
+      ::AppendMenuW(menu, MF_POPUP, reinterpret_cast<UINT_PTR>(theme_menu),
+                    display_mode_label_.c_str());
+    }
+  }
+  ::AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
   ::AppendMenuW(menu,
                 MF_STRING | (close_to_tray_ ? MF_CHECKED : MF_UNCHECKED),
                 kMenuToggleCloseToTray, close_to_tray_label_.c_str());
@@ -135,6 +193,31 @@ void TrayIcon::ShowMenu() {
   ::DestroyMenu(menu);
   // 官方文档要求：菜单结束后给窗口补一个消息，让菜单彻底消失。
   ::PostMessageW(window_, WM_NULL, 0, 0);
+
+  if (command >= kMenuLanguageBase &&
+      command < kMenuLanguageBase + language_codes_.size()) {
+    const size_t index = command - kMenuLanguageBase;
+    const std::string& code = language_codes_[index];
+    if (code != language_) {
+      language_ = code;
+      if (on_language_changed_) {
+        on_language_changed_(code);
+      }
+    }
+    return;
+  }
+  if (command >= kMenuThemeBase &&
+      command < kMenuThemeBase + theme_codes_.size()) {
+    const size_t index = command - kMenuThemeBase;
+    const std::string& code = theme_codes_[index];
+    if (code != theme_mode_) {
+      theme_mode_ = code;
+      if (on_theme_mode_changed_) {
+        on_theme_mode_changed_(code);
+      }
+    }
+    return;
+  }
 
   switch (command) {
     case kMenuToggleWindow:

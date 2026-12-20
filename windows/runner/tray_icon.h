@@ -5,6 +5,7 @@
 
 #include <functional>
 #include <string>
+#include <vector>
 
 // 系统托盘（任务栏通知区）图标。
 //
@@ -39,11 +40,31 @@ class TrayIcon {
 
   // 菜单文案；Dart 侧按界面语言传进来。
   void SetLabels(const std::wstring& show, const std::wstring& hide,
-                 const std::wstring& close_to_tray, const std::wstring& quit);
+                 const std::wstring& close_to_tray, const std::wstring& quit,
+                 const std::wstring& language,
+                 const std::wstring& display_mode);
+
+  // 语言子菜单：标签与代码一一对应，|current| 是当前语言代码。
+  void SetLanguageMenu(const std::vector<std::wstring>& labels,
+                       const std::vector<std::string>& codes,
+                       const std::string& current);
+
+  // 展示模式子菜单：标签与代码一一对应，|current| 是当前模式代码。
+  void SetThemeMenu(const std::vector<std::wstring>& labels,
+                    const std::vector<std::string>& codes,
+                    const std::string& current);
 
   // 在托盘菜单里切换「关闭时最小化到托盘」后回调（让 Dart 侧存盘）。
   void SetOnCloseToTrayChanged(std::function<void(bool)> callback) {
     on_close_to_tray_changed_ = std::move(callback);
+  }
+
+  // 在托盘菜单里切换语言 / 展示模式后回调（传语言或模式代码）。
+  void SetOnLanguageChanged(std::function<void(const std::string&)> callback) {
+    on_language_changed_ = std::move(callback);
+  }
+  void SetOnThemeModeChanged(std::function<void(const std::string&)> callback) {
+    on_theme_mode_changed_ = std::move(callback);
   }
 
   // 退出应用：先关掉「隐藏到托盘」，再走正常的关窗流程。
@@ -62,8 +83,19 @@ class TrayIcon {
   std::wstring hide_label_ = L"隐藏到托盘";
   std::wstring close_to_tray_label_ = L"关闭窗口时最小化到托盘";
   std::wstring quit_label_ = L"退出";
+  std::wstring language_label_ = L"语言";
+  std::wstring display_mode_label_ = L"展示模式";
+
+  std::vector<std::wstring> language_labels_;
+  std::vector<std::string> language_codes_;
+  std::string language_ = "zh-Hans";
+  std::vector<std::wstring> theme_labels_;
+  std::vector<std::string> theme_codes_;
+  std::string theme_mode_ = "system";
 
   std::function<void(bool)> on_close_to_tray_changed_;
+  std::function<void(const std::string&)> on_language_changed_;
+  std::function<void(const std::string&)> on_theme_mode_changed_;
 };
 
 #endif  // RUNNER_TRAY_ICON_H_

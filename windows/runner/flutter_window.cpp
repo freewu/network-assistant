@@ -39,6 +39,55 @@ std::wstring LabelOf(const std::vector<flutter::EncodableValue>& labels,
   return text != nullptr ? WideOf(*text) : std::wstring();
 }
 
+// 从 init 参数 map 里取字段；不存在时返回 nullptr。
+const flutter::EncodableValue* FieldOf(const flutter::EncodableMap& map,
+                                       const char* key) {
+  const auto it = map.find(flutter::EncodableValue(std::string(key)));
+  return it == map.end() ? nullptr : &it->second;
+}
+
+std::vector<std::wstring> WideListOf(const flutter::EncodableValue* value) {
+  std::vector<std::wstring> out;
+  if (value == nullptr) {
+    return out;
+  }
+  const auto* list = std::get_if<flutter::EncodableList>(value);
+  if (list == nullptr) {
+    return out;
+  }
+  for (const auto& item : *list) {
+    if (const auto* text = std::get_if<std::string>(&item)) {
+      out.push_back(WideOf(*text));
+    }
+  }
+  return out;
+}
+
+std::vector<std::string> StringListOf(const flutter::EncodableValue* value) {
+  std::vector<std::string> out;
+  if (value == nullptr) {
+    return out;
+  }
+  const auto* list = std::get_if<flutter::EncodableList>(value);
+  if (list == nullptr) {
+    return out;
+  }
+  for (const auto& item : *list) {
+    if (const auto* text = std::get_if<std::string>(&item)) {
+      out.push_back(*text);
+    }
+  }
+  return out;
+}
+
+std::string StringOf(const flutter::EncodableValue* value) {
+  if (value == nullptr) {
+    return std::string();
+  }
+  const auto* text = std::get_if<std::string>(value);
+  return text != nullptr ? *text : std::string();
+}
+
 }  // namespace
 
 FlutterWindow::FlutterWindow(const flutter::DartProject& project)
@@ -77,6 +126,20 @@ bool FlutterWindow::OnCreate() {
           std::make_unique<flutter::EncodableValue>(value));
     }
   });
+  tray_->SetOnLanguageChanged([this](const std::string& code) {
+    if (tray_channel_) {
+      tray_channel_->InvokeMethod(
+          "languageChanged",
+          std::make_unique<flutter::EncodableValue>(code));
+    }
+  });
+  tray_->SetOnThemeModeChanged([this](const std::string& code) {
+    if (tray_channel_) {
+      tray_channel_->InvokeMethod(
+          "themeModeChanged",
+          std::make_unique<flutter::EncodableValue>(code));
+    }
+  });
   if (HICON icon = ::LoadIconW(::GetModuleHandle(nullptr),
                                MAKEINTRESOURCEW(IDI_APP_ICON))) {
     tray_->Add(icon, L"网工助手");
@@ -112,24 +175,23 @@ void FlutterWindow::HandleTrayCall(const std::string& method,
                           ? std::get_if<flutter::EncodableMap>(arguments)
                           : nullptr;
     if (map != nullptr) {
-      const auto labels_it =
-          map->find(flutter::EncodableValue(std::string("labels")));
-      if (labels_it != map->end()) {
-        if (const auto* labels =
-                std::get_if<flutter::EncodableList>(&labels_it->second)) {
-          const std::vector<flutter::EncodableValue> items(labels->begin(),
-                                                           labels->end());
-          tray_->SetLabels(LabelOf(items, 0), LabelOf(items, 1),
-                           LabelOf(items, 2), LabelOf(items, 3));
-        }
+      if (const auto* labels = std::get_if<flutter::EncodableList>(
+              FieldOf(*map, "labels"))) {
+        const std::vector<flutter::EncodableValue> items(labels->begin(),
+                                                         labels->end());
+        tray_->SetLabels(LabelOf(items, 0), LabelOf(items, 1),
+                         LabelOf(items, 2), LabelOf(items, 3),
+                         LabelOf(items, 4), LabelOf(items, 5));
       }
-      const auto flag_it =
-          map->find(flutter::EncodableValue(std::string("closeToTray")));
-      if (flag_it != map->end()) {
-        if (const auto* flag = std::get_if<bool>(&flag_it->second)) {
-          tray_->set_close_to_tray(*flag);
-        }
+      if (const auto* flag = std::get_if<bool>(FieldOf(*map, "closeToTray"))) {
+        tray_->set_close_to_tray(*flag);
       }
+      tray_->SetLanguageMenu(WideListOf(FieldOf(*map, "languages")),
+                             StringListOf(FieldOf(*map, "languageCodes")),
+                             StringOf(FieldOf(*map, "language")));
+      tray_->SetThemeMenu(WideListOf(FieldOf(*map, "themeModes")),
+                          StringListOf(FieldOf(*map, "themeModeCodes")),
+                          StringOf(FieldOf(*map, "themeMode")));
     }
     result->Success();
     return;
