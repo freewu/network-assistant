@@ -25,6 +25,10 @@ Map<String, String> _keyToMap(GeneratedSshKey k) => {
   'fileName': k.fileName,
 };
 
+Future<Map<String, String>> _generateKeyMap(String algo, String comment) {
+  return Isolate.run(() => _keyToMap(generateSshKey(algo, comment: comment)));
+}
+
 GeneratedSshKey _keyFromMap(Map<String, String> m) => GeneratedSshKey(
   algo: m['algo']!,
   bits: int.parse(m['bits']!),
@@ -76,9 +80,7 @@ class _SshKeyGenPageState extends State<SshKeyGenPage> with AppAppearanceAware {
       _result = null;
     });
     try {
-      final map = await Isolate.run(
-        () => _keyToMap(generateSshKey(algo, comment: comment)),
-      );
+      final map = await _generateKeyMap(algo, comment);
       if (!mounted) return;
       setState(() {
         _result = _keyFromMap(map);
