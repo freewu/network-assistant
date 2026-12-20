@@ -2,6 +2,8 @@ import 'bandwidth/bandwidth.dart';
 import 'bandwidth/bandwidth_strings.dart';
 import 'dhcp_pool/dhcp_pool.dart';
 import 'dhcp_pool/dhcp_pool_strings.dart';
+import 'iptables_rules/iptables_rules.dart';
+import 'iptables_rules/iptables_rules_strings.dart';
 import 'mask_tool/mask_tool.dart';
 import 'mask_tool/mask_tool_strings.dart';
 import 'net_diag/net_diag.dart';
@@ -17,6 +19,7 @@ const Map<String, int> kToolTabCounts = <String, int>{
   'bandwidth': kBandwidthTabCount,
   'dhcp_pool': kDhcpTabCount,
   'net_diag': kNetDiagTabCount,
+  'iptables_rules': kIptablesRulesTabCount,
 };
 
 /// 带 tab 的工具的默认标签页设置项。
@@ -61,6 +64,14 @@ final List<ToolTabDef> kToolTabs = <ToolTabDef>[
       toolStr(kNetDiagStrings, 'tabPing'),
       toolStr(kNetDiagStrings, 'tabScan'),
       toolStr(kNetDiagStrings, 'tabSpeed'),
+    ],
+  ),
+  ToolTabDef(
+    'iptables_rules',
+    () => [
+      toolStr(kIptablesRulesStrings, 'tabSimple'),
+      toolStr(kIptablesRulesStrings, 'tabParse'),
+      toolStr(kIptablesRulesStrings, 'tabGenerate'),
     ],
   ),
 ];

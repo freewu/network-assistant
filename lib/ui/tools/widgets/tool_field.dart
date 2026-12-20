@@ -106,36 +106,52 @@ class ToolSection extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.outline.withValues(alpha: 0.9)),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (title != null) ...[
-            InkWell(
-              onTap: onHeaderTap,
-              borderRadius: BorderRadius.circular(8),
-              child: Row(
-                children: [
-                  if (icon != null) ...[
-                    Icon(icon, size: 15, color: AppColors.textSecondary),
-                    const SizedBox(width: 6),
-                  ],
-                  Text(
-                    title!,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textSecondary,
-                    ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (title != null) ...[
+              InkWell(
+                onTap: onHeaderTap,
+                borderRadius: BorderRadius.circular(8),
+                child: LayoutBuilder(
+                  builder: (context, constraints) => Row(
+                    children: [
+                      if (icon != null) ...[
+                        Icon(icon, size: 15, color: AppColors.textSecondary),
+                        const SizedBox(width: 6),
+                      ],
+                      Expanded(
+                        child: Text(
+                          title!,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ),
+                      if (trailing != null) ...[
+                        const SizedBox(width: 8),
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxWidth: constraints.maxWidth * 0.6,
+                          ),
+                          child: trailing!,
+                        ),
+                      ],
+                    ],
                   ),
-                  const Spacer(),
-                  ?trailing,
-                ],
+                ),
               ),
-            ),
-            const SizedBox(height: 10),
+              const SizedBox(height: 10),
+            ],
+            child,
           ],
-          child,
-        ],
+        ),
       ),
     );
   }
@@ -199,6 +215,7 @@ class ToolTextField extends StatelessWidget {
     this.hint,
     this.onChanged,
     this.monospace = true,
+    this.enabled = true,
   });
 
   final String? label;
@@ -208,6 +225,9 @@ class ToolTextField extends StatelessWidget {
 
   /// 是否用等宽数字（IP 地址建议开，读起来对齐）。
   final bool monospace;
+
+  /// 是否可编辑。
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -223,6 +243,7 @@ class ToolTextField extends StatelessWidget {
         ],
         TextField(
           controller: controller,
+          enabled: enabled,
           onChanged: onChanged,
           keyboardType: TextInputType.text,
           autocorrect: false,

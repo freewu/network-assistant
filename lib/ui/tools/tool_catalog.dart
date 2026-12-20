@@ -18,11 +18,44 @@ import 'route_priority/defined.dart';
 import 'route_sum/defined.dart';
 import 'subnet_sheet/defined.dart';
 import 'subnet_split/defined.dart';
+import 'mask_binary/defined.dart';
+import 'mask_numberline/defined.dart';
+import 'subnet_bits/defined.dart';
+import 'wildcard_mask/defined.dart';
+import 'cidr_visualizer/defined.dart';
+import 'route_draw/defined.dart';
+import 'vlan_visualizer/defined.dart';
+import 'port_duplex/defined.dart';
+import 'as_check/defined.dart';
+import 'acl_tool/defined.dart';
+import 'dns_record_check/defined.dart';
+import 'ipam/defined.dart';
+import 'mtu_fragment/defined.dart';
+import 'packet_header/defined.dart';
 import 'tool_info.dart';
 import 'vlan_check/defined.dart';
 import 'vlan_planner/defined.dart';
 import 'vlsm/defined.dart';
 import 'whois/defined.dart';
+import 'chmod/defined.dart';
+import 'umask_calc/defined.dart';
+import 'disk_watermark/defined.dart';
+import 'fstab_gen/defined.dart';
+import 'sysctl_gen/defined.dart';
+import 'systemd_gen/defined.dart';
+import 'config_generator/defined.dart';
+import 'dmesg_filter/defined.dart';
+import 'lvm_calc/defined.dart';
+import 'nvr_calc/defined.dart';
+import 'quota_planner/defined.dart';
+import 'raid_calc/defined.dart';
+import 'lsblk_parser/defined.dart';
+import 'sshd_gen/defined.dart';
+import 'nginx_config/defined.dart';
+import 'htpasswd_generator/defined.dart';
+import 'tc_rules/defined.dart';
+import 'iptables_rules/defined.dart';
+import 'ssh_key_gen/defined.dart';
 
 /// 全部工具，顺序即工具页里的展示顺序。
 ///
@@ -52,6 +85,39 @@ final List<ToolInfo> kTools = <ToolInfo>[
   dnsServersTool,
   whoisTool,
   netDiagTool,
+  maskBinaryTool,
+  maskNumberlineTool,
+  subnetBitsTool,
+  wildcardMaskTool,
+  cidrVisualizerTool,
+  routeDrawTool,
+  vlanVisualizerTool,
+  portDuplexTool,
+  asCheckTool,
+  aclToolInfo,
+  dnsRecordCheckTool,
+  ipamTool,
+  mtuFragmentTool,
+  packetHeaderTool,
+  chmodTool,
+  umaskCalcTool,
+  diskWatermarkTool,
+  fstabGenTool,
+  sysctlGenTool,
+  systemdGenTool,
+  configGeneratorTool,
+  dmesgFilterTool,
+  lvmCalcTool,
+  nvrCalcTool,
+  quotaPlannerTool,
+  raidCalcTool,
+  lsblkParserTool,
+  sshdGenTool,
+  nginxConfigTool,
+  htpasswdGeneratorTool,
+  tcRulesTool,
+  iptablesRulesTool,
+  sshKeyGenTool,
 ];
 
 /// 按 id 找工具，找不到返回 null（深链参数可能已失效）。

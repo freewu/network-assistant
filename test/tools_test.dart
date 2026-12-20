@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:network_assistant/core/ipv4.dart';
 import 'package:network_assistant/l10n/app_language.dart';
@@ -39,6 +41,42 @@ import 'package:network_assistant/ui/tools/subnet_sheet/subnet_sheet.dart';
 import 'package:network_assistant/ui/tools/subnet_sheet/subnet_sheet_strings.dart';
 import 'package:network_assistant/ui/tools/subnet_split/subnet_split.dart';
 import 'package:network_assistant/ui/tools/subnet_split/subnet_split_strings.dart';
+import 'package:network_assistant/ui/tools/mask_binary/mask_binary_strings.dart';
+import 'package:network_assistant/ui/tools/mask_numberline/mask_numberline_strings.dart';
+import 'package:network_assistant/ui/tools/subnet_bits/subnet_bits_strings.dart';
+import 'package:network_assistant/ui/tools/wildcard_mask/wildcard_mask_strings.dart';
+import 'package:network_assistant/ui/tools/cidr_visualizer/cidr_visualizer_strings.dart';
+import 'package:network_assistant/ui/tools/route_draw/route_draw_strings.dart';
+import 'package:network_assistant/ui/tools/vlan_visualizer/vlan_visualizer_strings.dart';
+import 'package:network_assistant/ui/tools/port_duplex/port_duplex_strings.dart';
+import 'package:network_assistant/ui/tools/as_check/as_check_strings.dart';
+import 'package:network_assistant/ui/tools/acl_tool/acl_tool_strings.dart';
+import 'package:network_assistant/ui/tools/dns_record_check/dns_record_check_strings.dart';
+import 'package:network_assistant/ui/tools/ipam/ipam_strings.dart';
+import 'package:network_assistant/ui/tools/mtu_fragment/mtu_fragment_strings.dart';
+import 'package:network_assistant/ui/tools/packet_header/packet_header_strings.dart';
+import 'package:network_assistant/ui/tools/chmod/chmod_strings.dart';
+import 'package:network_assistant/ui/tools/umask_calc/umask_calc_strings.dart';
+import 'package:network_assistant/ui/tools/disk_watermark/disk_watermark_strings.dart';
+import 'package:network_assistant/ui/tools/fstab_gen/fstab_gen_strings.dart';
+import 'package:network_assistant/ui/tools/sysctl_gen/sysctl_gen_strings.dart';
+import 'package:network_assistant/ui/tools/systemd_gen/systemd_gen_strings.dart';
+import 'package:network_assistant/ui/tools/config_generator/config_generator_strings.dart';
+import 'package:network_assistant/ui/tools/dmesg_filter/dmesg_filter_strings.dart';
+import 'package:network_assistant/ui/tools/lvm_calc/lvm_calc_strings.dart';
+import 'package:network_assistant/ui/tools/nvr_calc/nvr_calc_strings.dart';
+import 'package:network_assistant/ui/tools/quota_planner/quota_planner_strings.dart';
+import 'package:network_assistant/ui/tools/raid_calc/raid_calc_strings.dart';
+import 'package:network_assistant/ui/tools/lsblk_parser/lsblk_parser_strings.dart';
+import 'package:network_assistant/ui/tools/sshd_gen/sshd_gen_strings.dart';
+import 'package:network_assistant/ui/tools/nginx_config/nginx_config_strings.dart';
+import 'package:network_assistant/ui/tools/htpasswd_generator/htpasswd_generator.dart';
+import 'package:network_assistant/ui/tools/htpasswd_generator/htpasswd_generator_strings.dart';
+import 'package:network_assistant/ui/tools/tc_rules/tc_rules_strings.dart';
+import 'package:network_assistant/ui/tools/iptables_rules/iptables_rules.dart';
+import 'package:network_assistant/ui/tools/iptables_rules/iptables_rules_strings.dart';
+import 'package:network_assistant/ui/tools/ssh_key_gen/ssh_key_gen.dart';
+import 'package:network_assistant/ui/tools/ssh_key_gen/ssh_key_gen_strings.dart';
 import 'package:network_assistant/ui/tools/tool_catalog.dart';
 import 'package:network_assistant/ui/tools/tool_tabs.dart';
 import 'package:network_assistant/ui/tools/vlan_check/vlan_check.dart';
@@ -76,6 +114,39 @@ final Map<String, ToolStrings> _packs = <String, ToolStrings>{
   'vlan_planner': kVlanPlannerStrings,
   'vlsm': kVlsmStrings,
   'whois': kWhoisStrings,
+  'mask_binary': kMaskBinaryStrings,
+  'mask_numberline': kMaskNumberlineStrings,
+  'subnet_bits': kSubnetBitsStrings,
+  'wildcard_mask': kWildcardMaskStrings,
+  'cidr_visualizer': kCidrVisualizerStrings,
+  'route_draw': kRouteDrawStrings,
+  'vlan_visualizer': kVlanVisualizerStrings,
+  'port_duplex': kPortDuplexStrings,
+  'as_check': kAsCheckStrings,
+  'acl_tool': kAclToolStrings,
+  'dns_record_check': kDnsRecordCheckStrings,
+  'ipam': kIpamStrings,
+  'mtu_fragment': kMtuFragmentStrings,
+  'packet_header': kPacketHeaderStrings,
+  'chmod': kChmodStrings,
+  'umask_calc': kUmaskCalcStrings,
+  'disk_watermark': kDiskWatermarkStrings,
+  'fstab_gen': kFstabGenStrings,
+  'sysctl_gen': kSysctlGenStrings,
+  'systemd_gen': kSystemdGenStrings,
+  'config_generator': kConfigGeneratorStrings,
+  'dmesg_filter': kDmesgFilterStrings,
+  'lvm_calc': kLvmCalcStrings,
+  'nvr_calc': kNvrCalcStrings,
+  'quota_planner': kQuotaPlannerStrings,
+  'raid_calc': kRaidCalcStrings,
+  'lsblk_parser': kLsblkParserStrings,
+  'sshd_gen': kSshdGenStrings,
+  'nginx_config': kNginxConfigStrings,
+  'htpasswd_generator': kHtpasswdGeneratorStrings,
+  'tc_rules': kTcRulesStrings,
+  'iptables_rules': kIptablesRulesStrings,
+  'ssh_key_gen': kSshKeyGenStrings,
 };
 
 void main() {
@@ -698,6 +769,92 @@ void main() {
         speedTestUri('https://example.com/down?x=1', 10).toString(),
         'https://example.com/down?x=1&bytes=10',
       );
+    });
+  });
+
+  group('htpasswd 生成', () {
+    test('MD5 / APR1 / SHA1 已知向量', () {
+      expect(
+        base64.encode(md5Bytes(utf8.encode('password'))),
+        'X03MO1qnZdYdgyfeuILPmQ==',
+      );
+      expect(
+        apr1Hash('password', 'saltstr'),
+        r'$apr1$saltstr$eaFFXp.WAyy3TdCdMgjvx.',
+      );
+      expect(sha1Base64('password'), 'W6ph5Mm5Pz8GgiULbPgzG37mj9g=');
+    });
+
+    test('输出行格式与校验', () {
+      expect(
+        buildHtpasswdLine(
+          'alice',
+          'secret',
+          const HtpasswdOptions(method: 'plain'),
+        ),
+        'alice:secret',
+      );
+      expect(
+        buildHtpasswdLine(
+          'alice',
+          'secret',
+          const HtpasswdOptions(method: 'sha1'),
+        ),
+        'alice:{SHA}5en6G6MezRroT3XKqkdPOmY/BfQ=',
+      );
+      expect(
+        () => buildHtpasswdLine(
+          'bad:user',
+          'secret',
+          const HtpasswdOptions(method: 'plain'),
+        ),
+        throwsFormatException,
+      );
+    });
+  });
+
+  group('iptables 规则解析', () {
+    test('解析常见规则与非法行', () {
+      final result = parseIptables('''
+# 测试
+*filter
+-A INPUT -p tcp --dport 22 -j ACCEPT
+-A INPUT -s 10.0.0.0/8 -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+-A INPUT -j DROP
+COMMIT
+bad line here
+''');
+      expect(result.rules.length, 3);
+      expect(result.errors, isNotEmpty);
+      expect(result.rules[0].table, 'filter');
+      expect(result.rules[0].chain, 'INPUT');
+      expect(result.rules[0].protocol, 'tcp');
+      expect(result.rules[0].dport, '22');
+      expect(result.rules[0].target, 'ACCEPT');
+      expect(result.rules[1].source, '10.0.0.0/8');
+      expect(result.rules[1].states, contains('ESTABLISHED'));
+      expect(result.rules[2].target, 'DROP');
+    });
+  });
+
+  group('SSH 密钥生成', () {
+    test('SHA-256 已知向量', () {
+      expect(
+        base64.encode(sha256Bytes(utf8.encode('abc'))),
+        'ungWv48Bz+pBQUDeXa4iI7ADYaOWF3qctBD/YfIAFa0=',
+      );
+    });
+
+    test('Ed25519 输出 OpenSSH 格式', () {
+      final key = generateSshKey('ed25519', comment: 'test@host');
+      expect(key.keyType, 'ssh-ed25519');
+      expect(key.bits, 256);
+      expect(key.publicKey, startsWith('ssh-ed25519 '));
+      expect(key.publicKey, endsWith(' test@host'));
+      expect(key.privateKey, startsWith('-----BEGIN OPENSSH PRIVATE KEY-----'));
+      expect(key.fingerprint, startsWith('SHA256:'));
+      expect(key.fingerprint.endsWith('='), isFalse);
+      expect(key.fileName, 'id_ed25519');
     });
   });
 }
