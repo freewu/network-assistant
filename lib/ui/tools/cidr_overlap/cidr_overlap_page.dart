@@ -122,7 +122,7 @@ class _CidrOverlapPageState extends State<CidrOverlapPage>
                     toolStrF(kCidrOverlapStrings, 'group', [index + 1]),
                     group.map((cidr) => cidr.label).join('  '),
                     note:
-                        '$summaryOf(group) · '
+                        '${summaryOf(group)} · '
                         '${toolStrF(kCidrOverlapStrings, 'member', [group.length])}',
                   ),
               ],

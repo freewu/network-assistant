@@ -7,6 +7,7 @@ import 'package:network_assistant/state/settings_controller.dart';
 import 'package:network_assistant/theme/app_theme.dart';
 import 'package:network_assistant/ui/settings_page.dart';
 import 'package:network_assistant/ui/tools/tool_catalog.dart';
+import 'package:network_assistant/ui/tools/cidr_overlap/cidr_overlap_page.dart';
 import 'package:network_assistant/ui/tools/mac_vendor/mac_vendor_page.dart';
 import 'package:network_assistant/ui/tools/tool_category.dart';
 import 'package:network_assistant/ui/tools_page.dart';
@@ -98,6 +99,20 @@ void main() {
     expect(dropdown.value, ToolCategory.ops);
     expect(find.text('Chmod 权限'), findsOneWidget);
     expect(find.text('子网计算器'), findsNothing);
+  });
+
+  testWidgets('网段重叠检测分组说明展示覆盖范围', (tester) async {
+    applyAppLanguage(AppLanguage.zhHans);
+    final settings = SettingsController(language: AppLanguage.zhHans);
+    currentSettings = settings;
+
+    await tester.pumpWidget(
+      MaterialApp(theme: AppTheme.dark(), home: const CidrOverlapPage()),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Closure'), findsNothing);
+    expect(find.textContaining('10.10.0.0/24 · 2 个成员'), findsOneWidget);
   });
 
   testWidgets('MAC 地址厂商可查内置 IEEE 厂商并提示本地管理地址', (tester) async {
