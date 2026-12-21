@@ -15,8 +15,25 @@
   color-scheme: dark;
 }
 
+:root[data-theme="light"] {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-high: #edf1f7;
+  --outline: #d2dae5;
+  --primary: #1f6feb;
+  --secondary: #0e7490;
+  --tertiary: #0f9d74;
+  --violet: #7c3aed;
+  --orange: #dc6320;
+  --warning: #b45309;
+  --text: #101b2d;
+  --text-dim: #5a6b83;
+  color-scheme: light;
+}
+
+/* 未启用脚本时仍可跟随系统；启用脚本后由 data-theme 手动控制 */
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme]) {
     --bg: #f4f6fa;
     --surface: #ffffff;
     --surface-high: #edf1f7;
@@ -108,9 +125,124 @@ header.site nav a:hover {
   text-decoration: none;
 }
 
-@media (max-width: 720px) {
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+}
+
+.lang-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 7px 26px 7px 10px;
+  border: 1px solid var(--outline);
+  border-radius: 10px;
+  background: var(--surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2393a4bb' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 9px center / 10px 6px;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.25;
+  max-width: 132px;
+  cursor: pointer;
+}
+
+.lang-select:hover,
+.lang-select:focus-visible {
+  border-color: var(--primary);
+  outline: none;
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--outline);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  color: var(--text);
+  border-color: var(--primary);
+  outline: none;
+}
+
+.theme-toggle svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle .icon-sun {
+  display: block;
+}
+
+.theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme="light"] .theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="light"] .theme-toggle .icon-moon {
+  display: block;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .theme-toggle .icon-sun {
+    display: none;
+  }
+
+  :root:not([data-theme]) .theme-toggle .icon-moon {
+    display: block;
+  }
+}
+
+@media (max-width: 960px) {
   header.site nav {
     display: none;
+  }
+
+  header.site .header-controls {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  header.site .wrap {
+    gap: 10px;
+  }
+
+  header.site strong {
+    font-size: 15px;
+  }
+
+  .header-controls {
+    gap: 6px;
+  }
+
+  .lang-select {
+    max-width: 92px;
+    padding: 6px 22px 6px 8px;
+    font-size: 12px;
+  }
+
+  .theme-toggle {
+    width: 32px;
+    height: 32px;
   }
 }
 
@@ -204,21 +336,21 @@ picture {
   display: block;
 }
 
-/* 首页手机截图：整体宽度为原栏宽的 70%（缩小 30%），底部菜单带可点击热点 */
+/* 首页手机截图：在 70% 基础上再缩小 30%（原栏宽的 49%），底部菜单带可点击热点 */
 .hero-shot {
   margin: 0;
-  width: 70%;
-  max-width: 390px;
+  width: 49%;
+  max-width: 273px;
   justify-self: end;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .phone {
   position: relative;
-  padding: 8px;
-  border-radius: 36px;
+  padding: 7px;
+  border-radius: clamp(20px, 4vw, 34px);
   border: 1px solid var(--outline);
   background: color-mix(in srgb, var(--surface-high) 72%, var(--outline));
   box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.75);
@@ -227,7 +359,7 @@ picture {
 .phone-screen {
   position: relative;
   aspect-ratio: 390 / 844;
-  border-radius: 28px;
+  border-radius: clamp(14px, 3vw, 26px);
   overflow: hidden;
   background: var(--surface);
 }
@@ -305,18 +437,19 @@ picture {
 
 .hero-tabs {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .hero-tabs button {
-  padding: 6px 14px;
+  padding: 5px 10px;
   border-radius: 999px;
   border: 1px solid var(--outline);
   background: var(--surface);
   color: var(--text-dim);
   font: inherit;
-  font-size: 12.5px;
+  font-size: 11.5px;
   cursor: pointer;
 }
 
@@ -335,8 +468,8 @@ picture {
 .hero-shot figcaption {
   margin: 0;
   padding: 0 2px;
-  font-size: 13px;
-  line-height: 1.55;
+  font-size: 12px;
+  line-height: 1.5;
   color: var(--text-dim);
   text-align: center;
 }

@@ -121,7 +121,7 @@
      `ToolResultList` + `ToolValue`、`ToolTextField` / `ToolTextArea`、`ToolHint`、`ToolSelect`；
   4. 写 `defined.dart` 暴露 `ToolInfo`（含 `category: ToolCategory.<分类>`），在 `tool_catalog.dart` 的 `kTools` 追加一行；
   5. 带 tab 的工具在 `tool_tabs.dart` 的 `kToolTabCounts` / `kToolTabs` 各加一行，tab 数用页面里的常量；
-  6. 更新 README 的工具表与 `docs/index.html` 的卡片；
+  6. 更新 README（五语言，默认英文）的工具表、`docs/index.html` 的卡片与 `docs/assets/i18n.js` 的译文；
   7. `just check` → 提交 → 推送。
 - **工具页的 State 一律 `with AppAppearanceAware`**：工具页活在内嵌 `Navigator` 的路由里，
   切主题 / 语言时 `ListenableBuilder` 拿到的还是同一个页面实例，不加 mixin 不会重建，
@@ -142,7 +142,15 @@
 - **MAC 厂商数据更新**：`python tool/export_oui.py` 从 `https://standards-oui.ieee.org/` 下载
   MA-L / MA-M / MA-S / IAB 四份 CSV，合并压缩写入 `assets/db/ieee_oui.tsv.gz`（工具页打开时懒加载）；
   脚本不参与 `just check`。
-- **官网**：`docs/index.html` 是纯静态页，页面截图只使用 `docs/shots/` 下的 390×844 移动端图；
-  每张图都有同名 `-light.png` 浅色版，用 `<picture>` 跟随系统深 / 浅色切换。首页 hero 手机预览
-  按原栏宽 70% 展示，底部「命令 / 工具 / 设置」三个菜单带可点击热点切换对应截图（`README.md`
-  仍引用 `docs/screenshots/` 里的旧桌面图）。Web 平台已移除；改了工具卡片或界面文案后一并更新文案与截图。
+- **官网**：`docs/index.html` 是纯静态页，样式在 `docs/assets/site.css`，交互在 `docs/assets/site.js`，
+  译文在 `docs/assets/i18n.js`（键为简体中文原文，语言代码 `zh-Hans` / `zh-Hant` / `en` / `ja` / `es`；
+  `site.js` 按选择器采集文本与属性后回填，切语言同步 `<html lang>` 与 `data-site-lang` 并持久化到
+  `localStorage.site-lang`）。主题由 `<html data-theme>` 驱动，`site.js` 负责手动切换并持久化到
+  `site-theme`，同时把 `<picture><source media>` 改写为 `all` / `not all` 以让截图跟随主题；
+  页面截图只使用 `docs/shots/` 下的 390×844 移动端图，每张图都有同名 `-light.png` 浅色版。
+  首页 hero 手机预览宽 49% / `max-width: 273px`，底部「命令 / 工具 / 设置」三个菜单带可点击热点切换对应截图；
+  窄于 960px 时隐藏顶部导航（避免长语言文案溢出）。Web 平台已移除；改了界面文案、工具卡片或截图后
+  一并更新 `docs/index.html`、`docs/assets/i18n.js` 与五种语言的 README。
+- **README**：默认 `README.md` 为英文，另有 `README.zh-Hans.md` / `README.zh-Hant.md` / `README.ja.md` /
+  `README.es.md`，顶部语言栏互链；截图统一用 `docs/shots/` 的 390×844 移动端图并以 `<picture>` 配浅色版；
+  工具名称、卖点与分类名与应用内五语言保持一致；版本下载链接随后续版本更新。

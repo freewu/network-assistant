@@ -8,6 +8,39 @@
       name="description"
       content="网工助手是一款用 Flutter 写的网络工程师离线工具集：57 个网络与运维工具 + 34 部离线网络命令速查手册（4589 条命令），支持 Windows / Linux / macOS / iOS / Android 五平台，v1.1.0 已发布可下载。"
     />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var savedTheme = null;
+        var savedLang = null;
+        try {
+          savedTheme = localStorage.getItem('site-theme');
+          savedLang = localStorage.getItem('site-lang');
+        } catch (e) {}
+        var theme =
+          savedTheme === 'light' || savedTheme === 'dark'
+            ? savedTheme
+            : window.matchMedia &&
+                window.matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark';
+        root.setAttribute('data-theme', theme);
+        var langs = ['zh-Hans', 'zh-Hant', 'en', 'ja', 'es'];
+        if (langs.indexOf(savedLang) < 0) {
+          var n =
+            (navigator.languages && navigator.languages[0]) ||
+            navigator.language ||
+            '';
+          if (/^zh-(TW|HK|MO|Hant)/i.test(n)) savedLang = 'zh-Hant';
+          else if (/^zh/i.test(n)) savedLang = 'zh-Hans';
+          else if (/^ja/i.test(n)) savedLang = 'ja';
+          else if (/^es/i.test(n)) savedLang = 'es';
+          else savedLang = 'en';
+        }
+        root.setAttribute('lang', savedLang);
+        root.setAttribute('data-site-lang', savedLang);
+      })();
+    </script>
     <link rel="icon" href="assets/logo.jpg" />
     <link rel="stylesheet" href="assets/site.css" />
   </head>
@@ -25,6 +58,35 @@
           <a href="#dev">开发</a>
           <a href="https://github.com/freewu/network-assistant">GitHub</a>
         </nav>
+        <div class="header-controls">
+          <select
+            id="lang-select"
+            class="lang-select"
+            aria-label="切换语言"
+            title="切换语言"
+          >
+            <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+            <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+            <option value="en" lang="en">English</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="es" lang="es">Español</option>
+          </select>
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="切换到浅色模式"
+            title="切换到浅色模式"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8 8.5 8.5 0 1 0 20.2 14.4z" />
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -623,7 +685,7 @@
             外观（跟随系统 / 浅色 / 深色）、语言、带 tab 工具的默认标签页、置顶数量、命令数据来源与关于信息都在设置页；
             设置只存本机，不上传任何数据。Windows 桌面版另有「关闭窗口时最小化到托盘」开关，
             托盘图标与右键菜单跟随展示模式切换，可显示 / 隐藏窗口、切换语言与展示模式或退出。
-            下方截图均为移动端界面，并跟随系统深 / 浅色自动切换。
+            下方截图均为移动端界面，并随网站深 / 浅色主题切换。
           </p>
           <div class="gallery">
             <figure>
@@ -794,40 +856,7 @@
       </div>
     </footer>
 
-    <script>
-      (() => {
-        const root = document.querySelector('.hero-shot');
-        if (!root) return;
-        const slides = Array.from(root.querySelectorAll('.hero-slide'));
-        const controls = Array.from(
-          root.querySelectorAll('.hero-tabs button, .hotspot'),
-        );
-        const caption = root.querySelector('#hero-caption');
-        const captions = {
-          commands: '命令速查：34 部手册、4589 条命令，支持全局搜索与一键复制',
-          tools: '工具页：按分类展示，支持分类下拉筛选与搜索、置顶，点开即用',
-          settings: '设置：外观、语言、工具默认值与命令数据；深 / 浅色截图随系统自动切换',
-        };
-        const select = (name) => {
-          slides.forEach((slide) => {
-            slide.hidden = slide.dataset.slide !== name;
-          });
-          root.querySelectorAll('.hero-tabs button').forEach((btn) => {
-            const on = btn.dataset.slide === name;
-            btn.classList.toggle('active', on);
-            btn.setAttribute('aria-selected', on ? 'true' : 'false');
-          });
-          root.querySelectorAll('.hotspot').forEach((btn) => {
-            const on = btn.dataset.slide === name;
-            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-          });
-          if (caption && captions[name]) caption.textContent = captions[name];
-        };
-        controls.forEach((btn) =>
-          btn.addEventListener('click', () => select(btn.dataset.slide)),
-        );
-        select('tools');
-      })();
-    </script>
+    <script src="assets/i18n.js"></script>
+    <script src="assets/site.js"></script>
   </body>
 </html>
