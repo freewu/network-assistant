@@ -3,7 +3,6 @@
 
 #include <windows.h>
 
-#include <array>
 #include <functional>
 #include <string>
 #include <vector>
@@ -33,6 +32,10 @@ class TrayIcon {
   // 处理托盘回调消息（|lparam| 是鼠标事件）。
   void HandleCallback(LPARAM lparam);
 
+  // 托盘菜单是自绘菜单：系统询问菜单项尺寸与绘制时由 FlutterWindow 转进来。
+  bool HandleMeasureItem(LPARAM lparam);
+  bool HandleDrawItem(LPARAM lparam);
+
   // 从托盘恢复窗口并激活。
   void Restore();
 
@@ -45,8 +48,7 @@ class TrayIcon {
 
   // 菜单文案；Dart 侧按界面语言传进来。
   void SetLabels(const std::wstring& show, const std::wstring& hide,
-                 const std::wstring& close_to_tray, const std::wstring& quit,
-                 const std::wstring& language,
+                 const std::wstring& quit, const std::wstring& language,
                  const std::wstring& display_mode);
 
   // 语言子菜单：标签与代码一一对应，|current| 是当前语言代码。
@@ -58,11 +60,6 @@ class TrayIcon {
   void SetThemeMenu(const std::vector<std::wstring>& labels,
                     const std::vector<std::string>& codes,
                     const std::string& current);
-
-  // 在托盘菜单里切换「关闭时最小化到托盘」后回调（让 Dart 侧存盘）。
-  void SetOnCloseToTrayChanged(std::function<void(bool)> callback) {
-    on_close_to_tray_changed_ = std::move(callback);
-  }
 
   // 在托盘菜单里切换语言 / 展示模式后回调（传语言或模式代码）。
   void SetOnLanguageChanged(std::function<void(const std::string&)> callback) {
@@ -76,13 +73,9 @@ class TrayIcon {
   void Quit();
 
  private:
-  static constexpr size_t kMenuIconCount = 6;
-
   void ShowMenu();
   void ShowBalloonOnce();
   void UpdateIcon();
-  void EnsureMenuIcons();
-  void DestroyMenuIcons();
   HICON CurrentIcon() const;
 
   HWND window_;  // 主窗口，托盘消息的接收者，不持有
@@ -95,13 +88,11 @@ class TrayIcon {
   HICON light_icon_ = nullptr;
   bool is_dark_ = true;
 
-  // 托盘菜单项图标（1bpp 位图，背景 / 前景色跟随系统菜单明暗）。
-  std::array<HBITMAP, kMenuIconCount> menu_icons_{};
-  COLORREF menu_color_ = 0;
+  // 自绘托盘菜单当前使用的菜单字体（每次弹出菜单时按系统菜单字体创建）。
+  HFONT menu_font_ = nullptr;
 
   std::wstring show_label_ = L"显示主窗口";
   std::wstring hide_label_ = L"隐藏到托盘";
-  std::wstring close_to_tray_label_ = L"关闭窗口时最小化到托盘";
   std::wstring quit_label_ = L"退出";
   std::wstring language_label_ = L"语言";
   std::wstring display_mode_label_ = L"展示模式";
@@ -113,7 +104,6 @@ class TrayIcon {
   std::vector<std::string> theme_codes_;
   std::string theme_mode_ = "system";
 
-  std::function<void(bool)> on_close_to_tray_changed_;
   std::function<void(const std::string&)> on_language_changed_;
   std::function<void(const std::string&)> on_theme_mode_changed_;
 };

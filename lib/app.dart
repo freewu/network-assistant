@@ -37,10 +37,7 @@ class _NetworkAssistantAppState extends State<NetworkAssistantApp>
     _settings.addListener(_onSettingsChanged);
     // 本地设置是异步读的：读完再重建一次即可，首帧用默认值。
     _settings.load().then((_) => _syncTray());
-    // 用户可能在托盘菜单里改了设置，同步回设置并存盘。
-    setTrayCloseToTrayHandler((value) {
-      _settings.setCloseToTray(value);
-    });
+    // 用户可能在托盘菜单里改了语言 / 展示模式，同步回设置并存盘。
     setTrayLanguageHandler((code) {
       final language = AppLanguage.fromCode(code);
       if (language != null) _settings.setLanguage(language);
@@ -85,13 +82,13 @@ class _NetworkAssistantAppState extends State<NetworkAssistantApp>
       AppColors.apply(palette);
       applyAppLanguage(_settings.language);
       appAppearanceRevision.value++;
-      // 语言或展示模式变了，托盘菜单跟着换文案与选中状态。
+      // 语言或展示模式变了，托盘图标与菜单跟着换文案、选中状态和配色。
       _syncTray();
     }
     if (mounted) setState(() {});
   }
 
-  /// 把界面文案、语言 / 展示模式与「关闭时最小化到托盘」推给原生托盘
+  /// 把界面文案、语言 / 展示模式、关闭到托盘状态与当前明暗推给原生托盘
   /// （仅 Windows 生效）。
   void _syncTray() {
     if (!traySupported) return;
@@ -102,7 +99,6 @@ class _NetworkAssistantAppState extends State<NetworkAssistantApp>
       labels: [
         t.trayShow,
         t.trayHide,
-        t.settingsTrayCloseToTray,
         t.trayQuit,
         t.settingsLanguage,
         t.trayDisplayMode,

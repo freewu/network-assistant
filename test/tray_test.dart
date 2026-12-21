@@ -19,7 +19,7 @@ void main() {
     addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
 
     await initTray(
-      labels: const ['显示主窗口', '隐藏到托盘', '关闭时最小化到托盘', '退出', '语言', '展示模式'],
+      labels: const ['显示主窗口', '隐藏到托盘', '退出', '语言', '展示模式'],
       closeToTray: true,
       language: 'en',
       languages: const ['简体中文', '繁體中文', 'English', '日本語', 'Español'],
@@ -32,6 +32,7 @@ void main() {
 
     expect(captured?.method, 'init');
     final args = captured!.arguments as Map<Object?, Object?>;
+    expect(args['labels'], ['显示主窗口', '隐藏到托盘', '退出', '语言', '展示模式']);
     expect(args['language'], 'en');
     expect(args['languageCodes'], ['zh-Hans', 'zh-Hant', 'en', 'ja', 'es']);
     expect(args['languages'], ['简体中文', '繁體中文', 'English', '日本語', 'Español']);
@@ -43,7 +44,7 @@ void main() {
     // 浅色展示模式会把解析后的明暗一起通知原生侧切换托盘图标。
     captured = null;
     await initTray(
-      labels: const ['显示主窗口', '隐藏到托盘', '关闭时最小化到托盘', '退出', '语言', '展示模式'],
+      labels: const ['显示主窗口', '隐藏到托盘', '退出', '语言', '展示模式'],
       closeToTray: false,
       language: 'zh-Hans',
       languages: const ['简体中文', 'English'],

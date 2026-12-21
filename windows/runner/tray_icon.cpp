@@ -1,6 +1,7 @@
 #include "tray_icon.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
@@ -11,37 +12,72 @@ namespace {
 
 // 菜单命令 id（TrackPopupMenu 用 TPM_RETURNCMD，不会走 WM_COMMAND）。
 constexpr UINT kMenuToggleWindow = 1;
-constexpr UINT kMenuToggleCloseToTray = 2;
 constexpr UINT kMenuQuit = 3;
 constexpr UINT kMenuLanguageBase = 100;
 constexpr UINT kMenuThemeBase = 200;
 
 constexpr UINT kTrayIconId = 1;
 
-constexpr size_t kIconWindow = 0;
-constexpr size_t kIconGlobe = 1;
-constexpr size_t kIconContrast = 2;
-constexpr size_t kIconTrayOff = 3;
-constexpr size_t kIconTrayOn = 4;
-constexpr size_t kIconPower = 5;
+// 菜单图标索引，对应 DrawMenuIcon 的分支。
+constexpr int kIconWindow = 0;
+constexpr int kIconGlobe = 1;
+constexpr int kIconContrast = 2;
+constexpr int kIconPower = 3;
 
 constexpr float kPi = 3.14159265358979323846f;
+
+// 浅色 / 深色托盘菜单配色（深色跟随应用展示模式，而不是系统经典菜单的浅色）。
+constexpr COLORREF kLightMenuBackground = RGB(249, 249, 249);
+constexpr COLORREF kLightMenuText = RGB(0, 0, 0);
+constexpr COLORREF kLightMenuHover = RGB(229, 229, 229);
+constexpr COLORREF kLightMenuSeparator = RGB(215, 215, 215);
+constexpr COLORREF kDarkMenuBackground = RGB(43, 43, 43);
+constexpr COLORREF kDarkMenuText = RGB(255, 255, 255);
+constexpr COLORREF kDarkMenuHover = RGB(65, 65, 65);
+constexpr COLORREF kDarkMenuSeparator = RGB(72, 72, 72);
+
+struct MenuPalette {
+  COLORREF background;
+  COLORREF text;
+  COLORREF hover;
+  COLORREF separator;
+};
 
 struct Point {
   float x;
   float y;
 };
 
-bool IsDarkColor(COLORREF color) {
-  return static_cast<int>(GetRValue(color)) +
-             static_cast<int>(GetGValue(color)) +
-             static_cast<int>(GetBValue(color)) <
-         384;
+// 自己保存菜单文案、图标与勾选状态，WM_MEASUREITEM / WM_DRAWITEM 时使用。
+// 结构体建在 ShowMenu 的栈上，生命周期覆盖整个 TrackPopupMenu 调用。
+struct MenuItemData {
+  const wchar_t* text;
+  int icon;
+  bool checked;
+  bool separator;
+  bool submenu;
+};
+
+MenuPalette PaletteFor(bool dark) {
+  if (dark) {
+    return {kDarkMenuBackground, kDarkMenuText, kDarkMenuHover,
+            kDarkMenuSeparator};
+  }
+  return {kLightMenuBackground, kLightMenuText, kLightMenuHover,
+          kLightMenuSeparator};
 }
 
-// 1bpp 单色图标画布：用归一化坐标描述简单图形，逐像素采样后写入 DIB。
-// SetMenuItemBitmaps 直接按调色板绘制位图，不会自动按菜单文字颜色着色，
-// 所以按系统菜单明暗写入背景色 / 前景色，浅色菜单白底黑线、深色菜单深底白线。
+int MenuIconSize() {
+  return std::max(16, static_cast<int>(::GetSystemMetrics(SM_CXSMICON)));
+}
+
+// 以 96 DPI（图标 16px）为基准按当前系统图标尺寸等比缩放菜单留白。
+int MenuScale(int value) {
+  return std::max(1, ::MulDiv(value, MenuIconSize(), 16));
+}
+
+// 1bpp 单色图标画布：用归一化坐标描述简单图形，逐像素采样。
+// 自绘菜单时直接按当前配色把墨点画到菜单 DC 上，不需要位图背景色。
 class MaskCanvas {
  public:
   explicit MaskCanvas(int size) : size_(size), ink_(size * size, false) {}
@@ -144,55 +180,9 @@ class MaskCanvas {
     }
   }
 
-  HBITMAP ToBitmap(COLORREF menu_color) const {
-    struct {
-      BITMAPINFOHEADER header;
-      RGBQUAD colors[2];
-    } info{};
-    info.header.biSize = sizeof(BITMAPINFOHEADER);
-    info.header.biWidth = size_;
-    // 负高度表示自上而下，和采样时 y 轴方向一致。
-    info.header.biHeight = -size_;
-    info.header.biPlanes = 1;
-    info.header.biBitCount = 1;
-    info.header.biCompression = BI_RGB;
-    const int stride = ((size_ + 31) / 32) * 4;
-    info.header.biSizeImage = static_cast<DWORD>(stride * size_);
-    if (IsDarkColor(menu_color)) {
-      info.colors[0].rgbBlue = GetBValue(menu_color);
-      info.colors[0].rgbGreen = GetGValue(menu_color);
-      info.colors[0].rgbRed = GetRValue(menu_color);
-      info.colors[0].rgbReserved = 0;
-      info.colors[1] = RGBQUAD{255, 255, 255, 0};
-    } else {
-      // 浅色菜单底色接近纯白，避免 1bpp 位图在菜单里留下灰色方框。
-      info.colors[0] = RGBQUAD{255, 255, 255, 0};
-      info.colors[1] = RGBQUAD{0, 0, 0, 0};
-    }
-
-    HDC screen = ::GetDC(nullptr);
-    void* bits = nullptr;
-    HBITMAP bitmap = ::CreateDIBSection(
-        screen, reinterpret_cast<BITMAPINFO*>(&info), DIB_RGB_COLORS, &bits,
-        nullptr, 0);
-    ::ReleaseDC(nullptr, screen);
-    if (bitmap == nullptr || bits == nullptr) {
-      if (bitmap != nullptr) {
-        ::DeleteObject(bitmap);
-      }
-      return nullptr;
-    }
-
-    auto* bytes = static_cast<uint8_t*>(bits);
-    std::memset(bytes, 0, static_cast<size_t>(stride) * size_);
-    for (int y = 0; y < size_; ++y) {
-      for (int x = 0; x < size_; ++x) {
-        if (ink_[static_cast<size_t>(y) * size_ + x]) {
-          bytes[y * stride + x / 8] |= static_cast<uint8_t>(0x80u >> (x % 8));
-        }
-      }
-    }
-    return bitmap;
+  int size() const { return size_; }
+  bool InkAt(int x, int y) const {
+    return ink_[static_cast<size_t>(y) * size_ + x];
   }
 
  private:
@@ -202,7 +192,7 @@ class MaskCanvas {
   std::vector<bool> ink_;
 };
 
-void DrawMenuIcon(size_t index, MaskCanvas* canvas) {
+void DrawMenuIcon(int index, MaskCanvas* canvas) {
   constexpr float stroke = 0.105f;
   constexpr float thin = 0.085f;
   switch (index) {
@@ -227,23 +217,6 @@ void DrawMenuIcon(size_t index, MaskCanvas* canvas) {
       canvas->Circle(0.5f, 0.5f, 0.32f, thin);
       canvas->FillCircleRight(0.5f, 0.5f, 0.29f);
       break;
-    case kIconTrayOff:
-      // 关闭时最小化到托盘（未开启）：收进托盘的向下箭头。
-      canvas->Polyline(
-          {{0.15f, 0.56f}, {0.21f, 0.80f}, {0.79f, 0.80f}, {0.85f, 0.56f}},
-          stroke);
-      canvas->Line(0.5f, 0.12f, 0.5f, 0.50f, stroke);
-      canvas->Polyline({{0.35f, 0.36f}, {0.5f, 0.51f}, {0.65f, 0.36f}},
-                       stroke);
-      break;
-    case kIconTrayOn:
-      // 已开启：托盘里打勾。
-      canvas->Polyline(
-          {{0.15f, 0.56f}, {0.21f, 0.80f}, {0.79f, 0.80f}, {0.85f, 0.56f}},
-          stroke);
-      canvas->Polyline({{0.32f, 0.45f}, {0.45f, 0.58f}, {0.69f, 0.28f}},
-                       stroke);
-      break;
     case kIconPower:
       // 退出：电源图标（缺口圆环 + 竖线）。
       canvas->Arc(0.5f, 0.53f, 0.30f, -kPi / 2.0f + 0.55f,
@@ -255,16 +228,39 @@ void DrawMenuIcon(size_t index, MaskCanvas* canvas) {
   }
 }
 
-void ApplyMenuBitmap(HMENU menu, UINT command, HBITMAP bitmap) {
-  if (bitmap != nullptr) {
-    ::SetMenuItemBitmaps(menu, command, MF_BYCOMMAND, bitmap, bitmap);
+void StrokePolyline(HDC dc, COLORREF color, int width, int left, int top,
+                    int size, std::initializer_list<Point> points) {
+  if (dc == nullptr || size <= 0) {
+    return;
   }
+  HPEN pen = ::CreatePen(PS_SOLID, std::max(1, width), color);
+  if (pen == nullptr) {
+    return;
+  }
+  HGDIOBJ old_pen = ::SelectObject(dc, pen);
+  bool first = true;
+  for (const Point& point : points) {
+    const int x = left + static_cast<int>(point.x * size);
+    const int y = top + static_cast<int>(point.y * size);
+    if (first) {
+      ::MoveToEx(dc, x, y, nullptr);
+      first = false;
+    } else {
+      ::LineTo(dc, x, y);
+    }
+  }
+  ::SelectObject(dc, old_pen);
+  ::DeleteObject(pen);
 }
 
-void ApplyMenuBitmapAt(HMENU menu, UINT position, HBITMAP bitmap) {
-  if (bitmap != nullptr) {
-    ::SetMenuItemBitmaps(menu, position, MF_BYPOSITION, bitmap, bitmap);
-  }
+void DrawCheckmark(HDC dc, int left, int top, int size, COLORREF color) {
+  StrokePolyline(dc, color, std::max(2, size / 11), left, top, size,
+                 {{0.28f, 0.52f}, {0.45f, 0.68f}, {0.74f, 0.32f}});
+}
+
+void DrawSubmenuArrow(HDC dc, int left, int top, int size, COLORREF color) {
+  StrokePolyline(dc, color, std::max(1, size / 14), left, top, size,
+                 {{0.32f, 0.22f}, {0.66f, 0.50f}, {0.32f, 0.78f}});
 }
 
 }  // namespace
@@ -273,7 +269,10 @@ TrayIcon::TrayIcon(HWND window) : window_(window) {}
 
 TrayIcon::~TrayIcon() {
   Remove();
-  DestroyMenuIcons();
+  if (menu_font_ != nullptr) {
+    ::DeleteObject(menu_font_);
+    menu_font_ = nullptr;
+  }
   if (dark_icon_ != nullptr) {
     ::DestroyIcon(dark_icon_);
     dark_icon_ = nullptr;
@@ -347,41 +346,12 @@ void TrayIcon::UpdateIcon() {
   ::Shell_NotifyIconW(NIM_MODIFY, &data);
 }
 
-void TrayIcon::EnsureMenuIcons() {
-  const COLORREF menu_color = ::GetSysColor(COLOR_MENU);
-  if (menu_icons_[0] != nullptr) {
-    if (menu_color == menu_color_) {
-      return;
-    }
-    DestroyMenuIcons();
-  }
-  menu_color_ = menu_color;
-  const int size =
-      std::max(16, static_cast<int>(::GetSystemMetrics(SM_CXSMICON)));
-  for (size_t i = 0; i < kMenuIconCount; ++i) {
-    MaskCanvas canvas(size);
-    DrawMenuIcon(i, &canvas);
-    menu_icons_[i] = canvas.ToBitmap(menu_color_);
-  }
-}
-
-void TrayIcon::DestroyMenuIcons() {
-  for (HBITMAP& bitmap : menu_icons_) {
-    if (bitmap != nullptr) {
-      ::DeleteObject(bitmap);
-      bitmap = nullptr;
-    }
-  }
-}
-
 void TrayIcon::SetLabels(const std::wstring& show, const std::wstring& hide,
-                         const std::wstring& close_to_tray,
                          const std::wstring& quit,
                          const std::wstring& language,
                          const std::wstring& display_mode) {
   show_label_ = show;
   hide_label_ = hide;
-  close_to_tray_label_ = close_to_tray;
   quit_label_ = quit;
   language_label_ = language;
   display_mode_label_ = display_mode;
@@ -416,6 +386,127 @@ void TrayIcon::HandleCallback(LPARAM lparam) {
     default:
       break;
   }
+}
+
+bool TrayIcon::HandleMeasureItem(LPARAM lparam) {
+  auto* measure = reinterpret_cast<MEASUREITEMSTRUCT*>(lparam);
+  if (measure == nullptr || measure->CtlType != ODT_MENU ||
+      measure->itemData == 0) {
+    return false;
+  }
+  const auto* item = reinterpret_cast<const MenuItemData*>(measure->itemData);
+  if (item->separator) {
+    measure->itemWidth = 0;
+    measure->itemHeight = static_cast<UINT>(MenuScale(5));
+    return true;
+  }
+
+  int text_width = 0;
+  int text_height = 0;
+  HDC dc = ::GetDC(window_);
+  if (dc != nullptr) {
+    HGDIOBJ old_font = nullptr;
+    if (menu_font_ != nullptr) {
+      old_font = ::SelectObject(dc, menu_font_);
+    }
+    RECT rect{0, 0, 0, 0};
+    if (item->text != nullptr && item->text[0] != L'\0') {
+      ::DrawTextW(dc, item->text, -1, &rect,
+                  DT_CALCRECT | DT_SINGLELINE | DT_NOPREFIX);
+    }
+    if (menu_font_ != nullptr && old_font != nullptr) {
+      ::SelectObject(dc, old_font);
+    }
+    ::ReleaseDC(window_, dc);
+    text_width = rect.right - rect.left;
+    text_height = rect.bottom - rect.top;
+  }
+
+  const int icon_size = MenuIconSize();
+  const int arrow = item->submenu ? MenuScale(14) : 0;
+  measure->itemWidth = static_cast<UINT>(
+      MenuScale(8) + icon_size + MenuScale(8) + text_width + arrow +
+      MenuScale(8));
+  measure->itemHeight = static_cast<UINT>(
+      std::max(icon_size + MenuScale(8), text_height + MenuScale(8)));
+  return true;
+}
+
+bool TrayIcon::HandleDrawItem(LPARAM lparam) {
+  auto* draw = reinterpret_cast<DRAWITEMSTRUCT*>(lparam);
+  if (draw == nullptr || draw->CtlType != ODT_MENU ||
+      draw->itemData == 0) {
+    return false;
+  }
+  const auto* item = reinterpret_cast<const MenuItemData*>(draw->itemData);
+  const MenuPalette palette = PaletteFor(is_dark_);
+  const bool selected =
+      !item->separator && (draw->itemState & ODS_SELECTED) != 0;
+  HBRUSH background =
+      ::CreateSolidBrush(selected ? palette.hover : palette.background);
+  if (background != nullptr) {
+    ::FillRect(draw->hDC, &draw->rcItem, background);
+    ::DeleteObject(background);
+  }
+
+  const int height = draw->rcItem.bottom - draw->rcItem.top;
+  if (item->separator) {
+    const int line_height = std::max(1, MenuScale(1));
+    const int inset = MenuScale(8);
+    RECT line{draw->rcItem.left + inset,
+              draw->rcItem.top + (height - line_height) / 2,
+              draw->rcItem.right - inset,
+              draw->rcItem.top + (height - line_height) / 2 + line_height};
+    HBRUSH separator = ::CreateSolidBrush(palette.separator);
+    if (separator != nullptr) {
+      ::FillRect(draw->hDC, &line, separator);
+      ::DeleteObject(separator);
+    }
+    return true;
+  }
+
+  const int icon_size = MenuIconSize();
+  const int left = draw->rcItem.left + MenuScale(8);
+  const int top = draw->rcItem.top + (height - icon_size) / 2;
+  if (item->icon >= 0) {
+    MaskCanvas canvas(icon_size);
+    DrawMenuIcon(item->icon, &canvas);
+    for (int y = 0; y < canvas.size(); ++y) {
+      for (int x = 0; x < canvas.size(); ++x) {
+        if (canvas.InkAt(x, y)) {
+          ::SetPixelV(draw->hDC, left + x, top + y, palette.text);
+        }
+      }
+    }
+  } else if (item->checked) {
+    DrawCheckmark(draw->hDC, left, top, icon_size, palette.text);
+  }
+
+  const int arrow_width = item->submenu ? MenuScale(14) : 0;
+  if (item->submenu) {
+    DrawSubmenuArrow(draw->hDC,
+                     draw->rcItem.right - MenuScale(8) - arrow_width, top,
+                     icon_size, palette.text);
+  }
+
+  RECT text_rect{left + icon_size + MenuScale(8), draw->rcItem.top,
+                 draw->rcItem.right - MenuScale(8) - arrow_width,
+                 draw->rcItem.bottom};
+  HGDIOBJ old_font = nullptr;
+  if (menu_font_ != nullptr) {
+    old_font = ::SelectObject(draw->hDC, menu_font_);
+  }
+  ::SetBkMode(draw->hDC, TRANSPARENT);
+  ::SetTextColor(draw->hDC, palette.text);
+  if (item->text != nullptr && item->text[0] != L'\0') {
+    ::DrawTextW(draw->hDC, item->text, -1, &text_rect,
+                DT_SINGLELINE | DT_VCENTER | DT_LEFT | DT_NOPREFIX |
+                    DT_END_ELLIPSIS);
+  }
+  if (menu_font_ != nullptr && old_font != nullptr) {
+    ::SelectObject(draw->hDC, old_font);
+  }
+  return true;
 }
 
 void TrayIcon::Restore() {
@@ -461,68 +552,113 @@ void TrayIcon::ShowMenu() {
   if (window_ == nullptr) {
     return;
   }
-  EnsureMenuIcons();
   const bool visible = ::IsWindowVisible(window_) != FALSE;
+
+  if (menu_font_ != nullptr) {
+    ::DeleteObject(menu_font_);
+    menu_font_ = nullptr;
+  }
+  NONCLIENTMETRICSW metrics{};
+  metrics.cbSize = sizeof(metrics);
+  if (::SystemParametersInfoW(SPI_GETNONCLIENTMETRICS, sizeof(metrics),
+                              &metrics, 0)) {
+    menu_font_ = ::CreateFontIndirectW(&metrics.lfMenuFont);
+  }
+
+  const MenuPalette palette = PaletteFor(is_dark_);
+  HBRUSH background_brush = ::CreateSolidBrush(palette.background);
 
   HMENU menu = ::CreatePopupMenu();
   if (menu == nullptr) {
+    if (menu_font_ != nullptr) {
+      ::DeleteObject(menu_font_);
+      menu_font_ = nullptr;
+    }
+    if (background_brush != nullptr) {
+      ::DeleteObject(background_brush);
+    }
     return;
   }
-  ::AppendMenuW(menu, MF_STRING, kMenuToggleWindow,
-                visible ? hide_label_.c_str() : show_label_.c_str());
-  ApplyMenuBitmap(menu, kMenuToggleWindow, menu_icons_[kIconWindow]);
-  ::AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
+
+  std::array<MenuItemData, 64> items{};
+  size_t item_count = 0;
+  auto create_item = [&](const wchar_t* text, int icon, bool checked,
+                         bool separator, bool submenu) -> MenuItemData* {
+    if (item_count >= items.size()) {
+      return nullptr;
+    }
+    MenuItemData* item = &items[item_count++];
+    *item = MenuItemData{text, icon, checked, separator, submenu};
+    return item;
+  };
+  auto apply_menu_theme = [&](HMENU target) {
+    if (target == nullptr || background_brush == nullptr) {
+      return;
+    }
+    MENUINFO info{};
+    info.cbSize = sizeof(MENUINFO);
+    info.fMask = MIM_BACKGROUND | MIM_APPLYTOSUBMENUS | MIM_STYLE;
+    info.dwStyle = MNS_NOCHECK;
+    info.hbrBack = background_brush;
+    ::SetMenuInfo(target, &info);
+  };
+  auto append_separator = [&](HMENU target) {
+    MenuItemData* separator = create_item(nullptr, -1, false, true, false);
+    ::AppendMenuW(target, MF_OWNERDRAW | MF_DISABLED | MF_GRAYED, 0,
+                  reinterpret_cast<LPCWSTR>(separator));
+  };
+  auto append_item = [&](HMENU target, UINT id, const wchar_t* text, int icon,
+                         bool checked) {
+    MenuItemData* item = create_item(text, icon, checked, false, false);
+    ::AppendMenuW(target, MF_OWNERDRAW, id,
+                  reinterpret_cast<LPCWSTR>(item));
+  };
+  auto append_submenu = [&](HMENU parent, HMENU child, const wchar_t* text,
+                            int icon) {
+    MenuItemData* item = create_item(text, icon, false, false, true);
+    ::AppendMenuW(parent, MF_POPUP | MF_OWNERDRAW,
+                  reinterpret_cast<UINT_PTR>(child),
+                  reinterpret_cast<LPCWSTR>(item));
+  };
+
+  apply_menu_theme(menu);
+  append_item(menu, kMenuToggleWindow,
+              visible ? hide_label_.c_str() : show_label_.c_str(),
+              kIconWindow, false);
+  append_separator(menu);
+
   if (!language_labels_.empty()) {
     HMENU language_menu = ::CreatePopupMenu();
     if (language_menu != nullptr) {
+      apply_menu_theme(language_menu);
       for (size_t i = 0; i < language_labels_.size(); ++i) {
-        const UINT flags =
-            MF_STRING | ((i < language_codes_.size() &&
-                          language_codes_[i] == language_)
-                             ? MF_CHECKED
-                             : MF_UNCHECKED);
-        ::AppendMenuW(language_menu, flags,
-                      kMenuLanguageBase + static_cast<UINT>(i),
-                      language_labels_[i].c_str());
+        const bool checked =
+            i < language_codes_.size() && language_codes_[i] == language_;
+        append_item(language_menu,
+                    kMenuLanguageBase + static_cast<UINT>(i),
+                    language_labels_[i].c_str(), -1, checked);
       }
-      ::AppendMenuW(menu, MF_POPUP,
-                    reinterpret_cast<UINT_PTR>(language_menu),
-                    language_label_.c_str());
-      ApplyMenuBitmapAt(
-          menu, static_cast<UINT>(::GetMenuItemCount(menu) - 1),
-          menu_icons_[kIconGlobe]);
+      append_submenu(menu, language_menu, language_label_.c_str(),
+                     kIconGlobe);
     }
   }
   if (!theme_labels_.empty()) {
     HMENU theme_menu = ::CreatePopupMenu();
     if (theme_menu != nullptr) {
+      apply_menu_theme(theme_menu);
       for (size_t i = 0; i < theme_labels_.size(); ++i) {
-        const UINT flags =
-            MF_STRING |
-            ((i < theme_codes_.size() && theme_codes_[i] == theme_mode_)
-                 ? MF_CHECKED
-                 : MF_UNCHECKED);
-        ::AppendMenuW(theme_menu, flags,
-                      kMenuThemeBase + static_cast<UINT>(i),
-                      theme_labels_[i].c_str());
+        const bool checked =
+            i < theme_codes_.size() && theme_codes_[i] == theme_mode_;
+        append_item(theme_menu, kMenuThemeBase + static_cast<UINT>(i),
+                    theme_labels_[i].c_str(), -1, checked);
       }
-      ::AppendMenuW(menu, MF_POPUP, reinterpret_cast<UINT_PTR>(theme_menu),
-                    display_mode_label_.c_str());
-      ApplyMenuBitmapAt(
-          menu, static_cast<UINT>(::GetMenuItemCount(menu) - 1),
-          menu_icons_[kIconContrast]);
+      append_submenu(menu, theme_menu, display_mode_label_.c_str(),
+                     kIconContrast);
     }
   }
-  ::AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
-  ::AppendMenuW(menu,
-                MF_STRING | (close_to_tray_ ? MF_CHECKED : MF_UNCHECKED),
-                kMenuToggleCloseToTray, close_to_tray_label_.c_str());
-  // 可勾选项：未开启显示托盘箭头，开启显示托盘里的勾，保留开关状态提示。
-  ::SetMenuItemBitmaps(menu, kMenuToggleCloseToTray, MF_BYCOMMAND,
-                       menu_icons_[kIconTrayOff], menu_icons_[kIconTrayOn]);
-  ::AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
-  ::AppendMenuW(menu, MF_STRING, kMenuQuit, quit_label_.c_str());
-  ApplyMenuBitmap(menu, kMenuQuit, menu_icons_[kIconPower]);
+
+  append_separator(menu);
+  append_item(menu, kMenuQuit, quit_label_.c_str(), kIconPower, false);
 
   // 必须先抢前台，否则点菜单外面收起时菜单会留在屏幕上。
   ::SetForegroundWindow(window_);
@@ -534,6 +670,13 @@ void TrayIcon::ShowMenu() {
   ::DestroyMenu(menu);
   // 官方文档要求：菜单结束后给窗口补一个消息，让菜单彻底消失。
   ::PostMessageW(window_, WM_NULL, 0, 0);
+  if (menu_font_ != nullptr) {
+    ::DeleteObject(menu_font_);
+    menu_font_ = nullptr;
+  }
+  if (background_brush != nullptr) {
+    ::DeleteObject(background_brush);
+  }
 
   if (command >= kMenuLanguageBase &&
       command < kMenuLanguageBase + language_codes_.size()) {
@@ -566,12 +709,6 @@ void TrayIcon::ShowMenu() {
         HideToTray();
       } else {
         Restore();
-      }
-      break;
-    case kMenuToggleCloseToTray:
-      close_to_tray_ = !close_to_tray_;
-      if (on_close_to_tray_changed_) {
-        on_close_to_tray_changed_(close_to_tray_);
       }
       break;
     case kMenuQuit:

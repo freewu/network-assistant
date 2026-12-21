@@ -131,13 +131,6 @@ bool FlutterWindow::OnCreate() {
 
   // 托盘图标：窗口最小化 / 关闭后程序留在托盘里，随时可以点开。
   tray_ = std::make_unique<TrayIcon>(GetHandle());
-  tray_->SetOnCloseToTrayChanged([this](bool value) {
-    if (tray_channel_) {
-      tray_channel_->InvokeMethod(
-          "closeToTrayChanged",
-          std::make_unique<flutter::EncodableValue>(value));
-    }
-  });
   tray_->SetOnLanguageChanged([this](const std::string& code) {
     if (tray_channel_) {
       tray_channel_->InvokeMethod(
@@ -159,7 +152,7 @@ bool FlutterWindow::OnCreate() {
   }
   tray_->Add(dark_icon, light_icon, L"网工助手");
 
-  // Dart 侧通过这个通道改菜单文案、同步「关闭时最小化到托盘」、主动退出。
+  // Dart 侧通过这个通道改菜单文案与托盘状态、主动退出。
   tray_channel_ = std::make_unique<MethodChannel>(
       flutter_controller_->engine()->messenger(), kTrayChannelName,
       &flutter::StandardMethodCodec::GetInstance());
@@ -195,7 +188,7 @@ void FlutterWindow::HandleTrayCall(const std::string& method,
                                                          labels->end());
         tray_->SetLabels(LabelOf(items, 0), LabelOf(items, 1),
                          LabelOf(items, 2), LabelOf(items, 3),
-                         LabelOf(items, 4), LabelOf(items, 5));
+                         LabelOf(items, 4));
       }
       if (const auto* flag = std::get_if<bool>(FieldOf(*map, "closeToTray"))) {
         tray_->set_close_to_tray(*flag);
@@ -256,6 +249,15 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
       tray_->HandleCallback(lparam);
     }
     return 0;
+  }
+
+  // 自绘托盘菜单：系统需要尺寸和绘制指令时先交给托盘菜单处理。
+  if (message == WM_MEASUREITEM && tray_ &&
+      tray_->HandleMeasureItem(lparam)) {
+    return TRUE;
+  }
+  if (message == WM_DRAWITEM && tray_ && tray_->HandleDrawItem(lparam)) {
+    return TRUE;
   }
 
   // 关窗口不退出，收进托盘；要退出走托盘菜单或 Dart 调 quit。

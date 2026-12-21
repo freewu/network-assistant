@@ -8,9 +8,6 @@ const MethodChannel _channel = MethodChannel('network_assistant/tray');
 /// 当前平台是否支持系统托盘（只有 Windows 桌面版）。
 bool get traySupported => Platform.isWindows;
 
-/// 托盘菜单里切换「关闭时最小化到托盘」时的回调。
-void Function(bool value)? _onCloseToTrayChanged;
-
 /// 托盘菜单里切换界面语言时的回调（参数是语言代码）。
 void Function(String code)? _onLanguageChanged;
 
@@ -50,9 +47,7 @@ Future<void> initTray({
     });
     _channel.setMethodCallHandler((call) async {
       final arguments = call.arguments;
-      if (call.method == 'closeToTrayChanged' && arguments is bool) {
-        _onCloseToTrayChanged?.call(arguments);
-      } else if (call.method == 'languageChanged' && arguments is String) {
+      if (call.method == 'languageChanged' && arguments is String) {
         _onLanguageChanged?.call(arguments);
       } else if (call.method == 'themeModeChanged' && arguments is String) {
         _onThemeModeChanged?.call(arguments);
@@ -63,11 +58,6 @@ Future<void> initTray({
   } on PlatformException {
     // 同上。
   }
-}
-
-/// 注册「用户从托盘菜单切换了开关」的回调。
-void setTrayCloseToTrayHandler(void Function(bool value)? handler) {
-  _onCloseToTrayChanged = handler;
 }
 
 /// 注册「用户从托盘菜单切换了语言」的回调。
