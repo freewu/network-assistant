@@ -30,9 +30,8 @@ class PinButton extends StatelessWidget {
     return Tooltip(
       message: tooltip,
       child: Material(
-        color: pinned
-            ? AppColors.primary.withValues(alpha: 0.14)
-            : Colors.transparent,
+        // 置顶后也只保留主题色图钉，不显示圆形底色 / 边框。
+        color: Colors.transparent,
         shape: const CircleBorder(),
         child: InkWell(
           customBorder: const CircleBorder(),
