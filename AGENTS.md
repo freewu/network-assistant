@@ -142,5 +142,7 @@
 - **MAC 厂商数据更新**：`python tool/export_oui.py` 从 `https://standards-oui.ieee.org/` 下载
   MA-L / MA-M / MA-S / IAB 四份 CSV，合并压缩写入 `assets/db/ieee_oui.tsv.gz`（工具页打开时懒加载）；
   脚本不参与 `just check`。
-- **官网**：`docs/index.html` 是纯静态页（旧版截图在 `docs/screenshots/` 与 `docs/shots/`），Web 平台已移除，
-  截图脚本不再生成；改了工具卡片或界面文案后一并更新文案。
+- **官网**：`docs/index.html` 是纯静态页，页面截图只使用 `docs/shots/` 下的 390×844 移动端图；
+  每张图都有同名 `-light.png` 浅色版，用 `<picture>` 跟随系统深 / 浅色切换。首页 hero 手机预览
+  按原栏宽 70% 展示，底部「命令 / 工具 / 设置」三个菜单带可点击热点切换对应截图（`README.md`
+  仍引用 `docs/screenshots/` 里的旧桌面图）。Web 平台已移除；改了工具卡片或界面文案后一并更新文案与截图。

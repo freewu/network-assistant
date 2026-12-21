@@ -200,26 +200,145 @@ header.site nav a:hover {
   filter: brightness(1.08);
 }
 
-.shot {
+picture {
+  display: block;
+}
+
+/* 首页手机截图：整体宽度为原栏宽的 70%（缩小 30%），底部菜单带可点击热点 */
+.hero-shot {
   margin: 0;
-  border-radius: var(--radius);
-  overflow: hidden;
+  width: 70%;
+  max-width: 390px;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.phone {
+  position: relative;
+  padding: 8px;
+  border-radius: 36px;
   border: 1px solid var(--outline);
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface-high) 72%, var(--outline));
   box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.75);
 }
 
-.shot img {
-  display: block;
-  width: 100%;
-  height: auto;
+.phone-screen {
+  position: relative;
+  aspect-ratio: 390 / 844;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--surface);
 }
 
-.shot figcaption {
-  padding: 10px 16px;
-  font-size: 13px;
+.hero-slide {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-slide[hidden] {
+  display: none;
+}
+
+.hero-slide picture,
+.hero-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hotspot {
+  position: absolute;
+  bottom: 0;
+  width: 33.333%;
+  height: 7.4%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hotspot[data-slide="commands"] {
+  left: 0;
+}
+
+.hotspot[data-slide="tools"] {
+  left: 33.333%;
+}
+
+.hotspot[data-slide="settings"] {
+  left: 66.666%;
+}
+
+.hotspot:hover,
+.hotspot:focus-visible {
+  background: color-mix(in srgb, var(--primary) 16%, transparent);
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+.hotspot span {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--outline);
+  background: var(--surface-high);
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.hotspot:hover span,
+.hotspot:focus-visible span {
+  opacity: 1;
+}
+
+.hero-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.hero-tabs button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--outline);
+  background: var(--surface);
   color: var(--text-dim);
-  border-top: 1px solid var(--outline);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.hero-tabs button:hover {
+  color: var(--text);
+  border-color: var(--primary);
+}
+
+.hero-tabs button.active {
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--outline));
+  background: color-mix(in srgb, var(--primary) 14%, var(--surface));
+  font-weight: 600;
+}
+
+.hero-shot figcaption {
+  margin: 0;
+  padding: 0 2px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-dim);
+  text-align: center;
 }
 
 @media (max-width: 900px) {
@@ -227,6 +346,10 @@ header.site nav a:hover {
     grid-template-columns: 1fr;
     gap: 32px;
     padding-top: 48px;
+  }
+
+  .hero-shot {
+    justify-self: center;
   }
 }
 
@@ -384,8 +507,10 @@ section p.sub {
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 18px;
+  max-width: 980px;
+  margin-inline: auto;
 }
 
 .gallery figure {
