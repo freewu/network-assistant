@@ -158,7 +158,7 @@ La pestaña **Herramientas** presenta las 57 herramientas como una lista de apli
 - Las herramientas en línea solo envían solicitudes HTTPS (`HttpClient` de `dart:io`) y sondas TCP Socket.
 - Los datos de fabricantes MAC proceden del registro IEEE OUI (`https://standards-oui.ieee.org/`), generados por `tool/export_oui.py` e integrados sin conexión.
 - Las filas de resultado tienen un botón de copiar a la derecha; los resultados por lotes permiten copiar todas las filas o copiar un informe.
-- Fija una herramienta con el icono de chincheta en la esquina superior derecha; la cantidad de fijadas se ajusta en Ajustes (2–5, 3 por defecto).
+- Fija una herramienta o un manual de comandos con el icono de chincheta en la esquina superior derecha; la cantidad se ajusta en Ajustes (2–5, 3 por defecto) y se cuenta por separado para herramientas y manuales.
 - La página de herramientas agrupa en seis categorías, ofrece filtro desplegable y búsqueda por nombre, descripción y categoría, con estado vacío y «Limpiar búsqueda». Las herramientas se abren dentro del `Navigator` anidado de la pestaña Herramientas, por lo que la navegación inferior permanece visible y Atrás vuelve a la lista.
 
 ## Ajustes

@@ -9,9 +9,9 @@ import '../state/app_appearance.dart';
 import '../state/settings_controller.dart';
 import '../theme/app_theme.dart';
 import 'tools/tool_tabs.dart';
-import 'tools/tools_setting.dart';
 import 'tools/widgets/tool_select.dart';
 import 'tools/widgets/tool_tab_setting.dart';
+import 'widgets/pin_setting.dart';
 import 'widgets/settings_card.dart';
 
 /// 仓库地址，设置页「关于」里展示与复制。
@@ -21,7 +21,7 @@ const String kRepositoryUrl = 'https://github.com/freewu/network-assistant';
 const String kAppVersion = '1.1.0';
 
 /// 「设置」页：主题模式（跟随系统 / 浅色 / 深色）、界面语言、
-/// 置顶工具数量，以及带 tab 的工具的默认标签页。
+/// 置顶数量（工具与命令手册），以及带 tab 的工具的默认标签页。
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key, required this.controller});
 
@@ -129,7 +129,7 @@ class SettingsPage extends StatelessWidget {
                   ),
                 ],
                 const SizedBox(height: 12),
-                ToolsSetting(controller: controller),
+                PinSetting(controller: controller),
                 const SizedBox(height: 12),
                 const _CommandDataCard(),
                 if (kToolTabs.isNotEmpty) ...[

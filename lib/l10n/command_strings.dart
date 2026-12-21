@@ -41,6 +41,18 @@ abstract class CommandStrings {
   String get searchEmpty;
   String get searchEmptyHint;
 
+  /// 命令页「置顶手册」分区标题。
+  String get pinnedSheets;
+
+  /// 未置顶的其余手册分区标题。
+  String get otherSheets;
+
+  /// 「已置顶 1 / 3」。
+  String pinnedCount(int count, int limit);
+
+  /// 置顶已满时的提示，`{0}` 是当前上限。
+  String pinLimit(int limit);
+
   /// 详情页内的搜索框提示。
   String get detailSearchHint;
 
@@ -93,6 +105,14 @@ class _ZhHans extends CommandStrings {
   String get searchEmpty => '没有匹配的命令';
   @override
   String get searchEmptyHint => '换个关键词试试，比如 ping、curl、tcpdump、kubectl。';
+  @override
+  String get pinnedSheets => '置顶手册';
+  @override
+  String get otherSheets => '其他手册';
+  @override
+  String pinnedCount(int count, int limit) => '已置顶 $count / $limit';
+  @override
+  String pinLimit(int limit) => '最多只能置顶 $limit 部手册，可在设置里调整';
   @override
   String get detailSearchHint => '在本手册内搜索';
   @override
@@ -150,6 +170,14 @@ class _ZhHant extends CommandStrings {
   String get searchEmpty => '沒有符合的命令';
   @override
   String get searchEmptyHint => '換個關鍵詞試試，例如 ping、curl、tcpdump、kubectl。';
+  @override
+  String get pinnedSheets => '置頂手冊';
+  @override
+  String get otherSheets => '其他手冊';
+  @override
+  String pinnedCount(int count, int limit) => '已置頂 $count / $limit';
+  @override
+  String pinLimit(int limit) => '最多只能置頂 $limit 部手冊，可在設定裡調整';
   @override
   String get detailSearchHint => '在本手冊內搜尋';
   @override
@@ -211,6 +239,15 @@ class _En extends CommandStrings {
   String get searchEmptyHint =>
       'Try another keyword, such as ping, curl, tcpdump, kubectl.';
   @override
+  String get pinnedSheets => 'Pinned handbooks';
+  @override
+  String get otherSheets => 'Other handbooks';
+  @override
+  String pinnedCount(int count, int limit) => 'Pinned $count / $limit';
+  @override
+  String pinLimit(int limit) =>
+      'You can pin at most $limit handbooks; change it in Settings';
+  @override
   String get detailSearchHint => 'Search in this handbook';
   @override
   String get detailEmpty => 'No matching command here';
@@ -269,6 +306,14 @@ class _Ja extends CommandStrings {
   String get searchEmpty => '一致するコマンドがありません';
   @override
   String get searchEmptyHint => 'ping、curl、tcpdump、kubectl など別のキーワードを試してください。';
+  @override
+  String get pinnedSheets => 'ピン留めしたマニュアル';
+  @override
+  String get otherSheets => 'その他のマニュアル';
+  @override
+  String pinnedCount(int count, int limit) => 'ピン留め $count / $limit';
+  @override
+  String pinLimit(int limit) => 'ピン留めできるマニュアルは $limit 冊までです（設定で変更できます）';
   @override
   String get detailSearchHint => 'このマニュアル内を検索';
   @override
@@ -330,6 +375,15 @@ class _Es extends CommandStrings {
   @override
   String get searchEmptyHint =>
       'Prueba otra palabra clave, como ping, curl, tcpdump o kubectl.';
+  @override
+  String get pinnedSheets => 'Manuales fijados';
+  @override
+  String get otherSheets => 'Otros manuales';
+  @override
+  String pinnedCount(int count, int limit) => 'Fijados $count / $limit';
+  @override
+  String pinLimit(int limit) =>
+      'Solo puedes fijar $limit manuales; cámbialo en Ajustes';
   @override
   String get detailSearchHint => 'Buscar en este manual';
   @override

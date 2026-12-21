@@ -49,19 +49,20 @@ class SettingsController extends ChangeNotifier {
   static const String _themeKey = 'theme_mode';
   static const String _languageKey = 'language';
   static const String _pinnedToolsKey = 'pinned_tools';
+  static const String _pinnedCommandsKey = 'pinned_commands';
   static const String _pinnedLimitKey = 'pinned_limit';
   static const String _closeToTrayKey = 'close_to_tray';
 
   /// 工具默认 tab 的键后缀，完整键如 `vlan.tab`。
   static const String _tabSuffix = '.tab';
 
-  /// 置顶工具数量下限。
+  /// 置顶数量下限（工具与命令手册各自独立计数）。
   static const int minPinnedTools = 2;
 
-  /// 置顶工具数量上限。
+  /// 置顶数量上限（工具与命令手册各自独立计数）。
   static const int maxPinnedTools = 5;
 
-  /// 默认最多置顶几个工具。
+  /// 默认最多置顶几个工具或命令手册。
   static const int defaultPinnedTools = 3;
 
   /// 置顶数量可选的值（设置页下拉框用）。
@@ -84,7 +85,10 @@ class SettingsController extends ChangeNotifier {
   /// 置顶的工具 id，显示在工具页最前面；顺序不影响展示（按工具表顺序）。
   final List<String> pinnedTools = <String>[];
 
-  /// 最多能置顶几个工具，取值 2 ~ 5，默认 3，可在设置页调整。
+  /// 置顶的命令手册 slug，显示在命令页最前面；顺序不影响展示（按手册顺序）。
+  final List<String> pinnedCommands = <String>[];
+
+  /// 工具与命令手册各自最多能置顶几个，取值 2 ~ 5，默认 3，可在设置页调整。
   int pinnedLimit = defaultPinnedTools;
 
   /// 点窗口关闭按钮时是否收进系统托盘（只有 Windows 桌面版用得到），默认开。
@@ -121,14 +125,21 @@ class SettingsController extends ChangeNotifier {
     }
     final storedPinned = values[_pinnedToolsKey];
     if (storedPinned != null) {
-      final ids = <String>[
-        for (final id in storedPinned.split(','))
-          if (id.trim().isNotEmpty) id.trim(),
-      ];
+      final ids = _parsePinned(storedPinned);
       if (!listEquals(ids, pinnedTools)) {
         pinnedTools
           ..clear()
           ..addAll(ids);
+        changed = true;
+      }
+    }
+    final storedPinnedCommands = values[_pinnedCommandsKey];
+    if (storedPinnedCommands != null) {
+      final slugs = _parsePinned(storedPinnedCommands);
+      if (!listEquals(slugs, pinnedCommands)) {
+        pinnedCommands
+          ..clear()
+          ..addAll(slugs);
         changed = true;
       }
     }
@@ -163,6 +174,11 @@ class SettingsController extends ChangeNotifier {
     // 数量上限调小后，多出来的置顶项直接丢掉，避免界面上看不到也取消不掉
     if (pinnedTools.length > pinnedLimit) {
       pinnedTools.removeRange(pinnedLimit, pinnedTools.length);
+      changed = true;
+    }
+    if (pinnedCommands.length > pinnedLimit) {
+      pinnedCommands.removeRange(pinnedLimit, pinnedCommands.length);
+      changed = true;
     }
     for (final entry in values.entries) {
       if (!entry.key.startsWith(_draftPrefix)) continue;
@@ -250,18 +266,53 @@ class SettingsController extends ChangeNotifier {
     return true;
   }
 
-  /// 调整最多能置顶几个工具（超出 2 ~ 5 的值会被夹回范围内）。
+  /// 某个命令手册是否已置顶（slug 即稳定标识）。
+  bool isCommandPinned(String slug) => pinnedCommands.contains(slug);
+
+  /// 置顶 / 取消置顶某部命令手册；上限与工具各自独立计数。
+  ///
+  /// 置顶数已达上限时不再添加，返回 false 让调用方提示用户；
+  /// 取消置顶总是成功。
+  Future<bool> togglePinnedCommand(String slug) async {
+    if (pinnedCommands.remove(slug)) {
+      notifyListeners();
+      await _store.write(_pinnedCommandsKey, pinnedCommands.join(','));
+      return true;
+    }
+    if (pinnedCommands.length >= pinnedLimit) return false;
+    pinnedCommands.add(slug);
+    notifyListeners();
+    await _store.write(_pinnedCommandsKey, pinnedCommands.join(','));
+    return true;
+  }
+
+  /// 调整最多能置顶几个工具 / 命令手册（超出 2 ~ 5 的值会被夹回范围内）。
   Future<void> setPinnedLimit(int limit) async {
     final next = limit.clamp(minPinnedTools, maxPinnedTools);
     if (next == pinnedLimit) return;
     pinnedLimit = next;
     // 上限调小：从末尾丢掉多出来的置顶项
-    final trimmed = pinnedTools.length > next;
-    if (trimmed) pinnedTools.removeRange(next, pinnedTools.length);
+    final trimmedTools = pinnedTools.length > next;
+    if (trimmedTools) pinnedTools.removeRange(next, pinnedTools.length);
+    final trimmedCommands = pinnedCommands.length > next;
+    if (trimmedCommands) {
+      pinnedCommands.removeRange(next, pinnedCommands.length);
+    }
     notifyListeners();
     await _store.write(_pinnedLimitKey, '$next');
-    if (trimmed) await _store.write(_pinnedToolsKey, pinnedTools.join(','));
+    if (trimmedTools) {
+      await _store.write(_pinnedToolsKey, pinnedTools.join(','));
+    }
+    if (trimmedCommands) {
+      await _store.write(_pinnedCommandsKey, pinnedCommands.join(','));
+    }
   }
+
+  /// 把逗号分隔的置顶记录拆回列表，忽略空白项并去掉首尾空格。
+  static List<String> _parsePinned(String stored) => <String>[
+    for (final item in stored.split(','))
+      if (item.trim().isNotEmpty) item.trim(),
+  ];
 
   /// 某个工具上次填的输入（字段 → 值），没存过时为空表。
   Map<String, String> toolDraftOf(String toolId) =>

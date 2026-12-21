@@ -58,7 +58,7 @@ abstract class AppStrings {
   /// 置顶已满时的提示，`{0}` 是当前上限。
   String toolPinLimit(int limit);
 
-  /// 设置页「置顶工具」卡片标题。
+  /// 设置页「置顶设置」卡片标题。
   String get settingsPinned;
 
   /// 设置页「置顶数量」下拉框标签。
@@ -148,11 +148,12 @@ class _ZhHansStrings extends AppStrings {
   @override
   String toolPinLimit(int limit) => '最多只能置顶 $limit 个工具，可在设置里调整';
   @override
-  String get settingsPinned => '置顶工具';
+  String get settingsPinned => '置顶设置';
   @override
   String get settingsPinnedLimit => '置顶数量';
   @override
-  String get settingsPinnedHint => '点工具卡片右上角的图钉即可置顶或取消，置顶的工具排在工具页最前面。';
+  String get settingsPinnedHint =>
+      '点工具或命令手册卡片右上角的图钉即可置顶或取消，置顶项排在各自页面最前面；上限由上面的数量决定。';
   @override
   String pinnedCount(int count, int limit) => '已置顶 $count / $limit';
   @override
@@ -248,11 +249,12 @@ class _ZhHantStrings extends AppStrings {
   @override
   String toolPinLimit(int limit) => '最多只能置頂 $limit 個工具，可在設定裡調整';
   @override
-  String get settingsPinned => '置頂工具';
+  String get settingsPinned => '置頂設定';
   @override
   String get settingsPinnedLimit => '置頂數量';
   @override
-  String get settingsPinnedHint => '點工具卡片右上角的圖釘即可置頂或取消，置頂的工具排在工具頁最前面。';
+  String get settingsPinnedHint =>
+      '點工具或命令手冊卡片右上角的圖釘即可置頂或取消，置頂項排在各自頁面最前面；上限由上面的數量決定。';
   @override
   String pinnedCount(int count, int limit) => '已置頂 $count / $limit';
   @override
@@ -351,13 +353,14 @@ class _EnStrings extends AppStrings {
   String toolPinLimit(int limit) =>
       'You can pin at most $limit tools; change it in Settings';
   @override
-  String get settingsPinned => 'Pinned tools';
+  String get settingsPinned => 'Pin settings';
   @override
   String get settingsPinnedLimit => 'Pin limit';
   @override
   String get settingsPinnedHint =>
-      'Tap the pin at the top-right of a tool card to pin or unpin it. '
-      'Pinned tools come first on the Tools page.';
+      'Tap the pin at the top-right of a tool or command handbook card to pin '
+      'or unpin it. Pinned items come first on their page; the limit above '
+      'applies to tools and handbooks separately.';
   @override
   String pinnedCount(int count, int limit) => 'Pinned $count / $limit';
   @override
@@ -457,12 +460,12 @@ class _JaStrings extends AppStrings {
   @override
   String toolPinLimit(int limit) => 'ピン留めできるのは $limit 個までです（設定で変更できます）';
   @override
-  String get settingsPinned => 'ピン留めしたツール';
+  String get settingsPinned => 'ピン留め設定';
   @override
   String get settingsPinnedLimit => 'ピン留めの上限';
   @override
   String get settingsPinnedHint =>
-      'ツールカード右上のピンを押すとピン留め／解除できます。ピン留めしたツールはツールページの先頭に並びます。';
+      'ツールまたはコマンドマニュアルのカード右上のピンを押すとピン留め／解除できます。ピン留めした項目はそれぞれのページの先頭に並び、上限は上の数量が適用されます。';
   @override
   String pinnedCount(int count, int limit) => 'ピン留め $count / $limit';
   @override
@@ -561,13 +564,15 @@ class _EsStrings extends AppStrings {
   String toolPinLimit(int limit) =>
       'Solo puedes fijar $limit herramientas; cámbialo en Ajustes';
   @override
-  String get settingsPinned => 'Herramientas fijadas';
+  String get settingsPinned => 'Elementos fijados';
   @override
-  String get settingsPinnedLimit => 'Límite de fijadas';
+  String get settingsPinnedLimit => 'Límite de fijados';
   @override
   String get settingsPinnedHint =>
-      'Pulsa la chincheta de la esquina de una tarjeta para fijarla o quitarla. '
-      'Las fijadas aparecen primero.';
+      'Pulsa la chincheta de la esquina de una tarjeta de herramienta o manual '
+      'de comandos para fijarla o quitarla. Los elementos fijados aparecen '
+      'primero en su página; el límite de arriba se aplica por separado a '
+      'herramientas y manuales.';
   @override
   String pinnedCount(int count, int limit) => 'Fijadas $count / $limit';
   @override

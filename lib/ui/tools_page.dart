@@ -8,6 +8,7 @@ import 'tools/tool_catalog.dart';
 import 'tools/tool_category.dart';
 import 'tools/tool_info.dart';
 import 'widgets/filter_bar.dart';
+import 'widgets/pin_button.dart';
 
 /// 「工具」页：以应用商店的风格列出内置小工具，点开即可使用。
 ///
@@ -103,6 +104,7 @@ class _ToolsBodyState extends State<_ToolsBody> {
   Widget build(BuildContext context) {
     final settings = currentSettings;
     final pinnedIds = settings?.pinnedTools ?? const <String>[];
+    final pinnedSet = pinnedIds.toSet();
     final limit =
         settings?.pinnedLimit ?? SettingsController.defaultPinnedTools;
 
@@ -137,7 +139,7 @@ class _ToolsBodyState extends State<_ToolsBody> {
                         : toolCategoryName(_category!),
                     trailing: t.toolsCount(matched.length),
                   ),
-                  _grid(matched, pinned: false, onTogglePin: _togglePin),
+                  _grid(matched, pinnedIds: pinnedSet, onTogglePin: _togglePin),
                 ],
               ] else ...[
                 if (showPinned) ...[
@@ -146,7 +148,7 @@ class _ToolsBodyState extends State<_ToolsBody> {
                     title: t.toolsPinned,
                     trailing: t.pinnedCount(pinned.length, limit),
                   ),
-                  _grid(pinned, pinned: true, onTogglePin: _togglePin),
+                  _grid(pinned, pinnedIds: pinnedSet, onTogglePin: _togglePin),
                 ],
                 for (final category in ToolCategory.values)
                   if (grouped.any((tool) => tool.category == category)) ...[
@@ -164,7 +166,7 @@ class _ToolsBodyState extends State<_ToolsBody> {
                         for (final tool in grouped)
                           if (tool.category == category) tool,
                       ],
-                      pinned: false,
+                      pinnedIds: const <String>{},
                       onTogglePin: _togglePin,
                     ),
                   ],
@@ -268,7 +270,7 @@ class _ToolsBodyState extends State<_ToolsBody> {
 
   Widget _grid(
     List<ToolInfo> tools, {
-    required bool pinned,
+    required Set<String> pinnedIds,
     required Future<void> Function(BuildContext, ToolInfo) onTogglePin,
   }) {
     return SliverPadding(
@@ -287,7 +289,7 @@ class _ToolsBodyState extends State<_ToolsBody> {
           final tool = tools[index];
           return _ToolCard(
             tool: tool,
-            pinned: pinned,
+            pinned: pinnedIds.contains(tool.id),
             onTogglePin: () => onTogglePin(context, tool),
           );
         },
@@ -628,7 +630,7 @@ class _ToolCard extends StatelessWidget {
           Positioned(
             top: 2,
             right: 2,
-            child: _PinButton(
+            child: PinButton(
               key: Key('tool-pin-${tool.id}'),
               pinned: pinned,
               tooltip: pinned ? t.toolUnpin : t.toolPin,
@@ -636,46 +638,6 @@ class _ToolCard extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// 卡片右上角的图钉：点一下置顶，再点一下取消。
-class _PinButton extends StatelessWidget {
-  const _PinButton({
-    super.key,
-    required this.pinned,
-    required this.tooltip,
-    required this.onPressed,
-  });
-
-  final bool pinned;
-  final String tooltip;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = pinned ? AppColors.primary : AppColors.textSecondary;
-    return Tooltip(
-      message: tooltip,
-      child: Material(
-        color: pinned
-            ? AppColors.primary.withValues(alpha: 0.14)
-            : Colors.transparent,
-        shape: const CircleBorder(),
-        child: InkWell(
-          customBorder: const CircleBorder(),
-          onTap: onPressed,
-          child: Padding(
-            padding: const EdgeInsets.all(5),
-            child: Icon(
-              pinned ? Icons.push_pin : Icons.push_pin_outlined,
-              size: 14,
-              color: color,
-            ),
-          ),
-        ),
       ),
     );
   }
