@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
@@ -5,6 +7,7 @@ import '../../theme/app_theme.dart';
 /// 卡片右上角的置顶图钉：点一下置顶，再点一下取消。
 ///
 /// 工具页与命令页共用，置顶时用实心图钉与主题色，未置顶时用空心图钉。
+/// 图钉统一向右倾斜 30 度展示。
 class PinButton extends StatelessWidget {
   const PinButton({
     super.key,
@@ -36,10 +39,13 @@ class PinButton extends StatelessWidget {
           onTap: onPressed,
           child: Padding(
             padding: const EdgeInsets.all(5),
-            child: Icon(
-              pinned ? Icons.push_pin : Icons.push_pin_outlined,
-              size: 14,
-              color: color,
+            child: Transform.rotate(
+              angle: 30 * math.pi / 180,
+              child: Icon(
+                pinned ? Icons.push_pin : Icons.push_pin_outlined,
+                size: 14,
+                color: color,
+              ),
             ),
           ),
         ),
