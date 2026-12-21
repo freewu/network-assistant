@@ -36,13 +36,13 @@
 
 ## 下载
 
-**v1.1.0** 的五平台安装包已发布在 [GitHub Releases](https://github.com/freewu/network-assistant/releases/tag/v1.1.0)：
+**v1.2.0** 的五平台安装包已发布在 [GitHub Releases](https://github.com/freewu/network-assistant/releases/tag/v1.2.0)：
 
-- [Windows x64（zip）](https://github.com/freewu/network-assistant/releases/download/v1.1.0/network-assistant-v1.1.0-windows-x64.zip)
-- [Linux x64（tar.gz）](https://github.com/freewu/network-assistant/releases/download/v1.1.0/network-assistant-v1.1.0-linux-x64.tar.gz)
-- [macOS（zip）](https://github.com/freewu/network-assistant/releases/download/v1.1.0/network-assistant-v1.1.0-macos.zip)
-- [iOS（未签名，zip）](https://github.com/freewu/network-assistant/releases/download/v1.1.0/network-assistant-v1.1.0-ios-unsigned.zip)
-- [Android（APK）](https://github.com/freewu/network-assistant/releases/download/v1.1.0/network-assistant-v1.1.0-android.apk)
+- [Windows x64（zip）](https://github.com/freewu/network-assistant/releases/download/v1.2.0/network-assistant-v1.2.0-windows-x64.zip)
+- [Linux x64（tar.gz）](https://github.com/freewu/network-assistant/releases/download/v1.2.0/network-assistant-v1.2.0-linux-x64.tar.gz)
+- [macOS（zip）](https://github.com/freewu/network-assistant/releases/download/v1.2.0/network-assistant-v1.2.0-macos.zip)
+- [iOS（未签名，zip）](https://github.com/freewu/network-assistant/releases/download/v1.2.0/network-assistant-v1.2.0-ios-unsigned.zip)
+- [Android（APK）](https://github.com/freewu/network-assistant/releases/download/v1.2.0/network-assistant-v1.2.0-android.apk)
 
 ## 命令（离线速查）
 
@@ -168,7 +168,7 @@
 - 工具默认值：逐条设置 5 个带 tab 工具的默认标签页。
 - 系统托盘（仅 Windows 桌面版）：开启「关闭窗口时最小化到托盘」后，点关闭按钮只是收进托盘，程序继续在后台运行；托盘图标与自绘右键菜单配色跟随浅色 / 深色展示模式，单击恢复窗口，右键菜单带图标，可显示 / 隐藏、切换语言与展示模式或退出。
 - 命令数据：展示内置速查库的手册 / 命令数量、生成日期与数据来源。
-- 关于：版本与开源地址（一键复制）；桌面版窗口标题后附版本号（如「网工助手 1.1.0」）。
+- 关于：版本与开源地址（一键复制）；桌面版窗口标题后附版本号（如「网工助手 1.2.0」）。
 - 设置只存在本机：Windows 在 `%APPDATA%\network-assistant\settings.json`，其他平台在 `~/.config/network-assistant/settings.json`。
 
 ## 开发

@@ -9,7 +9,7 @@
 
 namespace {
 
-// 窗口标题：应用名后面跟上版本号（1.1.0，与设置页展示的一致，不带构建号）。
+// 窗口标题：应用名后面跟上版本号（1.2.0，与设置页展示的一致，不带构建号）。
 std::wstring WindowTitle() {
   std::wstring title = L"\u7F51\u5DE5\u52A9\u624B";
 #if defined(FLUTTER_VERSION_MAJOR) && defined(FLUTTER_VERSION_MINOR) && \

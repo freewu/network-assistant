@@ -89,23 +89,23 @@
 1. **汇总本版本 Release 说明**：把这次版本开发的全部内容整理成中文 Release 内容，按「新增 / 改进 / 修复 / 数据更新」分点列出（突出新增工具、命令手册与重要修复），写成临时文件或变量，不要提交进仓库。
 2. **提交并推送版本改动**后，打 tag 并推送，触发 `.github/workflows/release.yml` 构建五平台：
    ```bash
-   git tag v1.1.0
-   git push origin v1.1.0
+   git tag v1.2.0
+   git push origin v1.2.0
    ```
    tag 格式为 `v<主>.<次>.<修订>`，必须与 `pubspec.yaml` 的版本号一致。
 3. **写入 GitHub Release 内容**：在五平台构建完成前（避免 release job 先用自动生成的说明创建）用汇总好的说明创建 Release；若已存在则更新说明：
    ```bash
-   gh release create v1.1.0 --title "Release v1.1.0" \
+   gh release create v1.2.0 --title "Release v1.2.0" \
      --notes-file <说明文件> --verify-tag \
-     || gh release edit v1.1.0 --title "Release v1.1.0" --notes-file <说明文件>
+     || gh release edit v1.2.0 --title "Release v1.2.0" --notes-file <说明文件>
    ```
    已有 Release 时 workflow 只上传产物、不覆盖说明。
-4. **确认五平台产物**：用 `gh run list --workflow=release.yml` / `gh run watch <run-id>` 等到 Action 完成，再用 `gh release view v1.1.0` 确认已上传：
-   - `network-assistant-v1.1.0-windows-x64.zip`
-   - `network-assistant-v1.1.0-linux-x64.tar.gz`
-   - `network-assistant-v1.1.0-macos.zip`
-   - `network-assistant-v1.1.0-ios-unsigned.zip`（未签名 iOS 包）
-   - `network-assistant-v1.1.0-android.apk`
+4. **确认五平台产物**：用 `gh run list --workflow=release.yml` / `gh run watch <run-id>` 等到 Action 完成，再用 `gh release view v1.2.0` 确认已上传：
+   - `network-assistant-v1.2.0-windows-x64.zip`
+   - `network-assistant-v1.2.0-linux-x64.tar.gz`
+   - `network-assistant-v1.2.0-macos.zip`
+   - `network-assistant-v1.2.0-ios-unsigned.zip`（未签名 iOS 包）
+   - `network-assistant-v1.2.0-android.apk`
 5. 发布失败时保留 tag 与 Release 说明并明确告知用户失败阶段；**禁止**删除 tag 或 `git push --force`。
 
 ## 代码约定

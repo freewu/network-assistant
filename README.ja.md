@@ -36,13 +36,13 @@
 
 ## ダウンロード
 
-**v1.1.0** の 5 プラットフォーム向けパッケージは [GitHub Releases](https://github.com/freewu/network-assistant/releases/tag/v1.1.0) で公開中です：
+**v1.2.0** の 5 プラットフォーム向けパッケージは [GitHub Releases](https://github.com/freewu/network-assistant/releases/tag/v1.2.0) で公開中です：
 
-- [Windows x64（zip）](https://github.com/freewu/network-assistant/releases/download/v1.1.0/network-assistant-v1.1.0-windows-x64.zip)
-- [Linux x64（tar.gz）](https://github.com/freewu/network-assistant/releases/download/v1.1.0/network-assistant-v1.1.0-linux-x64.tar.gz)
-- [macOS（zip）](https://github.com/freewu/network-assistant/releases/download/v1.1.0/network-assistant-v1.1.0-macos.zip)
-- [iOS（未署名・zip）](https://github.com/freewu/network-assistant/releases/download/v1.1.0/network-assistant-v1.1.0-ios-unsigned.zip)
-- [Android（APK）](https://github.com/freewu/network-assistant/releases/download/v1.1.0/network-assistant-v1.1.0-android.apk)
+- [Windows x64（zip）](https://github.com/freewu/network-assistant/releases/download/v1.2.0/network-assistant-v1.2.0-windows-x64.zip)
+- [Linux x64（tar.gz）](https://github.com/freewu/network-assistant/releases/download/v1.2.0/network-assistant-v1.2.0-linux-x64.tar.gz)
+- [macOS（zip）](https://github.com/freewu/network-assistant/releases/download/v1.2.0/network-assistant-v1.2.0-macos.zip)
+- [iOS（未署名・zip）](https://github.com/freewu/network-assistant/releases/download/v1.2.0/network-assistant-v1.2.0-ios-unsigned.zip)
+- [Android（APK）](https://github.com/freewu/network-assistant/releases/download/v1.2.0/network-assistant-v1.2.0-android.apk)
 
 ## コマンド（オフライン早見表）
 
@@ -168,7 +168,7 @@
 - ツールの既定値：タブ付き 5 ツールの既定タブを個別に設定。
 - システムトレイ（Windows デスクトップ版のみ）：「閉じるときにトレイへ最小化」を有効にすると、閉じるボタンでトレイに格納され、アプリはバックグラウンドで動作を続けます。トレイアイコンと独自描画の右クリックメニューはライト / ダーク表示モードに連動し、シングルクリックでウィンドウを復元。メニューはアイコン付きで、表示 / 非表示、言語と表示モードの切り替え、終了ができます。
 - コマンドデータ：内蔵早見表の冊子数 / コマンド数、生成日、データ出典を表示。
-- アプリについて：バージョンとリポジトリ URL（ワンクリックコピー）。デスクトップ版のウィンドウタイトルにはバージョン番号が付きます（例：「ネットワーク助手 1.1.0」）。
+- アプリについて：バージョンとリポジトリ URL（ワンクリックコピー）。デスクトップ版のウィンドウタイトルにはバージョン番号が付きます（例：「ネットワーク助手 1.2.0」）。
 - 設定はこの端末にのみ保存されます：Windows は `%APPDATA%\network-assistant\settings.json`、その他は `~/.config/network-assistant/settings.json`。
 
 ## 開発

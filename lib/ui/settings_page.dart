@@ -18,7 +18,7 @@ import 'widgets/settings_card.dart';
 const String kRepositoryUrl = 'https://github.com/freewu/network-assistant';
 
 /// 应用版本号，与 pubspec.yaml 的 version 保持一致。
-const String kAppVersion = '1.1.0';
+const String kAppVersion = '1.2.0';
 
 /// 「设置」页：主题模式（跟随系统 / 浅色 / 深色）、界面语言、
 /// 置顶数量（工具与命令手册），以及带 tab 的工具的默认标签页。

@@ -36,13 +36,13 @@ Do subnetting, VLAN planning, CIDR overlap checks, DHCP pools, device config gen
 
 ## Download
 
-Version **v1.1.0** packages for all five platforms are published on [GitHub Releases](https://github.com/freewu/network-assistant/releases/tag/v1.1.0):
+Version **v1.2.0** packages for all five platforms are published on [GitHub Releases](https://github.com/freewu/network-assistant/releases/tag/v1.2.0):
 
-- [Windows x64 (zip)](https://github.com/freewu/network-assistant/releases/download/v1.1.0/network-assistant-v1.1.0-windows-x64.zip)
-- [Linux x64 (tar.gz)](https://github.com/freewu/network-assistant/releases/download/v1.1.0/network-assistant-v1.1.0-linux-x64.tar.gz)
-- [macOS (zip)](https://github.com/freewu/network-assistant/releases/download/v1.1.0/network-assistant-v1.1.0-macos.zip)
-- [iOS (unsigned, zip)](https://github.com/freewu/network-assistant/releases/download/v1.1.0/network-assistant-v1.1.0-ios-unsigned.zip)
-- [Android (APK)](https://github.com/freewu/network-assistant/releases/download/v1.1.0/network-assistant-v1.1.0-android.apk)
+- [Windows x64 (zip)](https://github.com/freewu/network-assistant/releases/download/v1.2.0/network-assistant-v1.2.0-windows-x64.zip)
+- [Linux x64 (tar.gz)](https://github.com/freewu/network-assistant/releases/download/v1.2.0/network-assistant-v1.2.0-linux-x64.tar.gz)
+- [macOS (zip)](https://github.com/freewu/network-assistant/releases/download/v1.2.0/network-assistant-v1.2.0-macos.zip)
+- [iOS (unsigned, zip)](https://github.com/freewu/network-assistant/releases/download/v1.2.0/network-assistant-v1.2.0-ios-unsigned.zip)
+- [Android (APK)](https://github.com/freewu/network-assistant/releases/download/v1.2.0/network-assistant-v1.2.0-android.apk)
 
 ## Commands (offline reference)
 
@@ -168,7 +168,7 @@ The **Tools** tab presents all 57 tools as an app list — open one and use it r
 - Tool defaults: per-tool default tab for the five tabbed tools.
 - System tray (Windows desktop only): enable “Minimize to tray on close” so the close button hides the window to the tray while the app keeps running; the tray icon and owner-drawn context menu follow the light / dark display mode, a single click restores the window, and the menu offers show / hide, language and display-mode switching, and quit.
 - Command data: sheet / command counts, generation date and data source.
-- About: version and repository link (one-click copy); desktop window titles append the version (e.g. “Network Assistant 1.1.0”).
+- About: version and repository link (one-click copy); desktop window titles append the version (e.g. “Network Assistant 1.2.0”).
 - Settings are stored on this device only: `%APPDATA%\network-assistant\settings.json` on Windows, `~/.config/network-assistant/settings.json` elsewhere.
 
 ## Development
