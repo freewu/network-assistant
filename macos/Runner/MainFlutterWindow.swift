@@ -12,7 +12,7 @@ class MainFlutterWindow: NSWindow {
 
     super.awakeFromNib()
 
-    // 窗口标题后附上版本号，例如「网工助手 1.0.0」。
+    // 窗口标题后附上版本号，例如「网工助手 1.1.0」。
     if let version = Bundle.main.object(
       forInfoDictionaryKey: "CFBundleShortVersionString"
     ) as? String, !version.isEmpty {
