@@ -27,6 +27,7 @@ void main() {
       themeMode: 'dark',
       themeModes: const ['跟随系统', '浅色', '深色'],
       themeModeCodes: const ['system', 'light', 'dark'],
+      isDark: true,
     );
 
     expect(captured?.method, 'init');
@@ -37,5 +38,24 @@ void main() {
     expect(args['themeMode'], 'dark');
     expect(args['themeModes'], ['跟随系统', '浅色', '深色']);
     expect(args['themeModeCodes'], ['system', 'light', 'dark']);
+    expect(args['isDark'], isTrue);
+
+    // 浅色展示模式会把解析后的明暗一起通知原生侧切换托盘图标。
+    captured = null;
+    await initTray(
+      labels: const ['显示主窗口', '隐藏到托盘', '关闭时最小化到托盘', '退出', '语言', '展示模式'],
+      closeToTray: false,
+      language: 'zh-Hans',
+      languages: const ['简体中文', 'English'],
+      languageCodes: const ['zh-Hans', 'en'],
+      themeMode: 'light',
+      themeModes: const ['跟随系统', '浅色', '深色'],
+      themeModeCodes: const ['system', 'light', 'dark'],
+      isDark: false,
+    );
+    final lightArgs = captured!.arguments as Map<Object?, Object?>;
+    expect(lightArgs['themeMode'], 'light');
+    expect(lightArgs['isDark'], isFalse);
+    expect(lightArgs['closeToTray'], isFalse);
   });
 }

@@ -20,7 +20,7 @@
   文件系统配额估算、RAID 容量计算器、lsblk 解析器、sshd_config 生成器、nginx 配置生成器、
   htpasswd 生成、tc 流量控制规则、iptables 规则、SSH 密钥生成器。
 - **工具范围**：只做网络工程相关的计算；健康、理财、社保等无关工具不要加进来。
-- 应用图标来源是根目录的 `logo.jpg`（五平台共用），由 `just icons` 整张等比缩放生成；iOS / macOS 用不透明 RGB 方形满幅图，Windows / Linux / Android / iOS / macOS 均由脚本一并写出。
+- 应用图标来源是根目录的 `logo.jpg`（五平台共用，Windows 另出浅 / 深色托盘图标），由 `just icons` 整张等比缩放生成；iOS / macOS 用不透明 RGB 方形满幅图，Windows / Linux / Android / iOS / macOS 均由脚本一并写出。
 - 网络计算全部写在 `lib/core/`（纯 Dart，不依赖 Flutter，可单独单测）：`ipv4.dart`、`ipv6.dart`、
   `number_format.dart`、`template.dart`（`fill` 占位符）。
 - **命令速查**：数据源是 `assets/db/commands.json`（`tool/export_commands.py` 从速查库筛选导出，34 部 / 7 分类 / 4589 条），
@@ -29,7 +29,9 @@
   `lib/l10n/command_strings.dart`。导航栏第一个 tab 即「命令」，内嵌 `Navigator` 打开详情页。
 - 联网能力在 `lib/services/`：`net_client.dart` / `net_probe.dart`（纯 `dart:io`）、`net_types.dart`
   （`NetReply` / `NetError`）、`json_util.dart`。工具页用 `NetToolStateMixin` + `ToolActionButton` + `NeedNetworkBadge`。
-- 系统托盘只在 Windows 桌面版有：原生实现在 `windows/runner/tray_icon.cpp`（托盘图标 + 右键菜单），
+- 系统托盘只在 Windows 桌面版有：原生实现在 `windows/runner/tray_icon.cpp`（托盘图标 + 右键菜单；
+  图标随浅色 / 深色展示模式切换，资源为 `tray_icon_light.ico` / `tray_icon_dark.ico`，菜单项用运行时
+  生成的 1bpp 位图配图标、背景 / 前景色跟随系统菜单明暗），
   `flutter_window.cpp` 负责拦 `WM_CLOSE` 收进托盘、并通过 `network_assistant/tray` 通道收发
   （menu 文案、语言 / 展示模式切换、开关状态、退出）；Dart 侧是 `lib/services/tray_service_io.dart`（非 Windows 为无操作实现），
   设置在 `SettingsController.closeToTray`。改 runner 的 C++ 源码注意 UTF-8 编码（`/utf-8` 编译项已加）。

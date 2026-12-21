@@ -3,6 +3,7 @@
 #include <flutter/standard_method_codec.h>
 #include <windows.h>
 
+#include <algorithm>
 #include <optional>
 #include <string>
 #include <vector>
@@ -88,6 +89,17 @@ std::string StringOf(const flutter::EncodableValue* value) {
   return text != nullptr ? *text : std::string();
 }
 
+// 按系统当前的小图标尺寸加载 RCDATA 图标，避免高分屏下直接拉伸糊掉。
+HICON LoadTrayIcon(int resource_id) {
+  const int width =
+      std::max(16, static_cast<int>(::GetSystemMetrics(SM_CXSMICON)));
+  const int height =
+      std::max(16, static_cast<int>(::GetSystemMetrics(SM_CYSMICON)));
+  return static_cast<HICON>(::LoadImageW(
+      ::GetModuleHandleW(nullptr), MAKEINTRESOURCEW(resource_id), IMAGE_ICON,
+      width, height, LR_DEFAULTCOLOR));
+}
+
 }  // namespace
 
 FlutterWindow::FlutterWindow(const flutter::DartProject& project)
@@ -140,10 +152,12 @@ bool FlutterWindow::OnCreate() {
           std::make_unique<flutter::EncodableValue>(code));
     }
   });
-  if (HICON icon = ::LoadIconW(::GetModuleHandle(nullptr),
-                               MAKEINTRESOURCEW(IDI_APP_ICON))) {
-    tray_->Add(icon, L"网工助手");
+  HICON dark_icon = LoadTrayIcon(IDI_TRAY_ICON_DARK);
+  HICON light_icon = LoadTrayIcon(IDI_TRAY_ICON_LIGHT);
+  if (dark_icon == nullptr && light_icon == nullptr) {
+    dark_icon = LoadTrayIcon(IDI_APP_ICON);
   }
+  tray_->Add(dark_icon, light_icon, L"网工助手");
 
   // Dart 侧通过这个通道改菜单文案、同步「关闭时最小化到托盘」、主动退出。
   tray_channel_ = std::make_unique<MethodChannel>(
@@ -192,6 +206,9 @@ void FlutterWindow::HandleTrayCall(const std::string& method,
       tray_->SetThemeMenu(WideListOf(FieldOf(*map, "themeModes")),
                           StringListOf(FieldOf(*map, "themeModeCodes")),
                           StringOf(FieldOf(*map, "themeMode")));
+      if (const auto* dark = std::get_if<bool>(FieldOf(*map, "isDark"))) {
+        tray_->SetDarkMode(*dark);
+      }
     }
     result->Success();
     return;

@@ -33,6 +33,7 @@ Future<void> initTray({
   required String themeMode,
   required List<String> themeModes,
   required List<String> themeModeCodes,
+  required bool isDark,
 }) async {
   if (!traySupported) return;
   try {
@@ -45,6 +46,7 @@ Future<void> initTray({
       'themeMode': themeMode,
       'themeModes': themeModes,
       'themeModeCodes': themeModeCodes,
+      'isDark': isDark,
     });
     _channel.setMethodCallHandler((call) async {
       final arguments = call.arguments;

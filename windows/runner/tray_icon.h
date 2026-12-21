@@ -3,6 +3,7 @@
 
 #include <windows.h>
 
+#include <array>
 #include <functional>
 #include <string>
 #include <vector>
@@ -19,11 +20,15 @@ class TrayIcon {
   explicit TrayIcon(HWND window);
   ~TrayIcon();
 
-  // 添加托盘图标；|icon| 为空时退回系统默认图标。
-  bool Add(HICON icon, const std::wstring& tooltip);
+  // 添加托盘图标：|dark_icon| / |light_icon| 对应深色 / 浅色展示模式，
+  // 两个都为空时退回系统默认图标。
+  bool Add(HICON dark_icon, HICON light_icon, const std::wstring& tooltip);
 
   // 移除托盘图标。
   void Remove();
+
+  // 按设置里的展示模式切换托盘图标（system 模式由 Dart 算好明暗再传进来）。
+  void SetDarkMode(bool dark);
 
   // 处理托盘回调消息（|lparam| 是鼠标事件）。
   void HandleCallback(LPARAM lparam);
@@ -71,13 +76,28 @@ class TrayIcon {
   void Quit();
 
  private:
+  static constexpr size_t kMenuIconCount = 6;
+
   void ShowMenu();
   void ShowBalloonOnce();
+  void UpdateIcon();
+  void EnsureMenuIcons();
+  void DestroyMenuIcons();
+  HICON CurrentIcon() const;
 
   HWND window_;  // 主窗口，托盘消息的接收者，不持有
   bool added_ = false;
   bool balloon_shown_ = false;
   bool close_to_tray_ = true;
+
+  // 托盘图标（由 FlutterWindow 用 LoadImageW 加载，归本对象释放）。
+  HICON dark_icon_ = nullptr;
+  HICON light_icon_ = nullptr;
+  bool is_dark_ = true;
+
+  // 托盘菜单项图标（1bpp 位图，背景 / 前景色跟随系统菜单明暗）。
+  std::array<HBITMAP, kMenuIconCount> menu_icons_{};
+  COLORREF menu_color_ = 0;
 
   std::wstring show_label_ = L"显示主窗口";
   std::wstring hide_label_ = L"隐藏到托盘";

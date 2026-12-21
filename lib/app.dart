@@ -95,6 +95,9 @@ class _NetworkAssistantAppState extends State<NetworkAssistantApp>
   /// （仅 Windows 生效）。
   void _syncTray() {
     if (!traySupported) return;
+    final palette = _settings.paletteFor(
+      WidgetsBinding.instance.platformDispatcher.platformBrightness,
+    );
     initTray(
       labels: [
         t.trayShow,
@@ -113,6 +116,7 @@ class _NetworkAssistantAppState extends State<NetworkAssistantApp>
       themeMode: _settings.themeMode.code,
       themeModes: [t.themeSystem, t.themeLight, t.themeDark],
       themeModeCodes: [for (final mode in AppThemeMode.values) mode.code],
+      isDark: palette.isDark,
     );
   }
 

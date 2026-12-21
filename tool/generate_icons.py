@@ -8,7 +8,7 @@
 源图只有一份：logo.jpg，五个发布平台（Windows / Linux / macOS / iOS / Android）共用。
 
 覆盖平台：
-    windows/  windows/runner/resources/app_icon.ico（多尺寸）
+    windows/  windows/runner/resources/app_icon.ico（多尺寸）+ 托盘浅色 / 深色图标
     linux/    linux/runner/resources/app_icon.png（窗口图标与桌面入口用）
     macos/    Assets.xcassets/AppIcon.appiconset/app_icon_*.png（16 ~ 1024）
     ios/      Assets.xcassets/AppIcon.appiconset/Icon-App-*.png（20 ~ 1024）
@@ -31,6 +31,7 @@
 from __future__ import annotations
 
 import argparse
+import colorsys
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -64,6 +65,8 @@ ANDROID_LEGACY = {
 ANDROID_FOREGROUND_SCALE = 72 / 108
 
 WINDOWS_ICO_SIZES = (16, 24, 32, 48, 64, 128, 256)
+# 托盘图标要覆盖常见缩放比例下的系统小图标尺寸
+TRAY_ICON_SIZES = (16, 20, 24, 32, 40, 48, 64)
 
 # iOS AppIcon.appiconset：文件名 → 像素尺寸
 IOS_ICON_SIZES = {
@@ -225,15 +228,59 @@ def save_png(image: Image.Image, path: Path) -> Path:
     return path
 
 
-def build_windows(logo: Logo) -> list[Path]:
-    path = ROOT / "windows/runner/resources/app_icon.ico"
+def lighten_tray(image: Image.Image) -> Image.Image:
+    """把深色底浅色线条的 logo 压成「浅色模式」托盘图标。
+
+    保持色相不变，把 HLS 明度从 [0.16, 0.62] 反向映射到 [0.90, 0.08]：
+    原本深蓝的底变成浅蓝，原本亮青的图形变成深蓝，在浅色任务栏上也清晰。
+    """
+    source = image.convert("RGB")
+    out = Image.new("RGB", source.size)
+    src = source.load()
+    dst = out.load()
+    for y in range(source.height):
+        for x in range(source.width):
+            r, g, b = src[x, y]
+            hue, lightness, saturation = colorsys.rgb_to_hls(
+                r / 255.0, g / 255.0, b / 255.0
+            )
+            t = max(0.0, min(1.0, (lightness - 0.16) / 0.46))
+            mapped = 0.90 - 0.82 * t
+            rr, gg, bb = colorsys.hls_to_rgb(hue, mapped, saturation)
+            dst[x, y] = (round(rr * 255), round(gg * 255), round(bb * 255))
+    return out
+
+
+def save_ico(image: Image.Image, path: Path, sizes: tuple[int, ...]) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
-    biggest = max(WINDOWS_ICO_SIZES)
-    frames = [resize(logo.image, size) for size in WINDOWS_ICO_SIZES]
+    frames = [resize(image, size) for size in sizes]
     # ICO 里最大的一帧作为基准图，Pillow 会按 sizes 生成多尺寸目录项
-    frames[-1].save(path, format="ICO", sizes=[(s, s) for s in WINDOWS_ICO_SIZES])
-    assert biggest == WINDOWS_ICO_SIZES[-1]
-    return [path]
+    frames[-1].save(path, format="ICO", sizes=[(s, s) for s in sizes])
+    return path
+
+
+def build_windows(logo: Logo) -> list[Path]:
+    resources = ROOT / "windows/runner/resources"
+    written = [
+        save_ico(
+            logo.image, resources / "app_icon.ico", WINDOWS_ICO_SIZES
+        ),
+    ]
+    # 托盘图标按展示模式分两版：深色沿用原图，浅色用明度反相版。
+    written.append(
+        save_ico(
+            logo.image, resources / "tray_icon_dark.ico", TRAY_ICON_SIZES
+        )
+    )
+    base = logo.image.convert("RGB").resize((256, 256), Image.LANCZOS)
+    written.append(
+        save_ico(
+            lighten_tray(base),
+            resources / "tray_icon_light.ico",
+            TRAY_ICON_SIZES,
+        )
+    )
+    return written
 
 
 def build_linux(logo: Logo) -> list[Path]:
@@ -378,6 +425,14 @@ def selftest() -> None:
     assert opaque_icon.getpixel((0, 0)) == (20, 44, 110)
     assert ANDROID_FOREGROUND_SCALE == 72 / 108
 
+    # 浅色托盘图标：深底变浅、亮线变深，且保持蓝色色相
+    dark_bg = lighten_tray(Image.new("RGB", (2, 2), (5, 33, 81)))
+    assert sum(dark_bg.getpixel((0, 0))) > 600, dark_bg.getpixel((0, 0))
+    bright_line = lighten_tray(Image.new("RGB", (2, 2), (50, 227, 246)))
+    assert sum(bright_line.getpixel((0, 0))) < 360, bright_line.getpixel(
+        (0, 0)
+    )
+
     # 满幅图标：整张图缩进安全区（72%），外圈用源图底色补，蒙版裁掉外圈也不丢画面
     bleed = masked(opaque, 108)
     assert bleed.size == (108, 108)
@@ -428,6 +483,8 @@ def main() -> None:
     if args.check:
         expected = [
             ROOT / "windows/runner/resources/app_icon.ico",
+            ROOT / "windows/runner/resources/tray_icon_dark.ico",
+            ROOT / "windows/runner/resources/tray_icon_light.ico",
             ROOT / "linux/runner/resources/app_icon.png",
             *(
                 ROOT / "ios/Runner/Assets.xcassets/AppIcon.appiconset" / name
