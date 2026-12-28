@@ -13,11 +13,18 @@ import json
 import sys
 
 
-def _force_utf8_stdout() -> None:
-    """Windows 控制台默认 GBK，输出 ✓ / 中文会 UnicodeEncodeError。"""
-    for stream in (sys.stdout, sys.stderr):
+def _force_utf8_stdio() -> None:
+    """统一 stdio 为 UTF-8。
+
+    Windows 下 python 默认按 GBK 解码管道输入，而 flutter 的输出是 UTF-8，
+    `•`（e2 80 a2）会被解成乱码导致按分隔符解析失败；输出侧同理，
+    控制台 GBK 打中文 / ✓ 会 UnicodeEncodeError。
+    """
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
         try:
-            stream.reconfigure(encoding="utf-8")  # type: ignore[attr-defined]
+            stream.reconfigure(  # type: ignore[attr-defined]
+                encoding="utf-8", errors="replace"
+            )
         except (AttributeError, ValueError):
             pass
 
@@ -77,11 +84,11 @@ def selftest() -> int:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) > 1 and argv[1] in ("--selftest", "device", "emulator"):
-        _force_utf8_stdout()
-    if len(argv) > 1 and argv[1] == "--selftest":
-        return selftest()
     mode = argv[1] if len(argv) > 1 else "device"
+    if mode in ("--selftest", "device", "emulator"):
+        _force_utf8_stdio()
+    if mode == "--selftest":
+        return selftest()
     text = sys.stdin.read()
     target = pick_emulator(text) if mode == "emulator" else pick_device(text)
     if not target:
