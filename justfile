@@ -23,7 +23,7 @@ wsl := if os() == "linux" {
 # 而退化成交互式 cmd，只打出 banner；flutter 本身是 shell 脚本，直接执行也会
 # 撞上 WSL 的 bash，所以固定走 .bat）。
 flutter := if wsl == "1" {
-  '_fl() { WSLENV="JAVA_HOME:ANDROID_HOME:ANDROID_SDK_ROOT:${WSLENV:-}" cmd.exe /c "cd /d $(wslpath -w "$PWD") && flutter $*"; }; _fl'
+  '_fl() { WSLENV="JAVA_HOME:ANDROID_HOME:ANDROID_SDK_ROOT:ANDROID_USER_HOME:ANDROID_AVD_HOME:${WSLENV:-}" cmd.exe /c "cd /d $(wslpath -w "$PWD") && flutter $*"; }; _fl'
 } else if os() == "windows" {
   "flutter.bat"
 } else {
@@ -102,7 +102,7 @@ android:
       id=$({{flutter}} devices --machine | {{python}} tool/android_target.py device); \
       [ -n "$id" ] || { \
         echo "✗ 没有检测到 Android 设备或模拟器。"; \
-        echo "  · 真机：设置里打开「开发者选项 → USB 调试」，插入后允许本机调试"; \
+        echo "  · 真机：打开「开发者选项 → USB 调试」，USB 模式选「传输文件」，并在手机上允许本机调试"; \
         echo "  · 模拟器：先 just emulator 启动一个 AVD，再回来运行 just android"; \
         exit 1; }; \
       echo "  目标设备：$id"; \
@@ -124,12 +124,12 @@ emulator avd="":
 # 列出可用设备
 [group('开发')]
 devices:
-    @{{flutter}} devices
+    @. tool/android-env.sh; {{flutter}} devices
 
 # 查看环境诊断
 [group('开发')]
 doctor:
-    @{{flutter}} doctor
+    @. tool/android-env.sh; {{flutter}} doctor
 
 # ---------------------------------------------------------------- 质量
 # 静态分析（flutter analyze）

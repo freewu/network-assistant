@@ -28,6 +28,28 @@ to_windows_path() {
   fi
 }
 
+# Git Bash 里检查目录/拼 PATH 时用 POSIX 路径
+to_posix_path() {
+  if on_windows && command -v cygpath >/dev/null 2>&1; then
+    cygpath -u "$1"
+  else
+    printf '%s' "$1"
+  fi
+}
+
+# 运行中的终端可能仍带着移动目录前的旧环境变量，因此优先从注册表读当前值。
+# Git Bash 会把 /v 当成盘符路径转换，所以这里写 //v。
+reg_value() {
+  on_windows || return 1
+  reg.exe query 'HKCU\Environment' //v "$1" 2>/dev/null |
+    tr -d '\r' | sed -n 's/.*REG_SZ[[:space:]]*//p'
+}
+
+valid_sdk() {
+  [ -n "${1:-}" ] || return 1
+  [ -d "$(to_posix_path "$1")/platform-tools" ]
+}
+
 # 按「本项目文档推荐的安装位置」依次查找 JDK
 detect_jdk() {
   if on_windows; then
@@ -54,24 +76,58 @@ if ! has_java "${JAVA_HOME:-}"; then
 fi
 [ -n "${JAVA_HOME:-}" ] && export JAVA_HOME
 
-if [ -z "${ANDROID_HOME:-}" ]; then
-  if on_windows && [ -d "$LOCALAPPDATA/Android/Sdk" ]; then
-    ANDROID_HOME="$LOCALAPPDATA/Android/Sdk"
-  else
+current_sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+if ! valid_sdk "$current_sdk"; then
+  detected=""
+  if on_windows; then
+    for key in ANDROID_HOME ANDROID_SDK_ROOT; do
+      value="$(reg_value "$key")"
+      if valid_sdk "$value"; then
+        detected="$value"
+        break
+      fi
+    done
+    if [ -z "$detected" ]; then
+      candidate="$LOCALAPPDATA/Android/Sdk"
+      valid_sdk "$candidate" && detected="$candidate"
+    fi
+  fi
+  if [ -z "$detected" ]; then
     for sdk in /mnt/c/Users/*/AppData/Local/Android/Sdk; do
-      [ -d "$sdk" ] && { ANDROID_HOME="$(to_windows_path "$sdk")"; break; }
+      [ -d "$sdk/platform-tools" ] && { detected="$(to_windows_path "$sdk")"; break; }
     done
   fi
+  [ -n "$detected" ] && current_sdk="$detected"
 fi
+[ -n "$current_sdk" ] && ANDROID_HOME="$current_sdk"
 [ -n "${ANDROID_HOME:-}" ] && export ANDROID_HOME
 [ -n "${ANDROID_HOME:-}" ] && export ANDROID_SDK_ROOT="$ANDROID_HOME"
 
+# AVD / adbkey 目录也可能已迁走，补齐移动后的用户目录与 AVD 目录
+current_user_home="${ANDROID_USER_HOME:-}"
+if [ -z "$current_user_home" ] || [ ! -d "$current_user_home" ]; then
+  value="$(reg_value ANDROID_USER_HOME)"
+  [ -n "$value" ] && [ -d "$value" ] && current_user_home="$value"
+fi
+[ -n "$current_user_home" ] && export ANDROID_USER_HOME="$current_user_home"
+
+current_avd_home="${ANDROID_AVD_HOME:-}"
+if [ -z "$current_avd_home" ] || [ ! -d "$current_avd_home" ]; then
+  value="$(reg_value ANDROID_AVD_HOME)"
+  [ -n "$value" ] && [ -d "$value" ] && current_avd_home="$value"
+fi
+if [ -z "$current_avd_home" ] && [ -n "$current_user_home" ]; then
+  [ -d "$current_user_home/avd" ] && current_avd_home="$current_user_home/avd"
+fi
+[ -n "$current_avd_home" ] && export ANDROID_AVD_HOME="$current_avd_home"
+
 # 让 adb / emulator / sdkmanager 直接可用（WSL 里这些是 Windows 程序，不掺和 PATH）
 if on_windows && [ -n "${ANDROID_HOME:-}" ]; then
+  android_home_posix="$(to_posix_path "$ANDROID_HOME")"
   for dir in \
-    "$ANDROID_HOME/platform-tools" \
-    "$ANDROID_HOME/emulator" \
-    "$ANDROID_HOME/cmdline-tools/latest/bin"; do
+    "$android_home_posix/platform-tools" \
+    "$android_home_posix/emulator" \
+    "$android_home_posix/cmdline-tools/latest/bin"; do
     case ":$PATH:" in
       *":$dir:"*) ;;
       *) PATH="$dir:$PATH" ;;
@@ -82,6 +138,6 @@ fi
 
 # WSL 里仅 export 不会传给 cmd.exe，要用 WSLENV 声明共享哪些变量
 if ! on_windows && [ -n "${WSL_DISTRO_NAME:-}" ]; then
-  WSLENV="JAVA_HOME:ANDROID_HOME:ANDROID_SDK_ROOT:${WSLENV:-}"
+  WSLENV="JAVA_HOME:ANDROID_HOME:ANDROID_SDK_ROOT:ANDROID_USER_HOME:ANDROID_AVD_HOME:${WSLENV:-}"
   export WSLENV
 fi
