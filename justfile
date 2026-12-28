@@ -193,7 +193,7 @@ build-apk:
         echo "✗ APK 构建失败。"; \
         echo "  Flutter 报 Android SDK / JDK 相关错误时："; \
         echo "   1) 安装 Android Studio（自带 SDK 与 JDK 17+）"; \
-        echo '   2) 设置 ANDROID_HOME = %LOCALAPPDATA%\Android\Sdk 与 JAVA_HOME'; \
+        echo '   2) 设置 ANDROID_HOME 指向 Android SDK 实际安装目录，并设置 JAVA_HOME'; \
         echo "   3) 接受许可：flutter doctor --android-licenses"; \
         exit 1; }; \
       echo "✓ APK 输出：build/app/outputs/flutter-apk/app-release.apk"
