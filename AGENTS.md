@@ -45,7 +45,9 @@
   设置页 `lib/ui/settings_page.dart`，状态 `lib/state/settings_controller.dart`，
   本地存储 `lib/services/settings_store_io.dart`。
 - 已知环境：Windows + Git Bash，`flutter` / `dart` 在 `D:\flutter\bin`；`just` 在
-  `/d/env/bin/just-1.58.0-x86_64-pc-windows-msvc/just`。Windows 原生 shell 里 justfile 经
+  `/d/env/bin/just-1.58.0-x86_64-pc-windows-msvc/just`；Android SDK 在 `D:\env\Android\Sdk`，
+  `adbkey` 与 AVD 在 `D:\env\.android`（`tool/android-env.sh` 自动读取注册表并兼容该自定义路径，
+  补齐 `ANDROID_HOME` / `ANDROID_USER_HOME` / `ANDROID_AVD_HOME`）。Windows 原生 shell 里 justfile 经
   `cmd.exe` 调用 `flutter.bat` / `dart.bat`。
 
 ## 项目管理：一律用 justfile

@@ -102,8 +102,9 @@ if ! valid_sdk "$current_sdk"; then
       fi
     done
     if [ -z "$detected" ]; then
-      candidate="$LOCALAPPDATA/Android/Sdk"
-      valid_sdk "$candidate" && detected="$candidate"
+      for candidate in "$LOCALAPPDATA/Android/Sdk" 'D:\env\Android\Sdk'; do
+        valid_sdk "$candidate" && { detected="$candidate"; break; }
+      done
     fi
   fi
   if [ -z "$detected" ]; then
@@ -132,6 +133,12 @@ if [ -z "$current_avd_home" ] || [ ! -d "$current_avd_home" ]; then
 fi
 if [ -z "$current_avd_home" ] && [ -n "$current_user_home" ]; then
   [ -d "$current_user_home/avd" ] && current_avd_home="$current_user_home/avd"
+fi
+if [ -z "$current_avd_home" ] && [ -d 'D:\.android\avd' ]; then
+  current_avd_home='D:\.android\avd'
+fi
+if [ -z "$current_user_home" ] && [ -d 'D:\.android' ]; then
+  current_user_home='D:\.android'
 fi
 [ -n "$current_avd_home" ] && export ANDROID_AVD_HOME="$current_avd_home"
 
