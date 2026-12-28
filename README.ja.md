@@ -186,6 +186,7 @@
 just            # レシピ一覧
 just check      # フォーマット検査 + 静的解析 + 全テスト（コミット前に必ず実行）
 just test       # 全テスト。just test-tools / test-commands / test-core / test-widget
+just dev        # 現在のデスクトップ環境でデバッグ起動：Windows → windows、macOS → macos
 just run        # ローカル実行。windows / linux / macos / ios / android でプラットフォーム指定
 just icons      # logo.jpg から 5 プラットフォームのアイコンを再生成
 just build-windows / build-linux / build-macos / build-ios / build-apk

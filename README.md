@@ -186,6 +186,7 @@ The project is managed with justfile — routine operations go through `just` (o
 just            # list all recipes
 just check      # format check + static analysis + all tests (required before commit)
 just test       # all tests; just test-tools / test-commands / test-core / test-widget
+just dev        # debug on the current desktop platform: Windows → windows, macOS → macos
 just run        # run locally; windows / linux / macos / ios / android select a platform
 just icons      # regenerate five-platform icons from logo.jpg
 just build-windows / build-linux / build-macos / build-ios / build-apk

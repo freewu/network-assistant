@@ -59,7 +59,7 @@
 | `just check` | 格式检查 + `flutter analyze` + 全部测试 + 辅助脚本自检（**提交前必跑**） |
 | `just test` / `just analyze` / `just fmt` | 单项 |
 | `just test-commands` / `just test-tools` / `just test-core` / `just test-widget` | 分组的测试 |
-| `just run` / `just windows` / `just linux` / `just macos` / `just ios` / `just android` | 本地调试 |
+| `just dev` / `just run` / `just windows` / `just linux` / `just macos` / `just ios` / `just android` | 本地调试（`dev` 按系统自动选 Windows / macOS） |
 | `just build-windows` / `just build-linux` / `just build-macos` / `just build-ios` / `just build-apk` | 五平台构建 |
 | `just icons` / `just icons-check` | 由 `logo.jpg` 重新生成 / 校验五平台图标 |
 | `just site` | 本地预览官网（docs/index.html） |

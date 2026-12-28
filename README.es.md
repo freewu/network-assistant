@@ -186,6 +186,7 @@ El proyecto se gestiona con justfile; las operaciones habituales pasan por `just
 just            # lista todas las recetas
 just check      # formato + análisis estático + todas las pruebas (obligatorio antes de commit)
 just test       # todas las pruebas; just test-tools / test-commands / test-core / test-widget
+just dev        # depuración en la plataforma de escritorio actual: Windows → windows, macOS → macos
 just run        # ejecución local; windows / linux / macos / ios / android eligen plataforma
 just icons      # regenera los iconos de las cinco plataformas desde logo.jpg
 just build-windows / build-linux / build-macos / build-ios / build-apk

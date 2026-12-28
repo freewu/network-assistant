@@ -61,6 +61,20 @@ upgrade:
 run *args:
     @{{flutter}} run {{args}}
 
+# 在当前桌面平台启动开发调试（Windows → windows，macOS → macos）
+[group('开发')]
+dev:
+    @if [ "{{wsl}}" = "1" ] || [ "{{os()}}" = "windows" ]; then \
+      echo "  在 Windows 桌面启动调试"; \
+      {{flutter}} run -d windows; \
+    elif [ "{{os()}}" = "macos" ]; then \
+      echo "  在 macOS 桌面启动调试"; \
+      {{flutter}} run -d macos; \
+    else \
+      echo "✗ just dev 仅支持 Windows 与 macOS；其他平台请用 just linux / ios / android"; \
+      exit 1; \
+    fi
+
 # 在 Windows 桌面上调试
 [group('开发')]
 windows:

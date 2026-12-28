@@ -186,6 +186,7 @@
 just            # 列出全部命令
 just check      # 格式检查 + 静态分析 + 全部测试（提交前必跑）
 just test       # 全部测试；just test-tools / test-commands / test-core / test-widget
+just dev        # 在当前桌面平台启动调试：Windows → windows，macOS → macos
 just run        # 本地运行；just windows / linux / macos / ios / android 指定平台
 just icons      # 由 logo.jpg 重新生成五平台图标
 just build-windows / build-linux / build-macos / build-ios / build-apk
