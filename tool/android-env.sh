@@ -108,7 +108,9 @@ if ! valid_sdk "$current_sdk"; then
     fi
   fi
   if [ -z "$detected" ]; then
-    for sdk in /mnt/c/Users/*/AppData/Local/Android/Sdk; do
+    for sdk in \
+      /mnt/d/env/Android/Sdk \
+      /mnt/c/Users/*/AppData/Local/Android/Sdk; do
       [ -d "$sdk/platform-tools" ] && { detected="$(to_windows_path "$sdk")"; break; }
     done
   fi
@@ -124,6 +126,15 @@ if [ -z "$current_user_home" ] || [ ! -d "$current_user_home" ]; then
   value="$(reg_value ANDROID_USER_HOME)"
   [ -n "$value" ] && [ -d "$value" ] && current_user_home="$value"
 fi
+if [ -z "$current_user_home" ]; then
+  for candidate in 'D:\.android' /mnt/d/env/.android; do
+    if [ -d "$candidate" ]; then
+      on_windows || candidate="$(to_windows_path "$candidate")"
+      current_user_home="$candidate"
+      break
+    fi
+  done
+fi
 [ -n "$current_user_home" ] && export ANDROID_USER_HOME="$current_user_home"
 
 current_avd_home="${ANDROID_AVD_HOME:-}"
@@ -134,11 +145,14 @@ fi
 if [ -z "$current_avd_home" ] && [ -n "$current_user_home" ]; then
   [ -d "$current_user_home/avd" ] && current_avd_home="$current_user_home/avd"
 fi
-if [ -z "$current_avd_home" ] && [ -d 'D:\.android\avd' ]; then
-  current_avd_home='D:\.android\avd'
-fi
-if [ -z "$current_user_home" ] && [ -d 'D:\.android' ]; then
-  current_user_home='D:\.android'
+if [ -z "$current_avd_home" ]; then
+  for candidate in 'D:\.android\avd' /mnt/d/env/.android/avd; do
+    if [ -d "$candidate" ]; then
+      on_windows || candidate="$(to_windows_path "$candidate")"
+      current_avd_home="$candidate"
+      break
+    fi
+  done
 fi
 [ -n "$current_avd_home" ] && export ANDROID_AVD_HOME="$current_avd_home"
 
