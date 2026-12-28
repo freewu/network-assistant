@@ -80,6 +80,27 @@ import 'package:network_assistant/ui/tools/iptables_rules/iptables_rules.dart';
 import 'package:network_assistant/ui/tools/iptables_rules/iptables_rules_strings.dart';
 import 'package:network_assistant/ui/tools/ssh_key_gen/ssh_key_gen.dart';
 import 'package:network_assistant/ui/tools/ssh_key_gen/ssh_key_gen_strings.dart';
+import 'package:network_assistant/ui/tools/backup_window_calc/backup_window_calc_strings.dart';
+import 'package:network_assistant/ui/tools/disk_iops_calc/disk_iops_calc_strings.dart';
+import 'package:network_assistant/ui/tools/fail2ban_generator/fail2ban_generator_strings.dart';
+import 'package:network_assistant/ui/tools/firewall_generator/firewall_generator_strings.dart';
+import 'package:network_assistant/ui/tools/k8s_resource_calc/k8s_resource_calc_strings.dart';
+import 'package:network_assistant/ui/tools/log_capacity_calc/log_capacity_calc_strings.dart';
+import 'package:network_assistant/ui/tools/sudoers_generator/sudoers_generator_strings.dart';
+import 'package:network_assistant/ui/tools/backup_window_calc/backup_window_calc.dart'
+    as backup_calc;
+import 'package:network_assistant/ui/tools/disk_iops_calc/disk_iops_calc.dart'
+    as iops_calc;
+import 'package:network_assistant/ui/tools/fail2ban_generator/fail2ban_generator.dart'
+    as f2b;
+import 'package:network_assistant/ui/tools/firewall_generator/firewall_generator.dart'
+    as fw;
+import 'package:network_assistant/ui/tools/k8s_resource_calc/k8s_resource_calc.dart'
+    as k8s_calc;
+import 'package:network_assistant/ui/tools/log_capacity_calc/log_capacity_calc.dart'
+    as log_calc;
+import 'package:network_assistant/ui/tools/sudoers_generator/sudoers_generator.dart'
+    as sudo_calc;
 import 'package:network_assistant/ui/tools/tool_catalog.dart';
 import 'package:network_assistant/ui/tools/tool_category.dart';
 import 'package:network_assistant/ui/tools/tool_tabs.dart';
@@ -152,6 +173,13 @@ final Map<String, ToolStrings> _packs = <String, ToolStrings>{
   'tc_rules': kTcRulesStrings,
   'iptables_rules': kIptablesRulesStrings,
   'ssh_key_gen': kSshKeyGenStrings,
+  'backup_window_calc': kBackupWindowCalcStrings,
+  'disk_iops_calc': kDiskIopsCalcStrings,
+  'fail2ban_generator': kFail2banGeneratorStrings,
+  'firewall_generator': kFirewallGeneratorStrings,
+  'k8s_resource_calc': kK8sResourceCalcStrings,
+  'log_capacity_calc': kLogCapacityCalcStrings,
+  'sudoers_generator': kSudoersGeneratorStrings,
 };
 
 void main() {
@@ -962,6 +990,137 @@ bad line here
       expect(key.fingerprint, startsWith('SHA256:'));
       expect(key.fingerprint.endsWith('='), isFalse);
       expect(key.fileName, 'id_ed25519');
+    });
+  });
+
+  group('运维与安全工具', () {
+    test('备份窗口与 RPO/RTO 计算', () {
+      final r = backup_calc.calcBackup(backup_calc.kDefaultBackupInput);
+      expect(r.fullDataGb, closeTo(400, 0.01));
+      expect(r.fullDurationMin, greaterThan(0));
+      expect(r.retentionTotalGb, greaterThan(0));
+      expect(r.windowUsagePct, greaterThan(0));
+      expect(
+        backup_calc.validateBackup(
+          backup_calc.kDefaultBackupInput.copyWith(dataTb: 0),
+        ),
+        contains('errData'),
+      );
+      expect(backup_calc.formatGb(1500), '1.50 TB');
+      expect(backup_calc.formatMinutes(90), '1 小时 30 分钟');
+    });
+
+    test('磁盘 IOPS / RAID 性能估算', () {
+      final inp = iops_calc.kDefaultIopsInput;
+      expect(inp.level, iops_calc.RaidLevel.raid5);
+      final r = iops_calc.calcIops(inp);
+      expect(r.maxReadIops, greaterThan(0));
+      expect(r.maxWriteIops, greaterThan(0));
+      expect(r.seqReadMbps, greaterThan(0));
+      final layout = iops_calc.calcLayout(
+        inp.level,
+        inp.disks,
+        inp.capGb,
+        inp.groupSize,
+      );
+      expect(layout.dataDisks, 3);
+      expect(iops_calc.validateIops(inp.copyWith(disks: 1)), isNotEmpty);
+      expect(iops_calc.formatIops(12345), '12.3K');
+    });
+
+    test('fail2ban 配置生成', () {
+      final cfg = f2b.kDefaultF2bConfig;
+      expect(f2b.enabledJailNames(cfg), ['sshd']);
+      expect(f2b.validateF2b(cfg), isEmpty);
+      final text = f2b.buildJailLocal(cfg);
+      expect(text, contains('[DEFAULT]'));
+      expect(text, contains('[sshd]'));
+      expect(text, contains('maxretry = 5'));
+      expect(f2b.parseCustomJails('foo\nbar\nfoo\n# 注释'), ['foo', 'bar']);
+      expect(
+        f2b.validateF2b(
+          cfg.copyWith(jails: const f2b.Fail2banJails(sshd: false)),
+        ),
+        contains('errNoJail'),
+      );
+    });
+
+    test('防火墙规则生成（iptables / nftables）', () {
+      expect(fw.isValidSource('10.0.0.0/8'), isTrue);
+      expect(fw.isValidSource('192.168.1.10'), isTrue);
+      expect(fw.isValidSource('300.1.1.1'), isFalse);
+      expect(fw.isValidSource(''), isTrue);
+      final cfg = fw.kDefaultFwConfig;
+      expect(fw.validateFirewall(cfg), isEmpty);
+      final ipt = fw.buildFirewallScript(cfg);
+      expect(ipt, contains('iptables -P INPUT DROP'));
+      expect(ipt, contains('--dport 22'));
+      final nft = fw.buildFirewallScript(
+        cfg.copyWith(backend: fw.FirewallBackend.nftables),
+      );
+      expect(nft, contains('table inet'));
+      expect(nft, contains('hook input'));
+      expect(fw.validateFirewall(cfg.copyWith(sshPort: '70000')), isNotEmpty);
+    });
+
+    test('K8s 节点与 Pod 资源规划', () {
+      final inp = k8s_calc.kDefaultK8sInput;
+      expect(k8s_calc.validateK8s(inp), isEmpty);
+      final r = k8s_calc.calcK8s(inp);
+      expect(r.podsPerNode, greaterThan(0));
+      expect(r.minNodes, greaterThan(0));
+      expect(r.recommendedNodes, greaterThanOrEqualTo(r.minNodes));
+      expect(k8s_calc.cpuQuantity(0.5), '500m');
+      expect(k8s_calc.cpuQuantity(2), '2');
+      expect(k8s_calc.memQuantity(1.5), '1.5Gi');
+      final yaml = k8s_calc.buildDeploymentYaml(inp, r.qos);
+      expect(yaml, contains('apiVersion: apps/v1'));
+      expect(
+        k8s_calc.validateK8s(inp.copyWith(nodes: 0)),
+        contains('errNodes'),
+      );
+    });
+
+    test('日志容量与保留估算', () {
+      final inp = log_calc.kDefaultLogCapacityInput;
+      expect(log_calc.validateLogCapacity(inp), isEmpty);
+      final r = log_calc.calcLogCapacity(inp);
+      expect(r.dailyRawGb, greaterThan(0));
+      expect(r.storageGb, greaterThan(0));
+      expect(r.totalShardsWithReplicas, greaterThan(0));
+      final ilm = log_calc.buildEsIlm(inp);
+      expect(ilm, startsWith('PUT _ilm/policy/app-logs\n'));
+      final body = jsonDecode(ilm.substring(ilm.indexOf('\n') + 1));
+      expect(body, containsPair('policy', isA<Map>()));
+      expect(log_calc.buildLogrotate(inp, r.rotateFiles), contains('compress'));
+      expect(log_calc.buildLokiConfig(inp, 2), contains('retention_period'));
+      expect(
+        log_calc.validateLogCapacity(inp.copyWith(hosts: 0)),
+        contains('errHosts'),
+      );
+    });
+
+    test('sudoers 配置生成', () {
+      final inp = sudo_calc.kDefaultSudoersInput;
+      expect(sudo_calc.sudoAliasPrefix('app-ops'), 'APP_OPS');
+      expect(sudo_calc.validateSudoers(inp), isEmpty);
+      final host = sudo_calc.parseSudoHosts('web01, web02');
+      expect(host.lines, ['web01', 'web02']);
+      expect(sudo_calc.parseSudoHosts('all').isAll, isTrue);
+      final parsed = sudo_calc.parseSudoCommands(inp.commands);
+      expect(parsed.commands.length, 4);
+      final cfg = sudo_calc.buildSudoers(inp);
+      expect(cfg, contains('Host_Alias APP_OPS_HOSTS = web01, web02'));
+      expect(cfg, contains('Cmnd_Alias APP_OPS_CMDS ='));
+      expect(cfg, contains('deploy APP_OPS_HOSTS=(root) APP_OPS_CMDS'));
+      expect(
+        sudo_calc.buildSudoers(
+          inp.copyWith(mode: sudo_calc.SudoCommandMode.all),
+        ),
+        contains('deploy APP_OPS_HOSTS=(root) ALL'),
+      );
+      expect(sudo_calc.validateSudoers(inp.copyWith(commands: '')), isNotEmpty);
+      expect(sudo_calc.parseSudoHosts('bad host!').invalid, isNotEmpty);
     });
   });
 }

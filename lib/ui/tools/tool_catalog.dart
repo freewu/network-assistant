@@ -57,6 +57,13 @@ import 'htpasswd_generator/defined.dart';
 import 'tc_rules/defined.dart';
 import 'iptables_rules/defined.dart';
 import 'ssh_key_gen/defined.dart';
+import 'backup_window_calc/defined.dart';
+import 'disk_iops_calc/defined.dart';
+import 'log_capacity_calc/defined.dart';
+import 'k8s_resource_calc/defined.dart';
+import 'fail2ban_generator/defined.dart';
+import 'firewall_generator/defined.dart';
+import 'sudoers_generator/defined.dart';
 
 /// 全部工具，顺序即工具页里的展示顺序。
 ///
@@ -120,6 +127,13 @@ final List<ToolInfo> kTools = <ToolInfo>[
   tcRulesTool,
   iptablesRulesTool,
   sshKeyGenTool,
+  backupWindowCalcTool,
+  diskIopsCalcTool,
+  logCapacityCalcTool,
+  k8sResourceCalcTool,
+  fail2banGeneratorTool,
+  firewallGeneratorTool,
+  sudoersGeneratorTool,
 ];
 
 /// 按 id 找工具，找不到返回 null（深链参数可能已失效）。

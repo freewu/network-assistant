@@ -6,7 +6,7 @@
     <title>网工助手 · 网络工程师的离线工具箱</title>
     <meta
       name="description"
-      content="网工助手是一款用 Flutter 写的网络工程师离线工具集：57 个网络与运维工具 + 34 部离线网络命令速查手册（4589 条命令），支持 Windows / Linux / macOS / iOS / Android 五平台，v1.2.0 已发布可下载。"
+      content="网工助手是一款用 Flutter 写的网络工程师离线工具集：64 个网络与运维工具 + 34 部离线网络命令速查手册（4589 条命令），支持 Windows / Linux / macOS / iOS / Android 五平台，v1.2.0 已发布可下载。"
     />
     <script>
       (function () {
@@ -96,7 +96,7 @@
           <div>
             <div class="badges">
               <span class="badge hot">v1.2.0 已发布</span>
-              <span class="badge">57 个网络工具</span>
+              <span class="badge">64 个网络工具</span>
               <span class="badge">离线优先</span>
               <span class="badge">Windows / Linux / macOS / iOS / Android</span>
               <span class="badge">34 部命令速查</span>
@@ -104,7 +104,7 @@
             </div>
             <h1>把子网、VLAN、路由<em>算清楚</em></h1>
             <p class="lead">
-              网工助手是一款用 Flutter 写的网络工程师工具箱：57 个网络与运维工具、34 部离线命令速查手册
+              网工助手是一款用 Flutter 写的网络工程师工具箱：64 个网络与运维工具、34 部离线命令速查手册
               （4589 条命令）。划分子网、规划 VLAN、检查地址重叠、生成 DHCP 地址池与设备配置、汇总路由、
               换算带宽，打开就算；断网也能搜索和复制命令。
             </p>
@@ -135,7 +135,7 @@
                     <source media="(prefers-color-scheme: light)" srcset="shots/tools-light.png" />
                     <img
                       src="shots/tools.png"
-                      alt="网工助手的工具页，57 个网络工具以卡片形式排列"
+                      alt="网工助手的工具页，64 个网络工具以卡片形式排列"
                       width="390"
                       height="844"
                     />
@@ -183,7 +183,7 @@
           <div class="highlights">
             <div class="card">
               <div class="ico">∑</div>
-              <h3>57 个工具，一个入口</h3>
+              <h3>64 个工具，一个入口</h3>
               <p>
                 从子网切分、VLAN 规划、路由汇总，到命令速查、网络可视化与 Linux 运维配置，日常要算要写的都在这里，
                 不必在浏览器标签之间来回找在线工具。
@@ -193,7 +193,7 @@
               <div class="ico">⏻</div>
               <h3>离线优先</h3>
               <p>
-                53 个工具纯本地计算，34 部命令速查手册与 IEEE OUI 厂商库全部内置，断网也能搜索、查询和复制命令；
+                60 个工具纯本地计算，34 部命令速查手册与 IEEE OUI 厂商库全部内置，断网也能搜索、查询和复制命令；
                 IP 归属地、DNS 查询、WHOIS、网络诊断 4 个联网工具醒目标注 ☁，五平台原生打包。
               </p>
             </div>
@@ -219,11 +219,11 @@
       <!-- ------------------------------------------------------------ 工具 -->
       <section id="tools">
         <div class="wrap">
-          <h2>57 个网络工具</h2>
+          <h2>64 个网络工具</h2>
           <p class="sub">
             工具页按地址与子网 / 路由与交换 / 诊断与查询 / 协议与可视化 / 系统运维 / 安全与配置 6 个分类展示，
-            支持分类下拉筛选与搜索。下面 24 个常用工具带移动端实机截图（四个联网工具合并展示），其余 33 个进阶 / 运维工具以文字卡片列出；
-            每个工具都会记住上次填的地址、前缀、VLAN 号。53 个工具纯本地计算、离线可用；标 ☁ 的四个（IP 归属地、
+            支持分类下拉筛选与搜索。下面 24 个常用工具带移动端实机截图（四个联网工具合并展示），其余 40 个进阶 / 运维工具以文字卡片列出；
+            每个工具都会记住上次填的地址、前缀、VLAN 号。60 个工具纯本地计算、离线可用；标 ☁ 的四个（IP 归属地、
             DNS 查询、WHOIS 查询、网络诊断）需要联网，五个平台均可使用。
           </p>
           <div class="tools">
@@ -636,6 +636,48 @@
               <div class="body">
                 <h3>SSH 密钥生成器</h3>
                 <p>本地生成 Ed25519 / RSA / ECDSA 密钥对与 SHA256 指纹</p>
+              </div>
+            </article>
+            <article class="tool">
+              <div class="body">
+                <h3>备份窗口与 RPO/RTO 计算器</h3>
+                <p>按数据量、备份策略、带宽与压缩去重估算备份窗口、RPO/RTO、恢复链与保留容量</p>
+              </div>
+            </article>
+            <article class="tool">
+              <div class="body">
+                <h3>磁盘 IOPS / RAID 性能估算器</h3>
+                <p>按磁盘类型、RAID 级别与读写比例估算随机 IOPS、顺序带宽、写惩罚与重建时间</p>
+              </div>
+            </article>
+            <article class="tool">
+              <div class="body">
+                <h3>日志容量与保留估算器</h3>
+                <p>按日志量、压缩比、副本与保留天数估算存储需求，生成 ILM / logrotate / Loki 配置</p>
+              </div>
+            </article>
+            <article class="tool">
+              <div class="body">
+                <h3>K8s 节点与 Pod 资源规划计算器</h3>
+                <p>估算单节点可调度 Pod、所需节点数与资源利用率，生成 Deployment YAML</p>
+              </div>
+            </article>
+            <article class="tool">
+              <div class="body">
+                <h3>fail2ban 配置生成器</h3>
+                <p>按 sshd / Nginx 等 Jail 与封禁策略生成 jail.local，附风险检查与解封命令</p>
+              </div>
+            </article>
+            <article class="tool">
+              <div class="body">
+                <h3>防火墙规则生成器（iptables / nftables）</h3>
+                <p>按默认策略、SSH 限速与放行规则生成可执行防火墙脚本，附风险检查与持久化命令</p>
+              </div>
+            </article>
+            <article class="tool">
+              <div class="body">
+                <h3>sudoers 配置生成器</h3>
+                <p>按用户/组、主机与命令白名单生成 /etc/sudoers.d 片段，附风险检查与校验部署步骤</p>
               </div>
             </article>
           </div>

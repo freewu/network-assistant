@@ -10,15 +10,15 @@
 
 <img src="logo.jpg" alt="網工助手圖示" width="96" align="right" />
 
-**網工助手** 是一款用 Flutter 撰寫的離線優先網路工程師工具箱：**57 個網路與維運工具**、**34 部離線命令速查手冊（4589 條命令）** 涵蓋 7 個領域，並內建離線 **IEEE OUI 廠商資料庫**。原生支援 Windows、Linux、macOS、iOS、Android 五個平台，提供深色 / 淺色主題與五種介面語言。
+**網工助手** 是一款用 Flutter 撰寫的離線優先網路工程師工具箱：**64 個網路與維運工具**、**34 部離線命令速查手冊（4589 條命令）** 涵蓋 7 個領域，並內建離線 **IEEE OUI 廠商資料庫**。原生支援 Windows、Linux、macOS、iOS、Android 五個平台，提供深色 / 淺色主題與五種介面語言。
 
 劃分子網路、規劃 VLAN、檢查位址重疊、產生 DHCP 位址池與裝置設定、彙總路由，打開就能算；斷網也能搜尋和複製命令。
 
 ## 介面截圖
 
-| **命令 · 34 部離線手冊** | **工具 · 57 個工具** | **設定** |
+| **命令 · 34 部離線手冊** | **工具 · 64 個工具** | **設定** |
 | --- | --- | --- |
-| <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/commands-light.png" /><img src="docs/shots/commands.png" width="230" alt="命令頁：34 部離線手冊與搜尋" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/tools-light.png" /><img src="docs/shots/tools.png" width="230" alt="工具頁：依分類顯示 57 個工具" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/settings-light.png" /><img src="docs/shots/settings.png" width="230" alt="設定頁：外觀、語言與工具預設值" /></picture> |
+| <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/commands-light.png" /><img src="docs/shots/commands.png" width="230" alt="命令頁：34 部離線手冊與搜尋" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/tools-light.png" /><img src="docs/shots/tools.png" width="230" alt="工具頁：依分類顯示 64 個工具" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/settings-light.png" /><img src="docs/shots/settings.png" width="230" alt="設定頁：外觀、語言與工具預設值" /></picture> |
 | **子網路計算器** | **網段重疊檢測** | **DHCP 位址池** |
 | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/ip_calc-light.png" /><img src="docs/shots/ip_calc.png" width="230" alt="子網路計算器結果" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/cidr_overlap-light.png" /><img src="docs/shots/cidr_overlap.png" width="230" alt="網段重疊檢測報告" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/dhcp_pool-light.png" /><img src="docs/shots/dhcp_pool.png" width="230" alt="DHCP 位址池與設定產生" /></picture> |
 | **VLAN 位址規劃** | **路由彙總** | **IPv6 子網路工具** |
@@ -28,7 +28,7 @@
 
 ## 主要特點
 
-- **57 個網路與維運工具**，依 6 個分類整理 —— 53 個純本機計算或內建表，4 個聯網工具帶 ☁ 標記。
+- **64 個網路與維運工具**，依 6 個分類整理 —— 60 個純本機計算或內建表，4 個聯網工具帶 ☁ 標記。
 - **34 部離線命令速查手冊**（7 個領域、4589 條命令），支援全域搜尋、手冊內搜尋與一鍵複製。
 - **離線 IEEE OUI 廠商查詢** —— 內建 59000+ 筆 MAC 分配記錄，無需聯網。
 - **五平台原生建置**：Windows、Linux、macOS、iOS、Android；深色 / 淺色外觀與五種介面語言。
@@ -62,9 +62,9 @@
 - 共 34 部手冊 / 7 個領域 / 4589 條命令；整部保留的網路手冊附「常用組合」與「常見問題」。
 - 點選命令或右側複製按鈕都會複製並提示；分類下拉與搜尋可疊加使用。
 
-## 工具（57 個）
+## 工具（64 個）
 
-**「工具」** 頁以應用程式商店的形式列出全部 57 個工具，點開即用。其中 53 個純本機計算或使用內建表；四個需要聯網，卡片上帶 ☁ 標記：**IP 歸屬地、DNS 查詢、WHOIS 查詢、網路診斷**。頁面依 6 個分類分區顯示，並提供分類下拉篩選與搜尋。
+**「工具」** 頁以應用程式商店的形式列出全部 64 個工具，點開即用。其中 60 個純本機計算或使用內建表；四個需要聯網，卡片上帶 ☁ 標記：**IP 歸屬地、DNS 查詢、WHOIS 查詢、網路診斷**。頁面依 6 個分類分區顯示，並提供分類下拉篩選與搜尋。
 
 ### 位址與子網路 (15)
 
@@ -125,7 +125,7 @@
 | **MTU 分片視覺化** | 設定 MTU 與封包大小，展示 IPv4 分片與 DF 設定 |
 | **封包標頭視覺化** | 逐欄位拆解 IPv4/TCP/UDP 標頭並即時計算校驗和 |
 
-### 系統維運 (13)
+### 系統維運 (17)
 
 | 工具 | 作用 |
 | --- | --- |
@@ -142,8 +142,12 @@
 | **RAID 容量計算器** | 計算各 RAID 級別可用容量、冗餘開銷與容錯能力 |
 | **lsblk 解析器** | 還原磁碟分割結構，標出未掛載/未格式化裝置並給出指令 |
 | **tc 流量控制規則** | 產生 HTB / TBF / netem 限速與弱網模擬指令 |
+| **備份視窗與 RPO/RTO 計算器** | 依資料量、備份策略、頻寬與壓縮去重估算備份視窗、RPO/RTO、復原鏈與保留容量 |
+| **磁碟 IOPS / RAID 效能估算器** | 依磁碟類型、RAID 級別與讀寫比例估算隨機 IOPS、順序頻寬、寫入懲罰與重建時間 |
+| **日誌容量與保留估算器** | 依日誌量、壓縮比、副本與保留天數估算儲存需求，產生 ILM / logrotate / Loki 設定 |
+| **K8s 節點與 Pod 資源規劃計算器** | 估算單節點可調度 Pod、所需節點數與資源使用率，產生 Deployment YAML |
 
-### 安全與設定 (5)
+### 安全與設定 (8)
 
 | 工具 | 作用 |
 | --- | --- |
@@ -152,6 +156,9 @@
 | **htpasswd 產生** | 離線產生 bcrypt / apr1 / SHA1 基礎認證密碼行 |
 | **iptables 規則** | 解析防火牆規則並產生指令、腳本與常用場景設定 |
 | **SSH 金鑰產生器** | 本機產生 Ed25519 / RSA / ECDSA 金鑰對與 SHA256 指紋 |
+| **fail2ban 設定產生器** | 按 sshd / Nginx 等 Jail 與封禁策略產生 jail.local，附風險檢查與解除封禁指令 |
+| **防火牆規則產生器（iptables / nftables）** | 按預設策略、SSH 限速與放行規則產生可執行防火牆腳本，附風險檢查與持久化指令 |
+| **sudoers 設定產生器** | 按使用者/群組、主機與命令白名單產生 /etc/sudoers.d 設定片段，附風險檢查與校驗部署步驟 |
 
 - 每個工具都會記住上次填的內容（鍵 `tool.<工具 id>`，值是一小段 JSON），離開頁面時與停止輸入 400 ms 後各寫一次磁碟。
 - 有 tab 的工具可以在設定頁選「預設分頁」：遮罩轉換、頻寬換算、DHCP 位址池、網路診斷、iptables 規則。

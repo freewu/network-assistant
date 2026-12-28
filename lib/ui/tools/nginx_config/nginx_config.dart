@@ -696,7 +696,7 @@ List<String> _cacheLocation(
 
 String _nginxHeader(String fileName) => [
   '# ============================================================',
-  '# $fileName — 由 MagicTools「nginx 配置」生成',
+  '# $fileName — 由 网工助手「nginx 配置」生成',
   '# 1. 保存为 $fileName, 放入 vhost 目录 (如 /etc/nginx/vhost/)',
   '# 2. 确认 nginx.conf 的 http {} 块中已包含: include /etc/nginx/vhost/*.conf;',
   '# 3. 校验并平滑重载: nginx -t && nginx -s reload',

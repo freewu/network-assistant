@@ -10,15 +10,15 @@
 
 <img src="logo.jpg" alt="Icono de Asistente de Red" width="96" align="right" />
 
-**Asistente de Red** es una caja de herramientas Flutter para ingenieros de red centrada en el uso sin conexión: **57 herramientas de red y operaciones**, **34 guías rápidas de comandos sin conexión (4589 comandos)** en 7 áreas y una **base de datos de fabricantes IEEE OUI** integrada. Se distribuye con compilaciones nativas para Windows, Linux, macOS, iOS y Android, con temas oscuro / claro y cinco idiomas de interfaz.
+**Asistente de Red** es una caja de herramientas Flutter para ingenieros de red centrada en el uso sin conexión: **64 herramientas de red y operaciones**, **34 guías rápidas de comandos sin conexión (4589 comandos)** en 7 áreas y una **base de datos de fabricantes IEEE OUI** integrada. Se distribuye con compilaciones nativas para Windows, Linux, macOS, iOS y Android, con temas oscuro / claro y cinco idiomas de interfaz.
 
 Divide subredes, planifica VLAN, comprueba solapamientos de direcciones, genera pools DHCP y configuraciones de dispositivos o resume rutas nada más abrirlo; también puedes buscar y copiar comandos sin conexión.
 
 ## Capturas de pantalla
 
-| **Comandos · 34 guías sin conexión** | **Herramientas · 57 herramientas** | **Ajustes** |
+| **Comandos · 34 guías sin conexión** | **Herramientas · 64 herramientas** | **Ajustes** |
 | --- | --- | --- |
-| <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/commands-light.png" /><img src="docs/shots/commands.png" width="230" alt="Pantalla de comandos: 34 guías sin conexión y búsqueda" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/tools-light.png" /><img src="docs/shots/tools.png" width="230" alt="Pantalla de herramientas: 57 herramientas por categoría" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/settings-light.png" /><img src="docs/shots/settings.png" width="230" alt="Pantalla de ajustes: apariencia, idioma y valores predeterminados" /></picture> |
+| <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/commands-light.png" /><img src="docs/shots/commands.png" width="230" alt="Pantalla de comandos: 34 guías sin conexión y búsqueda" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/tools-light.png" /><img src="docs/shots/tools.png" width="230" alt="Pantalla de herramientas: 64 herramientas por categoría" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/settings-light.png" /><img src="docs/shots/settings.png" width="230" alt="Pantalla de ajustes: apariencia, idioma y valores predeterminados" /></picture> |
 | **Calculadora de subredes** | **Solapamiento CIDR** | **Pool DHCP** |
 | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/ip_calc-light.png" /><img src="docs/shots/ip_calc.png" width="230" alt="Resultado de la calculadora de subredes" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/cidr_overlap-light.png" /><img src="docs/shots/cidr_overlap.png" width="230" alt="Informe de solapamiento CIDR" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/dhcp_pool-light.png" /><img src="docs/shots/dhcp_pool.png" width="230" alt="Pool DHCP y generación de configuración" /></picture> |
 | **Planificador de VLAN** | **Resumen de rutas** | **Herramienta IPv6** |
@@ -28,7 +28,7 @@ Divide subredes, planifica VLAN, comprueba solapamientos de direcciones, genera 
 
 ## Aspectos destacados
 
-- **57 herramientas de red y operaciones** en 6 categorías: 53 calculan por completo en local o usan tablas integradas; las 4 herramientas en línea llevan la marca ☁.
+- **64 herramientas de red y operaciones** en 6 categorías: 60 calculan por completo en local o usan tablas integradas; las 4 herramientas en línea llevan la marca ☁.
 - **34 guías rápidas de comandos sin conexión** (7 áreas, 4589 comandos) con búsqueda global, búsqueda dentro de cada guía y copia con un toque.
 - **Consulta de fabricantes IEEE OUI sin conexión**: más de 59.000 asignaciones MAC integradas, sin necesidad de red.
 - **Compilaciones nativas** para Windows, Linux, macOS, iOS y Android; apariencia oscura / clara y cinco idiomas de interfaz.
@@ -62,9 +62,9 @@ La primera pestaña de navegación, **Comandos**, muestra las 34 guías integrad
 - 34 guías / 7 áreas / 4589 comandos; las guías completas de red incluyen «Combinaciones habituales» y «Preguntas frecuentes».
 - Toca una fila de comando o su icono de copia para copiarlo con un aviso; el desplegable de área y la búsqueda se pueden combinar.
 
-## Herramientas (57)
+## Herramientas (64)
 
-La pestaña **Herramientas** presenta las 57 herramientas como una lista de aplicaciones: ábrela y úsala al instante. 53 herramientas calculan únicamente en local o usan tablas integradas; cuatro necesitan conexión y llevan la marca ☁: **geolocalización IP, consulta DNS, consulta WHOIS y diagnóstico de red**. La página agrupa las herramientas en seis categorías con filtro desplegable y búsqueda.
+La pestaña **Herramientas** presenta las 64 herramientas como una lista de aplicaciones: ábrela y úsala al instante. 60 herramientas calculan únicamente en local o usan tablas integradas; cuatro necesitan conexión y llevan la marca ☁: **geolocalización IP, consulta DNS, consulta WHOIS y diagnóstico de red**. La página agrupa las herramientas en seis categorías con filtro desplegable y búsqueda.
 
 ### Direcciones y subredes (15)
 
@@ -125,7 +125,7 @@ La pestaña **Herramientas** presenta las 57 herramientas como una lista de apli
 | **Fragmentación MTU** | Simula la fragmentación IPv4 y el bit DF |
 | **Cabeceras de paquete** | Desglosa cabeceras IPv4/TCP/UDP con checksum en vivo |
 
-### Operación de sistemas (13)
+### Operación de sistemas (17)
 
 | Herramienta | Qué hace |
 | --- | --- |
@@ -142,8 +142,12 @@ La pestaña **Herramientas** presenta las 57 herramientas como una lista de apli
 | **Calculadora de capacidad RAID** | Calcula capacidad útil, sobrecarga y tolerancia por nivel RAID |
 | **Analizador lsblk** | Reconstruye la estructura de discos y detecta dispositivos sin montar o formatear |
 | **Reglas de control de tráfico tc** | Genera comandos HTB / TBF / netem para limitar ancho de banda y simular redes |
+| **Calculadora de ventana de respaldo y RPO/RTO** | Estima ventana de respaldo, RPO/RTO real, cadena de restauración y retención según datos, política, ancho de banda y compresión/deduplicación |
+| **Estimador de IOPS de disco / rendimiento RAID** | Estima IOPS aleatorias, ancho de banda secuencial, penalización de escritura y reconstrucción según disco, nivel RAID y lecturas/escrituras |
+| **Estimador de capacidad y retención de logs** | Estima almacenamiento, nodos y shards de ES y genera configuraciones ILM / logrotate / Loki |
+| **Planificador de recursos de nodos y Pods de K8s** | Estima Pods programables por nodo, nodos necesarios y utilización, y genera el YAML de Deployment |
 
-### Seguridad y configuración (5)
+### Seguridad y configuración (8)
 
 | Herramienta | Qué hace |
 | --- | --- |
@@ -152,6 +156,9 @@ La pestaña **Herramientas** presenta las 57 herramientas como una lista de apli
 | **Generador htpasswd** | Genera líneas de autenticación básica bcrypt / apr1 / SHA1 sin conexión |
 | **Reglas de iptables** | Analiza reglas de firewall y genera comandos, scripts y escenarios comunes |
 | **Generador de claves SSH** | Genera pares Ed25519 / RSA / ECDSA y huellas SHA256 localmente |
+| **Generador de configuración de fail2ban** | Genera jail.local a partir de jails sshd / Nginx y política de bloqueo, con análisis de riesgos y comandos de desbloqueo |
+| **Generador de reglas de firewall (iptables / nftables)** | Genera scripts de firewall listos para ejecutar según política, límite SSH y reglas de permiso, con riesgos y persistencia |
+| **Generador de configuración sudoers** | Genera fragmentos /etc/sudoers.d según usuario/grupo, hosts y comandos permitidos, con riesgos y validación |
 
 - Cada herramienta recuerda su última entrada (clave `tool.<id de herramienta>`, un pequeño JSON); se guarda al salir de la página y 400 ms después de dejar de escribir.
 - Las herramientas con pestañas tienen una pestaña predeterminada configurable en Ajustes: conversor de máscaras, conversor de ancho de banda, pool DHCP, diagnóstico de red y reglas iptables.

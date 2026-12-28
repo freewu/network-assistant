@@ -4,8 +4,8 @@
 
 ## 项目速览
 
-- **network-assistant**（应用名「网工助手」）：面向网络工程师的 Flutter 工具集，含 34 部网络命令速查手册（4589 条命令）+ 57 个网络与运维工具，发布 Windows / Linux / macOS / iOS / Android 五平台。
-- **离线优先**：53 个工具纯本地计算；IP 归属地、DNS 查询、WHOIS、网络诊断要联网（`needsNetwork: true`，
+- **network-assistant**（应用名「网工助手」）：面向网络工程师的 Flutter 工具集，含 34 部网络命令速查手册（4589 条命令）+ 64 个网络与运维工具，发布 Windows / Linux / macOS / iOS / Android 五平台。
+- **离线优先**：60 个工具纯本地计算；IP 归属地、DNS 查询、WHOIS、网络诊断要联网（`needsNetwork: true`，
   卡片带 ☁ 标记）。
 - 工具清单（`lib/ui/tools/tool_catalog.dart` 的 `kTools`，顺序即展示顺序）：
   子网计算器、子网划分、VLSM 规划、子网速查表、掩码互转、网段重叠检测、DHCP 地址池、
@@ -18,7 +18,9 @@
   Chmod 权限、Umask 与文件权限计算器、磁盘水位预估、Fstab 生成与校验、Sysctl 参数生成器、
   Systemd Unit 生成器、路由配置生成、dmesg 关键字过滤、LVM 规划计算器、NVR 存储计算器、
   文件系统配额估算、RAID 容量计算器、lsblk 解析器、sshd_config 生成器、nginx 配置生成器、
-  htpasswd 生成、tc 流量控制规则、iptables 规则、SSH 密钥生成器。
+  htpasswd 生成、tc 流量控制规则、iptables 规则、SSH 密钥生成器、
+  备份窗口与 RPO/RTO 计算器、磁盘 IOPS / RAID 性能估算器、日志容量与保留估算器、K8s 节点与 Pod 资源规划计算器、
+  fail2ban 配置生成器、防火墙规则生成器、sudoers 配置生成器。
 - **工具范围**：只做网络工程相关的计算；健康、理财、社保等无关工具不要加进来。
 - 应用图标来源是根目录的 `logo.jpg`（五平台共用，Windows 另出浅 / 深色托盘图标），由 `just icons` 整张等比缩放生成；iOS / macOS 用不透明 RGB 方形满幅图，Windows / Linux / Android / iOS / macOS 均由脚本一并写出。
 - 网络计算全部写在 `lib/core/`（纯 Dart，不依赖 Flutter，可单独单测）：`ipv4.dart`、`ipv6.dart`、

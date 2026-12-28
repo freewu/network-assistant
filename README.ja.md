@@ -10,15 +10,15 @@
 
 <img src="logo.jpg" alt="ネットワーク助手のアイコン" width="96" align="right" />
 
-**ネットワーク助手** は、ネットワークエンジニア向けのオフライン優先 Flutter ツールボックスです。**57 個のネットワーク・運用ツール**、7 分野にわたる **34 冊のオフラインコマンド早見表（4589 コマンド）**、さらにオフラインの **IEEE OUI ベンダーデータベース** を内蔵。Windows・Linux・macOS・iOS・Android の 5 プラットフォームにネイティブ対応し、ダーク / ライトテーマと 5 つの表示言語を備えます。
+**ネットワーク助手** は、ネットワークエンジニア向けのオフライン優先 Flutter ツールボックスです。**64 個のネットワーク・運用ツール**、7 分野にわたる **34 冊のオフラインコマンド早見表（4589 コマンド）**、さらにオフラインの **IEEE OUI ベンダーデータベース** を内蔵。Windows・Linux・macOS・iOS・Android の 5 プラットフォームにネイティブ対応し、ダーク / ライトテーマと 5 つの表示言語を備えます。
 
 サブネット分割、VLAN 設計、アドレス重複チェック、DHCP プールと機器設定の生成、ルート集約まで、開いたらすぐ計算。オフラインでもコマンドの検索とコピーができます。
 
 ## スクリーンショット
 
-| **コマンド · 34 冊の早見表** | **ツール · 57 個** | **設定** |
+| **コマンド · 34 冊の早見表** | **ツール · 64 個** | **設定** |
 | --- | --- | --- |
-| <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/commands-light.png" /><img src="docs/shots/commands.png" width="230" alt="コマンド画面：34 冊のオフライン早見表と検索" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/tools-light.png" /><img src="docs/shots/tools.png" width="230" alt="ツール画面：カテゴリ別に並ぶ 57 個のツール" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/settings-light.png" /><img src="docs/shots/settings.png" width="230" alt="設定画面：外観・言語・ツールの既定値" /></picture> |
+| <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/commands-light.png" /><img src="docs/shots/commands.png" width="230" alt="コマンド画面：34 冊のオフライン早見表と検索" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/tools-light.png" /><img src="docs/shots/tools.png" width="230" alt="ツール画面：カテゴリ別に並ぶ 64 個のツール" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/settings-light.png" /><img src="docs/shots/settings.png" width="230" alt="設定画面：外観・言語・ツールの既定値" /></picture> |
 | **サブネット計算** | **アドレス重複チェック** | **DHCP プール** |
 | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/ip_calc-light.png" /><img src="docs/shots/ip_calc.png" width="230" alt="サブネット計算の結果" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/cidr_overlap-light.png" /><img src="docs/shots/cidr_overlap.png" width="230" alt="アドレス重複チェックのレポート" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/dhcp_pool-light.png" /><img src="docs/shots/dhcp_pool.png" width="230" alt="DHCP プールと設定生成" /></picture> |
 | **VLAN アドレス設計** | **ルート集約** | **IPv6 サブネットツール** |
@@ -28,7 +28,7 @@
 
 ## 主な特徴
 
-- **6 カテゴリ・57 個のネットワーク／運用ツール** —— 53 個は完全にローカル計算または内蔵テーブル、4 個のオンラインツールには ☁ を表示。
+- **6 カテゴリ・64 個のネットワーク／運用ツール** —— 60 個は完全にローカル計算または内蔵テーブル、4 個のオンラインツールには ☁ を表示。
 - **34 冊のオフラインコマンド早見表**（7 分野・4589 コマンド）。全体検索・冊子内検索・ワンタップコピーに対応。
 - **オフライン IEEE OUI ベンダー検索** —— 59000 件以上の MAC 割り当てを内蔵し、通信不要。
 - **5 プラットフォーム向けネイティブビルド**：Windows・Linux・macOS・iOS・Android。ダーク / ライト外観と 5 言語。
@@ -62,9 +62,9 @@
 - 34 冊 / 7 分野 / 4589 コマンド。全文収録のネットワーク冊子には「よく使う組み合わせ」と「よくある質問」を掲載。
 - コマンドの行または右側のコピーアイコンをタップするとコピーされ通知が表示されます。カテゴリ絞り込みと検索は併用できます。
 
-## ツール（57 個）
+## ツール（64 個）
 
-**「ツール」** タブでは 57 個のツールをアプリ一覧のように表示し、タップですぐ使えます。53 個は完全ローカル計算または内蔵テーブル、4 個はネットワークが必要で ☁ を表示しています：**IP 地理位置情報、DNS 検索、WHOIS 検索、ネットワーク診断**。ページは 6 カテゴリに分かれ、カテゴリ絞り込みと検索に対応します。
+**「ツール」** タブでは 64 個のツールをアプリ一覧のように表示し、タップですぐ使えます。60 個は完全ローカル計算または内蔵テーブル、4 個はネットワークが必要で ☁ を表示しています：**IP 地理位置情報、DNS 検索、WHOIS 検索、ネットワーク診断**。ページは 6 カテゴリに分かれ、カテゴリ絞り込みと検索に対応します。
 
 ### アドレスとサブネット (15)
 
@@ -125,7 +125,7 @@
 | **MTU フラグメンテーション可視化** | MTU とパケット長から IPv4 分片をシミュレート |
 | **パケットヘッダビジュアライザー** | IPv4/TCP/UDP ヘッダを分解しチェックサムを計算 |
 
-### システム運用 (13)
+### システム運用 (17)
 
 | ツール | できること |
 | --- | --- |
@@ -142,8 +142,12 @@
 | **RAID 容量計算** | RAID レベル別の有効容量・冗長オーバーヘッド・耐障害性を計算 |
 | **lsblk パーサー** | ディスク構成を復元し、未マウント・未フォーマットを検出してコマンドを提示 |
 | **tc トラフィック制御ルール** | HTB / TBF / netem の帯域制限・擬似ネットワーク障害コマンドを生成 |
+| **バックアップウィンドウ・RPO/RTO 計算ツール** | データ量・バックアップ方式・帯域・圧縮/重複排除からバックアップウィンドウ、RPO/RTO、復元チェーン、保持容量を試算 |
+| **ディスク IOPS / RAID 性能估算ツール** | ディスク種別・RAID レベル・読み書き比率からランダム IOPS、シーケンシャル帯域、書き込みペナルティ、再構築時間を試算 |
+| **ログ容量と保持期間の見積もりツール** | ログ量・圧縮率・レプリカ数・保持日数からストレージ要件を試算し、ILM / logrotate / Loki 設定を生成 |
+| **K8s ノードと Pod リソース計画計算ツール** | ノードあたりのスケジュール可能 Pod 数・必要ノード数・リソース使用率を算出し、Deployment YAML を生成 |
 
-### セキュリティと設定 (5)
+### セキュリティと設定 (8)
 
 | ツール | できること |
 | --- | --- |
@@ -152,6 +156,9 @@
 | **htpasswd ジェネレーター** | bcrypt / apr1 / SHA1 のベーシック認証行をオフライン生成 |
 | **iptables ルール** | ファイアウォールルールを解析し、コマンド・スクリプト・定番設定を生成 |
 | **SSH キー生成ツール** | Ed25519 / RSA / ECDSA のキーペアと SHA256 フィンガープリントをローカル生成 |
+| **fail2ban 設定ジェネレーター** | sshd / Nginx などの Jail と遮断ポリシーから jail.local を生成し、リスク検査と解除コマンドを添付 |
+| **ファイアウォールルール生成ツール（iptables / nftables）** | 既定ポリシー・SSH レート制限・許可ルールから実行可能なファイアウォールスクリプトを生成し、リスク検査と永続化コマンドを添付 |
+| **sudoers 設定ジェネレーター** | ユーザー/グループ・ホスト・許可コマンドから /etc/sudoers.d 断片を生成し、リスク検査と検証・配備手順を提示 |
 
 - 各ツールは前回の入力を記憶します（キー `tool.<ツール id>`、値は小さな JSON）。ページを離れた時と入力停止 400 ms 後に保存します。
 - タブ付きツールは設定ページで既定タブを選べます：マスク変換、帯域換算、DHCP プール、ネットワーク診断、iptables ルール。
