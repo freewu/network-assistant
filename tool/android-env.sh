@@ -28,26 +28,40 @@ to_windows_path() {
   fi
 }
 
-# Git Bash 里检查目录/拼 PATH 时用 POSIX 路径
+# Git Bash（/d/...）与 Cygwin（/cygdrive/d/...）的挂载前缀不同，
+# 这里按实际存在的目录转换为当前 shell 能识别的 POSIX 路径。
 to_posix_path() {
-  if on_windows && command -v cygpath >/dev/null 2>&1; then
-    cygpath -u "$1"
-  else
-    printf '%s' "$1"
-  fi
+  path="$1"
+  case "$path" in
+    [A-Za-z]:[\\/]*)
+      drive="$(printf '%s' "$path" | cut -c1 | tr 'A-Z' 'a-z')"
+      rest="$(printf '%s' "$path" | cut -c3- | tr '\\' '/')"
+      for prefix in "" "/cygdrive"; do
+        if [ -d "$prefix/$drive$rest" ] || [ -f "$prefix/$drive$rest" ]; then
+          printf '%s' "$prefix/$drive$rest"
+          return 0
+        fi
+      done
+      case "$(uname -s)" in
+        CYGWIN*) printf '/cygdrive/%s%s' "$drive" "$rest" ;;
+        *) printf '/%s%s' "$drive" "$rest" ;;
+      esac
+      ;;
+    *) printf '%s' "$path" ;;
+  esac
 }
 
 # 运行中的终端可能仍带着移动目录前的旧环境变量，因此优先从注册表读当前值。
-# Git Bash 会把 /v 当成盘符路径转换，所以这里写 //v。
+# 不传 /v：Git Bash 会把 /v 当成盘符路径转换，Cygwin 下 //v 又会原样传给 reg.exe。
 reg_value() {
   on_windows || return 1
-  reg.exe query 'HKCU\Environment' //v "$1" 2>/dev/null |
-    tr -d '\r' | sed -n 's/.*REG_SZ[[:space:]]*//p'
+  reg.exe query 'HKCU\Environment' 2>/dev/null | tr -d '\r' |
+    sed -n "s/^[[:space:]]*$1[[:space:]][[:space:]]*REG_SZ[[:space:]]*//p"
 }
 
 valid_sdk() {
   [ -n "${1:-}" ] || return 1
-  [ -d "$(to_posix_path "$1")/platform-tools" ]
+  [ -d "$1/platform-tools" ]
 }
 
 # 按「本项目文档推荐的安装位置」依次查找 JDK
