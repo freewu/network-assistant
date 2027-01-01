@@ -36,13 +36,13 @@ Divide subredes, planifica VLAN, comprueba solapamientos de direcciones, genera 
 
 ## Descarga
 
-Los paquetes de la versión **v1.3.0** para las cinco plataformas están publicados en [GitHub Releases](https://github.com/freewu/network-assistant/releases/tag/v1.3.0):
+Los paquetes de la versión **v1.4.0** para las cinco plataformas están publicados en [GitHub Releases](https://github.com/freewu/network-assistant/releases/tag/v1.4.0):
 
-- [Windows x64 (zip)](https://github.com/freewu/network-assistant/releases/download/v1.3.0/network-assistant-v1.3.0-windows-x64.zip)
-- [Linux x64 (tar.gz)](https://github.com/freewu/network-assistant/releases/download/v1.3.0/network-assistant-v1.3.0-linux-x64.tar.gz)
-- [macOS (zip)](https://github.com/freewu/network-assistant/releases/download/v1.3.0/network-assistant-v1.3.0-macos.zip)
-- [iOS (sin firmar, zip)](https://github.com/freewu/network-assistant/releases/download/v1.3.0/network-assistant-v1.3.0-ios-unsigned.zip)
-- [Android (APK)](https://github.com/freewu/network-assistant/releases/download/v1.3.0/network-assistant-v1.3.0-android.apk)
+- [Windows x64 (zip)](https://github.com/freewu/network-assistant/releases/download/v1.4.0/network-assistant-v1.4.0-windows-x64.zip)
+- [Linux x64 (tar.gz)](https://github.com/freewu/network-assistant/releases/download/v1.4.0/network-assistant-v1.4.0-linux-x64.tar.gz)
+- [macOS (zip)](https://github.com/freewu/network-assistant/releases/download/v1.4.0/network-assistant-v1.4.0-macos.zip)
+- [iOS (sin firmar, zip)](https://github.com/freewu/network-assistant/releases/download/v1.4.0/network-assistant-v1.4.0-ios-unsigned.zip)
+- [Android (APK)](https://github.com/freewu/network-assistant/releases/download/v1.4.0/network-assistant-v1.4.0-android.apk)
 
 ## Comandos (consulta sin conexión)
 
@@ -185,7 +185,7 @@ La pestaña **Herramientas** presenta las 74 herramientas como una lista de apli
 - Valores predeterminados de herramientas: pestaña inicial de cada una de las cinco herramientas con pestañas.
 - Bandeja del sistema (solo escritorio de Windows): activa «Minimizar a la bandeja al cerrar» para que el botón cerrar oculte la ventana en la bandeja mientras la app sigue ejecutándose; el icono de la bandeja y el menú contextual dibujado a medida siguen el modo de visualización claro / oscuro, un clic restaura la ventana y el menú permite mostrar / ocultar, cambiar idioma y modo de visualización o salir.
 - Datos de comandos: cantidad de guías / comandos, fecha de generación y origen de los datos.
-- Acerca de: versión y enlace al repositorio (copia con un clic); los títulos de ventana de escritorio añaden la versión (p. ej. «Asistente de Red 1.3.0»).
+- Acerca de: versión y enlace al repositorio (copia con un clic); los títulos de ventana de escritorio añaden la versión (p. ej. «Asistente de Red 1.4.0»).
 - Los ajustes se guardan solo en este dispositivo: `%APPDATA%\network-assistant\settings.json` en Windows y `~/.config/network-assistant/settings.json` en el resto.
 
 ## Desarrollo
