@@ -10,15 +10,15 @@
 
 <img src="logo.jpg" alt="Network Assistant icon" width="96" align="right" />
 
-**Network Assistant** is an offline-first Flutter toolbox for network engineers: **64 networking and operations tools**, **34 offline command cheat sheets (4,589 commands)** across 7 domains, and an offline **IEEE OUI vendor database**. It ships native builds for Windows, Linux, macOS, iOS and Android, with dark / light themes and five UI languages.
+**Network Assistant** is an offline-first Flutter toolbox for network engineers: **74 networking and operations tools**, **34 offline command cheat sheets (4,589 commands)** across 7 domains, and an offline **IEEE OUI vendor database**. It ships native builds for Windows, Linux, macOS, iOS and Android, with dark / light themes and five UI languages.
 
 Do subnetting, VLAN planning, CIDR overlap checks, DHCP pools, device config generation and route summarization right after opening it — and search or copy commands even without a network connection.
 
 ## Screenshots
 
-| **Commands · 34 cheat sheets** | **Tools · 64 tools** | **Settings** |
+| **Commands · 34 cheat sheets** | **Tools · 74 tools** | **Settings** |
 | --- | --- | --- |
-| <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/commands-light.png" /><img src="docs/shots/commands.png" width="230" alt="Commands screen: 34 offline cheat sheets and search" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/tools-light.png" /><img src="docs/shots/tools.png" width="230" alt="Tools screen: 64 tools grouped by category" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/settings-light.png" /><img src="docs/shots/settings.png" width="230" alt="Settings screen: appearance, language and tool defaults" /></picture> |
+| <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/commands-light.png" /><img src="docs/shots/commands.png" width="230" alt="Commands screen: 34 offline cheat sheets and search" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/tools-light.png" /><img src="docs/shots/tools.png" width="230" alt="Tools screen: 74 tools grouped by category" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/settings-light.png" /><img src="docs/shots/settings.png" width="230" alt="Settings screen: appearance, language and tool defaults" /></picture> |
 | **Subnet calculator** | **CIDR overlap** | **DHCP pool** |
 | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/ip_calc-light.png" /><img src="docs/shots/ip_calc.png" width="230" alt="Subnet calculator result" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/cidr_overlap-light.png" /><img src="docs/shots/cidr_overlap.png" width="230" alt="CIDR overlap detection report" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/dhcp_pool-light.png" /><img src="docs/shots/dhcp_pool.png" width="230" alt="DHCP pool and config generator" /></picture> |
 | **VLAN address planner** | **Route summarizer** | **IPv6 subnet tool** |
@@ -28,7 +28,7 @@ Do subnetting, VLAN planning, CIDR overlap checks, DHCP pools, device config gen
 
 ## Highlights
 
-- **64 network & ops tools** in 6 categories — 60 calculate entirely on-device or use bundled tables; the 4 network tools are marked ☁.
+- **74 network & ops tools** in 6 categories — 70 calculate entirely on-device or use bundled tables; the 4 network tools are marked ☁.
 - **34 offline command cheat sheets** (7 domains, 4,589 commands) with global and in-sheet search plus one-tap copy.
 - **Offline IEEE OUI vendor lookup** — 59,000+ MAC assignments built in, no network needed.
 - **Native builds** for Windows, Linux, macOS, iOS and Android; dark / light appearance and five UI languages.
@@ -62,9 +62,9 @@ The first navigation tab, **Commands**, lists all 34 built-in cheat sheets acros
 - 34 cheat sheets / 7 domains / 4,589 commands; full network cheat sheets include “Common combos” and “FAQ”.
 - Tap a command row or its copy icon to copy with a toast; the domain dropdown and search can be combined.
 
-## Tools (64)
+## Tools (74)
 
-The **Tools** tab presents all 64 tools as an app list — open one and use it right away. 60 tools calculate purely on-device or use bundled tables; four need a network connection and are marked ☁: **IP geolocation, DNS lookup, WHOIS lookup and Network diagnostics**. The page groups tools into six categories with a category dropdown and search.
+The **Tools** tab presents all 74 tools as an app list — open one and use it right away. 70 tools calculate purely on-device or use bundled tables; four need a network connection and are marked ☁: **IP geolocation, DNS lookup, WHOIS lookup and Network diagnostics**. The page groups tools into six categories with a category dropdown and search.
 
 ### Addressing & Subnets (15)
 
@@ -125,7 +125,7 @@ The **Tools** tab presents all 64 tools as an app list — open one and use it r
 | **MTU Fragmentation Visualizer** | Simulate IPv4 fragmentation and the DF flag |
 | **Packet Header Visualizer** | Break down IPv4/TCP/UDP headers with live checksums |
 
-### System Ops (17)
+### System Ops (27)
 
 | Tool | What it does |
 | --- | --- |
@@ -146,6 +146,16 @@ The **Tools** tab presents all 64 tools as an app list — open one and use it r
 | **Disk IOPS / RAID Performance Estimator** | Estimate random IOPS, sequential bandwidth, write penalty and rebuild time from disk type, RAID level and read/write ratio |
 | **Log Capacity & Retention Estimator** | Estimate storage, nodes and ES shards from log volume, compression, replicas and retention; generate ILM / logrotate / Loki configs |
 | **K8s Node & Pod Resource Planner** | Estimate schedulable Pods per node, required nodes and utilization; generate Deployment YAML |
+| **Prometheus storage capacity calculator** | Estimate TSDB disk needs and write rate from active series, scrape interval and retention days, and generate startup flags, alert rules and analysis commands |
+| **Server concurrency & bandwidth calculator** | Estimate QPS, concurrent connections and bandwidth from daily PV, peak factor, response time and size, with server count and Nginx/Tomcat suggestions |
+| **ss / netstat output parser** | Paste ss or netstat output to parse listening ports, connection states and process ownership, highlighting exposure risks and abnormal connections |
+| **Port planning table generator** | Organize port plans by service, protocol, port range, node and exposure scope; detect conflicts and public exposure risks; export Markdown / CSV |
+| **Swap / ulimit planner** | Plan Swap size and swappiness by RAM and workload, derive nofile/nproc from concurrency and generate sysctl, limits.conf and systemd configs |
+| **Docker daemon.json generator** | Visually build /etc/docker/daemon.json covering data-root, log rotation, address pools, registry mirrors and security options, with validation and troubleshooting commands |
+| **auditd rules generator** | Build /etc/audit/rules.d/audit.rules covering global controls, watches, syscalls and privileged commands |
+| **TLS security config generator** | Generate modern Nginx / Apache TLS configs covering protocols, ciphers, HSTS, OCSP, HTTP/2, mTLS and verification commands |
+| **Netplan static IP generator** | Form-driven Ubuntu / Debian Netplan YAML with multi-NIC, dual-stack, static routes, validation and deploy commands |
+| **Bond / Bridge / VLAN config generator** | Compose Bond, Bridge and VLAN configs with nmcli, netplan, ifcfg and systemd-networkd output plus risk hints |
 
 ### Security & Config (8)
 

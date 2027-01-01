@@ -64,6 +64,16 @@ import 'k8s_resource_calc/defined.dart';
 import 'fail2ban_generator/defined.dart';
 import 'firewall_generator/defined.dart';
 import 'sudoers_generator/defined.dart';
+import 'docker_daemon_json_generator/defined.dart';
+import 'auditd_rules_generator/defined.dart';
+import 'tls_security_config_generator/defined.dart';
+import 'netplan_static_ip_generator/defined.dart';
+import 'bond_bridge_vlan_generator/defined.dart';
+import 'prometheus_storage_calc/defined.dart';
+import 'server_concurrency_calc/defined.dart';
+import 'port_planning/defined.dart';
+import 'ss_netstat_parser/defined.dart';
+import 'swap_ulimit_planner/defined.dart';
 
 /// 全部工具，顺序即工具页里的展示顺序。
 ///
@@ -134,6 +144,16 @@ final List<ToolInfo> kTools = <ToolInfo>[
   fail2banGeneratorTool,
   firewallGeneratorTool,
   sudoersGeneratorTool,
+  prometheusStorageCalcTool,
+  serverConcurrencyCalcTool,
+  ssNetstatParserTool,
+  portPlanningTool,
+  swapUlimitPlannerTool,
+  dockerDaemonJsonGeneratorTool,
+  auditdRulesGeneratorTool,
+  tlsSecurityConfigGeneratorTool,
+  netplanStaticIpGeneratorTool,
+  bondBridgeVlanGeneratorTool,
 ];
 
 /// 按 id 找工具，找不到返回 null（深链参数可能已失效）。

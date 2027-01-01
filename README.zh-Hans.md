@@ -10,15 +10,15 @@
 
 <img src="logo.jpg" alt="网工助手图标" width="96" align="right" />
 
-**网工助手** 是一款用 Flutter 编写的离线优先网络工程师工具箱：**64 个网络与运维工具**、**34 部离线命令速查手册（4589 条命令）** 覆盖 7 个领域，还内置离线 **IEEE OUI 厂商数据库**。原生支持 Windows、Linux、macOS、iOS、Android 五个平台，提供深色 / 浅色主题与五种界面语言。
+**网工助手** 是一款用 Flutter 编写的离线优先网络工程师工具箱：**74 个网络与运维工具**、**34 部离线命令速查手册（4589 条命令）** 覆盖 7 个领域，还内置离线 **IEEE OUI 厂商数据库**。原生支持 Windows、Linux、macOS、iOS、Android 五个平台，提供深色 / 浅色主题与五种界面语言。
 
 划分子网、规划 VLAN、检查地址重叠、生成 DHCP 地址池与设备配置、汇总路由，打开就能算；断网也能搜索和复制命令。
 
 ## 界面截图
 
-| **命令 · 34 部离线手册** | **工具 · 64 个工具** | **设置** |
+| **命令 · 34 部离线手册** | **工具 · 74 个工具** | **设置** |
 | --- | --- | --- |
-| <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/commands-light.png" /><img src="docs/shots/commands.png" width="230" alt="命令页：34 部离线手册与搜索" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/tools-light.png" /><img src="docs/shots/tools.png" width="230" alt="工具页：按分类展示 64 个工具" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/settings-light.png" /><img src="docs/shots/settings.png" width="230" alt="设置页：外观、语言与工具默认值" /></picture> |
+| <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/commands-light.png" /><img src="docs/shots/commands.png" width="230" alt="命令页：34 部离线手册与搜索" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/tools-light.png" /><img src="docs/shots/tools.png" width="230" alt="工具页：按分类展示 74 个工具" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/settings-light.png" /><img src="docs/shots/settings.png" width="230" alt="设置页：外观、语言与工具默认值" /></picture> |
 | **子网计算器** | **网段重叠检测** | **DHCP 地址池** |
 | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/ip_calc-light.png" /><img src="docs/shots/ip_calc.png" width="230" alt="子网计算器结果" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/cidr_overlap-light.png" /><img src="docs/shots/cidr_overlap.png" width="230" alt="网段重叠检测报告" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/dhcp_pool-light.png" /><img src="docs/shots/dhcp_pool.png" width="230" alt="DHCP 地址池与配置生成" /></picture> |
 | **VLAN 地址规划** | **路由汇总** | **IPv6 子网工具** |
@@ -28,7 +28,7 @@
 
 ## 主要特点
 
-- **64 个网络与运维工具**，按 6 个分类整理 —— 60 个纯本地计算或内置表，4 个联网工具带 ☁ 标记。
+- **74 个网络与运维工具**，按 6 个分类整理 —— 70 个纯本地计算或内置表，4 个联网工具带 ☁ 标记。
 - **34 部离线命令速查手册**（7 个领域、4589 条命令），支持全局搜索、手册内搜索与一键复制。
 - **离线 IEEE OUI 厂商查询** —— 内置 59000+ 条 MAC 分配记录，无需联网。
 - **五平台原生构建**：Windows、Linux、macOS、iOS、Android；深色 / 浅色外观与五种界面语言。
@@ -62,9 +62,9 @@
 - 共 34 部手册 / 7 个领域 / 4589 条命令；整部保留的网络手册带「常用组合」与「常见问题」。
 - 点击命令或右侧复制按钮都会复制并提示；分类下拉与搜索可叠加使用。
 
-## 工具（64 个）
+## 工具（74 个）
 
-**「工具」** 页以应用商店的形式列出全部 64 个工具，点开即用。其中 60 个纯本地计算或使用内置表；四个需要联网，卡片上带 ☁ 标记：**IP 归属地、DNS 查询、WHOIS 查询、网络诊断**。页面按 6 个分类分区展示，并提供分类下拉筛选与搜索。
+**「工具」** 页以应用商店的形式列出全部 74 个工具，点开即用。其中 70 个纯本地计算或使用内置表；四个需要联网，卡片上带 ☁ 标记：**IP 归属地、DNS 查询、WHOIS 查询、网络诊断**。页面按 6 个分类分区展示，并提供分类下拉筛选与搜索。
 
 ### 地址与子网 (15)
 
@@ -125,7 +125,7 @@
 | **MTU 分片可视化** | 设定 MTU 与报文大小，演示 IPv4 分片与 DF 置位 |
 | **报文头部可视化** | 逐字段拆解 IPv4/TCP/UDP 头部并实时计算校验和 |
 
-### 系统运维 (17)
+### 系统运维 (27)
 
 | 工具 | 作用 |
 | --- | --- |
@@ -146,6 +146,16 @@
 | **磁盘 IOPS / RAID 性能估算器** | 按磁盘类型、RAID 级别与读写比例估算随机 IOPS、顺序带宽、写惩罚与重建时间 |
 | **日志容量与保留估算器** | 按日志量、压缩比、副本与保留天数估算存储需求，生成 ILM / logrotate / Loki 配置 |
 | **K8s 节点与 Pod 资源规划计算器** | 估算单节点可调度 Pod、所需节点数与资源利用率，生成 Deployment YAML |
+| **Prometheus 存储容量估算器** | 按活跃序列数、采集间隔与保留天数估算 TSDB 磁盘需求、写入速率，生成启动参数、告警规则与分析命令 |
+| **服务器并发与带宽估算器** | 按日均 PV、峰值系数、响应时间与响应大小估算 QPS、并发连接与带宽，给出服务器台数及 Nginx/Tomcat 配置建议 |
+| **ss / netstat 输出解析** | 粘贴 ss 或 netstat 输出，解析监听端口、连接状态与进程归属，标出暴露风险与异常连接 |
+| **端口规划表生成** | 按服务、协议、端口范围、节点与暴露范围整理端口规划，自动检测端口冲突与公网高危暴露，导出 Markdown / CSV |
+| **Swap / ulimit 规划器** | 按内存与业务场景规划 Swap 大小、swappiness，按并发连接推算 nofile / nproc 并生成 sysctl、limits.conf 与 systemd 配置 |
+| **Docker daemon.json 生成器** | 可视化生成 /etc/docker/daemon.json，覆盖数据目录、日志轮转、网络地址池、镜像源与安全选项，附校验与排障命令 |
+| **auditd 审计规则生成器** | 可视化生成 /etc/audit/rules.d/audit.rules，覆盖全局控制、watch、系统调用与特权命令 |
+| **TLS 安全配置生成器** | 为 Nginx / Apache 生成现代 TLS 配置，覆盖协议、套件、HSTS、OCSP、HTTP/2、mTLS 与验证命令 |
+| **Netplan 静态 IP 配置生成** | 表单化生成 Ubuntu / Debian Netplan YAML，支持多网卡、双栈、静态路由，并附校验与部署命令 |
+| **网卡 Bond / Bridge / VLAN 配置生成** | 组合生成 Bond、Bridge 与 VLAN 配置，支持 nmcli / netplan / ifcfg / systemd-networkd 四种后端与风险提示 |
 
 ### 安全与配置 (8)
 

@@ -87,6 +87,16 @@ import 'package:network_assistant/ui/tools/firewall_generator/firewall_generator
 import 'package:network_assistant/ui/tools/k8s_resource_calc/k8s_resource_calc_strings.dart';
 import 'package:network_assistant/ui/tools/log_capacity_calc/log_capacity_calc_strings.dart';
 import 'package:network_assistant/ui/tools/sudoers_generator/sudoers_generator_strings.dart';
+import 'package:network_assistant/ui/tools/prometheus_storage_calc/prometheus_storage_calc_strings.dart';
+import 'package:network_assistant/ui/tools/server_concurrency_calc/server_concurrency_calc_strings.dart';
+import 'package:network_assistant/ui/tools/port_planning/port_planning_strings.dart';
+import 'package:network_assistant/ui/tools/ss_netstat_parser/ss_netstat_parser_strings.dart';
+import 'package:network_assistant/ui/tools/swap_ulimit_planner/swap_ulimit_planner_strings.dart';
+import 'package:network_assistant/ui/tools/docker_daemon_json_generator/docker_daemon_json_generator_strings.dart';
+import 'package:network_assistant/ui/tools/auditd_rules_generator/auditd_rules_generator_strings.dart';
+import 'package:network_assistant/ui/tools/tls_security_config_generator/tls_security_config_generator_strings.dart';
+import 'package:network_assistant/ui/tools/netplan_static_ip_generator/netplan_static_ip_generator_strings.dart';
+import 'package:network_assistant/ui/tools/bond_bridge_vlan_generator/bond_bridge_vlan_generator_strings.dart';
 import 'package:network_assistant/ui/tools/backup_window_calc/backup_window_calc.dart'
     as backup_calc;
 import 'package:network_assistant/ui/tools/disk_iops_calc/disk_iops_calc.dart'
@@ -180,6 +190,16 @@ final Map<String, ToolStrings> _packs = <String, ToolStrings>{
   'k8s_resource_calc': kK8sResourceCalcStrings,
   'log_capacity_calc': kLogCapacityCalcStrings,
   'sudoers_generator': kSudoersGeneratorStrings,
+  'prometheus_storage_calc': kPrometheusStorageCalcStrings,
+  'server_concurrency_calc': kServerConcurrencyCalcStrings,
+  'ss_netstat_parser': kSsNetstatParserStrings,
+  'port_planning': kPortPlanningStrings,
+  'swap_ulimit_planner': kSwapUlimitPlannerStrings,
+  'docker_daemon_json_generator': kDockerDaemonJsonGeneratorStrings,
+  'auditd_rules_generator': kAuditdRulesGeneratorStrings,
+  'tls_security_config_generator': kTlsSecurityConfigGeneratorStrings,
+  'netplan_static_ip_generator': kNetplanStaticIpGeneratorStrings,
+  'bond_bridge_vlan_generator': kNetBondBridgeVlanGeneratorStrings,
 };
 
 void main() {

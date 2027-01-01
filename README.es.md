@@ -10,15 +10,15 @@
 
 <img src="logo.jpg" alt="Icono de Asistente de Red" width="96" align="right" />
 
-**Asistente de Red** es una caja de herramientas Flutter para ingenieros de red centrada en el uso sin conexión: **64 herramientas de red y operaciones**, **34 guías rápidas de comandos sin conexión (4589 comandos)** en 7 áreas y una **base de datos de fabricantes IEEE OUI** integrada. Se distribuye con compilaciones nativas para Windows, Linux, macOS, iOS y Android, con temas oscuro / claro y cinco idiomas de interfaz.
+**Asistente de Red** es una caja de herramientas Flutter para ingenieros de red centrada en el uso sin conexión: **74 herramientas de red y operaciones**, **34 guías rápidas de comandos sin conexión (4589 comandos)** en 7 áreas y una **base de datos de fabricantes IEEE OUI** integrada. Se distribuye con compilaciones nativas para Windows, Linux, macOS, iOS y Android, con temas oscuro / claro y cinco idiomas de interfaz.
 
 Divide subredes, planifica VLAN, comprueba solapamientos de direcciones, genera pools DHCP y configuraciones de dispositivos o resume rutas nada más abrirlo; también puedes buscar y copiar comandos sin conexión.
 
 ## Capturas de pantalla
 
-| **Comandos · 34 guías sin conexión** | **Herramientas · 64 herramientas** | **Ajustes** |
+| **Comandos · 34 guías sin conexión** | **Herramientas · 74 herramientas** | **Ajustes** |
 | --- | --- | --- |
-| <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/commands-light.png" /><img src="docs/shots/commands.png" width="230" alt="Pantalla de comandos: 34 guías sin conexión y búsqueda" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/tools-light.png" /><img src="docs/shots/tools.png" width="230" alt="Pantalla de herramientas: 64 herramientas por categoría" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/settings-light.png" /><img src="docs/shots/settings.png" width="230" alt="Pantalla de ajustes: apariencia, idioma y valores predeterminados" /></picture> |
+| <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/commands-light.png" /><img src="docs/shots/commands.png" width="230" alt="Pantalla de comandos: 34 guías sin conexión y búsqueda" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/tools-light.png" /><img src="docs/shots/tools.png" width="230" alt="Pantalla de herramientas: 74 herramientas por categoría" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/settings-light.png" /><img src="docs/shots/settings.png" width="230" alt="Pantalla de ajustes: apariencia, idioma y valores predeterminados" /></picture> |
 | **Calculadora de subredes** | **Solapamiento CIDR** | **Pool DHCP** |
 | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/ip_calc-light.png" /><img src="docs/shots/ip_calc.png" width="230" alt="Resultado de la calculadora de subredes" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/cidr_overlap-light.png" /><img src="docs/shots/cidr_overlap.png" width="230" alt="Informe de solapamiento CIDR" /></picture> | <picture><source media="(prefers-color-scheme: light)" srcset="docs/shots/dhcp_pool-light.png" /><img src="docs/shots/dhcp_pool.png" width="230" alt="Pool DHCP y generación de configuración" /></picture> |
 | **Planificador de VLAN** | **Resumen de rutas** | **Herramienta IPv6** |
@@ -28,7 +28,7 @@ Divide subredes, planifica VLAN, comprueba solapamientos de direcciones, genera 
 
 ## Aspectos destacados
 
-- **64 herramientas de red y operaciones** en 6 categorías: 60 calculan por completo en local o usan tablas integradas; las 4 herramientas en línea llevan la marca ☁.
+- **74 herramientas de red y operaciones** en 6 categorías: 70 calculan por completo en local o usan tablas integradas; las 4 herramientas en línea llevan la marca ☁.
 - **34 guías rápidas de comandos sin conexión** (7 áreas, 4589 comandos) con búsqueda global, búsqueda dentro de cada guía y copia con un toque.
 - **Consulta de fabricantes IEEE OUI sin conexión**: más de 59.000 asignaciones MAC integradas, sin necesidad de red.
 - **Compilaciones nativas** para Windows, Linux, macOS, iOS y Android; apariencia oscura / clara y cinco idiomas de interfaz.
@@ -62,9 +62,9 @@ La primera pestaña de navegación, **Comandos**, muestra las 34 guías integrad
 - 34 guías / 7 áreas / 4589 comandos; las guías completas de red incluyen «Combinaciones habituales» y «Preguntas frecuentes».
 - Toca una fila de comando o su icono de copia para copiarlo con un aviso; el desplegable de área y la búsqueda se pueden combinar.
 
-## Herramientas (64)
+## Herramientas (74)
 
-La pestaña **Herramientas** presenta las 64 herramientas como una lista de aplicaciones: ábrela y úsala al instante. 60 herramientas calculan únicamente en local o usan tablas integradas; cuatro necesitan conexión y llevan la marca ☁: **geolocalización IP, consulta DNS, consulta WHOIS y diagnóstico de red**. La página agrupa las herramientas en seis categorías con filtro desplegable y búsqueda.
+La pestaña **Herramientas** presenta las 74 herramientas como una lista de aplicaciones: ábrela y úsala al instante. 70 herramientas calculan únicamente en local o usan tablas integradas; cuatro necesitan conexión y llevan la marca ☁: **geolocalización IP, consulta DNS, consulta WHOIS y diagnóstico de red**. La página agrupa las herramientas en seis categorías con filtro desplegable y búsqueda.
 
 ### Direcciones y subredes (15)
 
@@ -125,7 +125,7 @@ La pestaña **Herramientas** presenta las 64 herramientas como una lista de apli
 | **Fragmentación MTU** | Simula la fragmentación IPv4 y el bit DF |
 | **Cabeceras de paquete** | Desglosa cabeceras IPv4/TCP/UDP con checksum en vivo |
 
-### Operación de sistemas (17)
+### Operación de sistemas (27)
 
 | Herramienta | Qué hace |
 | --- | --- |
@@ -146,6 +146,16 @@ La pestaña **Herramientas** presenta las 64 herramientas como una lista de apli
 | **Estimador de IOPS de disco / rendimiento RAID** | Estima IOPS aleatorias, ancho de banda secuencial, penalización de escritura y reconstrucción según disco, nivel RAID y lecturas/escrituras |
 | **Estimador de capacidad y retención de logs** | Estima almacenamiento, nodos y shards de ES y genera configuraciones ILM / logrotate / Loki |
 | **Planificador de recursos de nodos y Pods de K8s** | Estima Pods programables por nodo, nodos necesarios y utilización, y genera el YAML de Deployment |
+| **Calculadora de capacidad de almacenamiento de Prometheus** | Estima el disco TSDB y la tasa de escritura desde series activas, intervalo de scrape y días de retención; genera parámetros de arranque, reglas de alerta y comandos de análisis |
+| **Calculadora de concurrencia y ancho de banda del servidor** | Estima QPS, conexiones concurrentes y ancho de banda a partir de PV diarios, factor pico, tiempo y tamaño de respuesta; sugiere servidores y ajustes de Nginx/Tomcat |
+| **Analizador de salida de ss / netstat** | Pega la salida de ss o netstat para analizar puertos en escucha, estados de conexión y procesos, señalando riesgos de exposición y conexiones anómalas |
+| **Generador de tabla de planificación de puertos** | Organiza el plan de puertos por servicio, protocolo, rango, nodo y exposición; detecta conflictos y riesgos públicos; exporta Markdown / CSV |
+| **Planificador Swap / ulimit** | Planifica Swap y swappiness según RAM y escenario, calcula nofile/nproc desde la concurrencia y genera sysctl, limits.conf y systemd |
+| **Generador de Docker daemon.json** | Genera visualmente /etc/docker/daemon.json con data-root, rotación de logs, pools de direcciones, espejos y seguridad, más validación y comandos de diagnóstico |
+| **Generador de reglas auditd** | Genera /etc/audit/rules.d/audit.rules con controles globales, watches, llamadas al sistema y comandos privilegiados |
+| **Generador de configuración TLS** | Genera configuración TLS moderna para Nginx / Apache con protocolos, cifrados, HSTS, OCSP, HTTP/2, mTLS y comandos de verificación |
+| **Generador de IP estática Netplan** | Genera YAML de Netplan para Ubuntu / Debian con múltiples NIC, doble pila, rutas estáticas y comandos de despliegue |
+| **Generador Bond / Bridge / VLAN** | Genera configuraciones de Bond, Bridge y VLAN en formatos nmcli, netplan, ifcfg y systemd-networkd |
 
 ### Seguridad y configuración (8)
 
